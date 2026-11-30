@@ -7,9 +7,7 @@
 Model transakcji B2B (Business To Business) w modelu koszykowym (VAS Payer Paywall) rozszerza standardowe [Rozpoczęcie transakcji](../podstawowy-proces-platnosci/start-transaction.md) o dodatkową płatną usługę dla płatnika (usługa VAS Payer Paywall). Transakcję rozpoczyna się analogicznie do standardowego startu transakcji – jedyną różnicą jest inny adres usługi: `/vas-paywall-service/initiate-payment`. Transakcja składa się z koszyka dwóch odrębnych opłat, a jej dalszy przebieg jest standardowy.
 
 {% hint style="warning" %}
-{% hint style="warning" %}
 Usługa musi zostać uzgodniona z opiekunem biznesowym oraz włączona dla Serwisu Partnera. Wywołanie dla Serwisu bez aktywnej konfiguracji zakończy się błędem. Usługa jest dostępna tylko dla modelu biznesowego B2B, w którym Partner (Przedsiębiorca) świadczy usługę innemu Przedsiębiorcy, i jest ograniczona do dedykowanych obszarów biznesowych (leasing).
-{% endhint %}
 {% endhint %}
 
 Adres:
@@ -101,9 +99,7 @@ Przykładowa odpowiedź z błędem (XML):
 ```
 
 {% hint style="warning" %}
-{% hint style="warning" %}
 W przypadku błędu **INVALID\_HASH** odpowiedź zawiera dodatkowo element **hash**, umożliwiający weryfikację autentyczności komunikatu. Dla pozostałych błędów z powyższej tabeli element **hash** nie jest zwracany.
-{% endhint %}
 {% endhint %}
 
 Pozostałe przypadki, w tym walidację parametrów rozpoczęcia transakcji, System obsługuje standardowo – patrz [Komunikaty błędu](../../informacje-dodatkowe/errors.md#komunikaty-błędu).

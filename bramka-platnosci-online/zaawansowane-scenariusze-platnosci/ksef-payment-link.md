@@ -2,10 +2,8 @@
 
 ## Link do płatności z faktury KSeF
 
-{% hint style="danger" %}
 {% hint style="warning" %}
-Jeżeli interesuje Cię usługa, zgłoś się do swojego opiekuna biznesowego. Konieczna będzie rozbudowa struktury raportów rozliczeniowych o parametr IPKSeF, który pojawi się w ostatniej kolumnie każdej transakcji opłaconej za pomocą linku IPKSeF (umieszczonego na fakturze KSeF).
-{% endhint %}
+Jeżeli interesuje Cię usługa, zgłoś się do swojego opiekuna biznesowego. Konieczna będzie rozbudowa struktury raportów rozliczeniowych o parametr IPKSeF (pojawi się w ostatniej kolumnie każdej transakcji opłaconej za pomocą umieszczonego na fakturze KSeF linku IPKSeF).
 {% endhint %}
 
 ### Opis działania usługi
@@ -29,10 +27,8 @@ Przy zamawianiu linku IPKSeF obowiązują dodatkowe wymagania i ograniczenia par
 * niepodawaniu **ValidityTime** i **LinkValidityTime** (ważność linku sterowana jest wyłącznie parametrem **IPKSeFLinkValidityTime**),
 * niepodawaniu innych parametrów nieobsługiwanych w linkach IPKSeF (obciążenia są niedozwolone): **PaymentToken**, **AuthorizationCode**, **ClientHash**, **BlikUIDKey**, **BlikUIDLabel**, **BlikAMKey**, **TransactionSettlementMode**.
 
-{% hint style="danger" %}
 {% hint style="warning" %}
 Dla danej faktury (**InvoiceNumber**) może powstać tylko jeden link do płatności KSeF, dlatego należy zadbać o unikalność pary parametrów **OrderID** i **InvoiceNumber** (w kontekście danego **ServiceID**). Próba ponownego użycia któregoś z tych parametrów do wygenerowania linku IPKSeF może zostać zablokowana (z błędem o strukturze podobnej do błędów zwracanych w [Przedtransakcji](pretransaction.md)).
-{% endhint %}
 {% endhint %}
 
 ### Odpowiedź – dane do faktury KSeF
