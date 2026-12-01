@@ -15,6 +15,7 @@
   * [Modele rozliczeń](bramka-platnosci-online/pierwsze-kroki/settlement-models.md)
   * [Dane potrzebne do integracji](bramka-platnosci-online/pierwsze-kroki/integration-credentials.md)
   * [Uruchomienie i testy](bramka-platnosci-online/pierwsze-kroki/testing-and-go-live.md)
+  * [Scenariusze testowe](bramka-platnosci-online/pierwsze-kroki/test-scenarios.md)
   * [Karty testowe](bramka-platnosci-online/pierwsze-kroki/test-cards.md)
 * [Podstawowy proces płatności](bramka-platnosci-online/podstawowy-proces-platnosci/README.md)
   * [Rozpoczęcie transakcji](bramka-platnosci-online/podstawowy-proces-platnosci/start-transaction.md)
