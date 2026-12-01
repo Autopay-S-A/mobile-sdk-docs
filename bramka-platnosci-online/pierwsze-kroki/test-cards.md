@@ -10,12 +10,12 @@ Imię, nazwisko i CVV mogą być dowolne, a data ważności — dowolna z przysz
 
 | Visa | Mastercard | Wynik | 3DS | Scenariusz |
 | --- | --- | --- | --- | --- |
-| `4444 4444 4444 4000` | `5555 5555 5555 2000` | ✅ Udana | bez challenge | Podstawowa udana płatność; 3DS przebiega w tle (frictionless). |
-| `4444 4444 4444 2111` | `5555 5555 5555 0111` | ✅ Udana | challenge | Udana płatność z przekierowaniem Klienta na ekran 3DS. |
-| `4444 4444 4444 2202` | `5555 5555 5555 0202` | ❌ Odrzucona | challenge | Odmowa `CARD_LIMIT_EXCEEDED` (kod 61) po udanym 3DS. |
-| `4444 4444 4444 6666` | `5555 5555 5555 9666` | ✅ Udana | bez challenge | Udana płatność z opóźnioną odpowiedzią autoryzacji (timeout) — sprawdza obsługę statusu przychodzącego później. |
-| `4400 0000 0000 0008` | `5500 0000 0000 0012` | ❌ Odrzucona | bez challenge | Odmowa na weryfikacji BIN-ów sankcyjnych. |
-| `4444 4444 4444 4083` | `5555 5555 5555 2083` | ❌ Odrzucona* | bez challenge | Karta kredytowa: odmowa `V01`, jeśli Serwis akceptuje wyłącznie karty debetowe. |
+| `4444444444444000` | `5555555555552000` | ✅ Udana | bez challenge | Podstawowa udana płatność; 3DS przebiega w tle (frictionless). |
+| `4444444444442111` | `5555555555550111` | ✅ Udana | challenge | Udana płatność z przekierowaniem Klienta na ekran 3DS. |
+| `4444444444442202` | `5555555555550202` | ❌ Odrzucona | challenge | Odmowa `CARD_LIMIT_EXCEEDED` (kod 61) po udanym 3DS. |
+| `4444444444446666` | `5555555555559666` | ✅ Udana | bez challenge | Udana płatność z opóźnioną odpowiedzią autoryzacji (timeout) — sprawdza obsługę statusu przychodzącego później. |
+| `4400000000000008` | `5500000000000012` | ❌ Odrzucona | bez challenge | Odmowa na weryfikacji BIN-ów sankcyjnych. |
+| `4444444444444083` | `5555555555552083` | ❌ Odrzucona* | bez challenge | Karta kredytowa: odmowa `V01`, jeśli Serwis akceptuje wyłącznie karty debetowe. |
 
 \* Tylko gdy dla Serwisu włączono akceptowanie wyłącznie kart debetowych; w innym przypadku płatność jest udana.
 
@@ -23,8 +23,8 @@ Imię, nazwisko i CVV mogą być dowolne, a data ważności — dowolna z przysz
 
 | Visa | Mastercard | Wynik | Scenariusz |
 | --- | --- | --- | --- |
-| `4444 4444 4444 7706` | `5555 5555 5555 5706` | ✅ Udana | Zapisanie karty (`GatewayID=1503`, aktywacja z 3DS challenge, komunikat RPAN), potem udane obciążenia: `RecurringAction=AUTO` bez udziału Klienta i `MANUAL` z 3DS. |
-| `4444 4444 4444 7805` | `5555 5555 5555 5805` | ✅ Udana | Płatność cykliczna o stałej kwocie (FIXED): aktywacja z 3DS challenge i udane kolejne obciążenia. |
+| `4444444444447706` | `5555555555555706` | ✅ Udana | Zapisanie karty (`GatewayID=1503`, aktywacja z 3DS challenge, komunikat RPAN), potem udane obciążenia: `RecurringAction=AUTO` bez udziału Klienta i `MANUAL` z 3DS. |
+| `4444444444447805` | `5555555555555805` | ✅ Udana | Płatność cykliczna o stałej kwocie (FIXED): aktywacja z 3DS challenge i udane kolejne obciążenia. |
 
 Kartę do scenariusza odrzuconego obciążenia znajdziesz w [scenariuszach testowych](test-scenarios.md#płatności-automatyczne-kartą) (scenariusz 5).
 
