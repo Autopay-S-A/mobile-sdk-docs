@@ -8,12 +8,43 @@ W minimalnej wersji integracji należy zaimplementować [rozpoczęcie transakcji
 Zaleca się zapoznanie ze [schematem działania](payment-overview.md). W razie potrzeby warto zapoznać się także z [dodatkowymi parametrami](../dane-transakcji/additional-parameters.md) lub [pozostałymi operacjami API](../pozostale-operacje-api/README.md).
 {% endhint %}
 
-## Testy integracyjne i migracja na środowisko produkcyjne
+## Dane do testów
 
-Podczas wykonywania testów należy uzupełniać białe pola arkusza oraz podesłać go zwrotnie do AP, w celu potwierdzenia poprawności integracji przed migracją na środowisko produkcyjne.
+Do testów możesz użyć wspólnego testowego Serwisu albo Serwisu dedykowanego, przygotowanego w trakcie integracji.
 
-{% hint style="info" %}
-Przed wdrożeniem produkcyjnym zaleca się wykonać testy zgodnie ze [scenariuszami testowymi](https://developers.autopay.pl/scenariuszetestowe) w wersji podstawowej, a dla bardziej zaawansowanych integracji również zgodnie ze scenariuszami dodatkowymi.
-{% endhint %}
+| | Wartość |
+| --- | --- |
+| ServiceID | `903206` |
+| Klucz współdzielony | na prośbę — przekaże go opiekun integracji |
+| Adres startu transakcji | `https://testpay.autopay.eu/payment` |
 
-[Dane integracyjne](integration-credentials.md) · [Karty testowe](test-cards.md) · [Środowiska](../../zacznij-tutaj/environments.md)
+Dedykowany Serwis może mieć dodatkowe parametry startu transakcji lub ITN, zależne od:
+
+* ustaleń z integracji,
+* modelu Serwisu (`MERCHANT` lub `PAYER`) — zwraca go metoda [legalData](../pozostale-operacje-api/legal-consents.md) w polu `serviceModel`,
+* dostępnych kanałów płatności — zwraca je metoda [gatewayList](../pozostale-operacje-api/gateway-list.md); znajdziesz je też w panelu administracyjnym,
+* dostępnych języków — w panelu administracyjnym.
+
+## Testy i migracja na środowisko produkcyjne
+
+{% stepper %}
+{% step %}
+### Przejdź scenariusze testowe
+
+Wykonaj [scenariusze podstawowe](test-scenarios.md#scenariusze-podstawowe), a jeśli uruchamiasz BLIK OneClick lub płatności automatyczne kartą — także [scenariusze dodatkowe](test-scenarios.md#scenariusze-dodatkowe). Do płatności kartą użyj [kart testowych](test-cards.md).
+{% endstep %}
+
+{% step %}
+### Zapisz wyniki
+
+Dla każdego scenariusza zapisz `OrderID`, datę i godzinę testu, wysłane wywołanie, otrzymaną odpowiedź i statusy z ITN.
+{% endstep %}
+
+{% step %}
+### Prześlij wyniki opiekunowi integracji
+
+Na tej podstawie Autopay potwierdzi poprawność integracji i przygotuje migrację na środowisko produkcyjne.
+{% endstep %}
+{% endstepper %}
+
+[Dane integracyjne](integration-credentials.md) · [Scenariusze testowe](test-scenarios.md) · [Karty testowe](test-cards.md) · [Środowiska](../../zacznij-tutaj/environments.md)
