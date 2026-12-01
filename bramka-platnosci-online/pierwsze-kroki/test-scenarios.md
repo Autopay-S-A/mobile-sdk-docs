@@ -245,11 +245,11 @@ Scenariusze używają kanału `GatewayID=1503`. Rejestracja karty zwraca `Client
 
 | # | Scenariusz | Dane | Oczekiwany wynik |
 | --- | --- | --- | --- |
-| 1 | Rejestracja karty | `GatewayID=1503`, karta `4444 4444 4444 7706` (Mastercard `5555 5555 5555 5706`), 3DS challenge | ITN `SUCCESS` i RPAN |
-| 2 | Rejestracja karty z niepowodzeniem | `GatewayID=1503`, karta `4444 4444 4444 4000`, CVV `251` | ITN `FAILURE` |
+| 1 | Rejestracja karty | `GatewayID=1503`, karta `4444444444447706` (Mastercard `5555555555555706`), 3DS challenge | ITN `SUCCESS` i RPAN |
+| 2 | Rejestracja karty z niepowodzeniem | `GatewayID=1503`, karta `4444444444444000`, CVV `251` | ITN `FAILURE` |
 | 3 | Obciążenie automatyczne | `RecurringAction=AUTO`, `ClientHash` z rejestracji | Odpowiedź `PENDING`, ITN `SUCCESS` |
 | 4 | Obciążenie z udziałem Klienta (OneClick) | `RecurringAction=MANUAL`, `ClientHash` z rejestracji | Odpowiedź `PENDING` z linkiem do 3DS; po weryfikacji ITN `SUCCESS` |
-| 5 | Obciążenie odrzucone | rejestracja kartą `4444 4444 4444 7714`, potem obciążenie | Odpowiedź `PENDING`, ITN `FAILURE` z `CARD_LIMIT_EXCEEDED` (61) |
+| 5 | Obciążenie odrzucone | rejestracja kartą `4444444444447714`, potem obciążenie | Odpowiedź `PENDING`, ITN `FAILURE` z `CARD_LIMIT_EXCEEDED` (61) |
 
 <!-- TODO: Scenariusz 2 — czekamy na kartę z nowych mocków, której rejestracja (1503 INIT) kończy się niepowodzeniem; karta 4444 4444 4444 4000 z CVV 251 pochodzi ze starych mocków. -->
 
@@ -260,7 +260,7 @@ Scenariusze używają kanału `GatewayID=1503`. Rejestracja karty zwraca `Client
 **1. Rejestracja karty**
 
 1. Wyślij przedtransakcję z `GatewayID=1503`; w odpowiedzi otrzymasz link do kontynuacji płatności.
-2. Na stronie płatności podaj kartę `4444 4444 4444 7706` (lub Mastercard `5555 5555 5555 5706`), zatwierdź płatność i przejdź weryfikację 3DS.
+2. Na stronie płatności podaj kartę `4444444444447706` (lub Mastercard `5555555555555706`), zatwierdź płatność i przejdź weryfikację 3DS.
 3. Odbierz i potwierdź ITN (`paymentStatus=SUCCESS`) oraz RPAN z `ClientHash`.
 
 **2. Rejestracja z niepowodzeniem** — jak wyżej, z CVV `251`; odbierz ITN z `paymentStatus=FAILURE`.
@@ -278,7 +278,7 @@ Scenariusze używają kanału `GatewayID=1503`. Rejestracja karty zwraca `Client
 
 **5. Obciążenie odrzucone**
 
-1. Zarejestruj kartę `4444 4444 4444 7714` (lub Mastercard `5555 5555 5555 5714`) jak w scenariuszu 1.
+1. Zarejestruj kartę `4444444444447714` (lub Mastercard `5555555555555714`) jak w scenariuszu 1.
 2. Po otrzymaniu ITN i RPAN wyślij obciążenie z otrzymanym `ClientHash`.
 3. W odpowiedzi otrzymasz `paymentStatus=PENDING`, a następnie ITN `FAILURE` z `paymentStatusDetails=CARD_LIMIT_EXCEEDED`.
 
