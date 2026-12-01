@@ -8,13 +8,23 @@ Imię, nazwisko i CVV mogą być dowolne, a data ważności — dowolna z przysz
 
 ## Płatności jednorazowe
 
-<table><thead><tr><th width="190">Visa</th><th width="190">Mastercard</th><th width="130">Wynik</th><th width="130">3DS</th><th>Scenariusz</th></tr></thead><tbody><tr><td><code>4444444444444000</code></td><td><code>5555555555552000</code></td><td>✅ Udana</td><td>bez challenge</td><td>Podstawowa udana płatność; 3DS przebiega w tle (frictionless).</td></tr><tr><td><code>4444444444442111</code></td><td><code>5555555555550111</code></td><td>✅ Udana</td><td>challenge</td><td>Udana płatność z przekierowaniem Klienta na ekran 3DS.</td></tr><tr><td><code>4444444444442202</code></td><td><code>5555555555550202</code></td><td>❌ Odrzucona</td><td>challenge</td><td>Odmowa <code>CARD_LIMIT_EXCEEDED</code> (kod 61) po udanym 3DS.</td></tr><tr><td><code>4444444444446666</code></td><td><code>5555555555559666</code></td><td>✅ Udana</td><td>bez challenge</td><td>Udana płatność z opóźnioną odpowiedzią autoryzacji (timeout) — sprawdza obsługę statusu przychodzącego później.</td></tr><tr><td><code>4400000000000008</code></td><td><code>5500000000000012</code></td><td>❌ Odrzucona</td><td>bez challenge</td><td>Odmowa na weryfikacji BIN-ów sankcyjnych.</td></tr><tr><td><code>4444444444444083</code></td><td><code>5555555555552083</code></td><td>❌ Odrzucona*</td><td>bez challenge</td><td>Karta kredytowa: odmowa <code>V01</code>, jeśli Serwis akceptuje wyłącznie karty debetowe.</td></tr></tbody></table>
+| Karta (Visa / Mastercard) | Wynik | 3DS | Scenariusz |
+| --- | --- | --- | --- |
+| `4444444444444000`<br>`5555555555552000` | ✅ Udana | bez challenge | Podstawowa udana płatność; 3DS przebiega w tle (frictionless). |
+| `4444444444442111`<br>`5555555555550111` | ✅ Udana | challenge | Udana płatność z przekierowaniem Klienta na ekran 3DS. |
+| `4444444444442202`<br>`5555555555550202` | ❌ Odrzucona | challenge | Odmowa `CARD_LIMIT_EXCEEDED` (kod 61) po udanym 3DS. |
+| `4444444444446666`<br>`5555555555559666` | ✅ Udana | bez challenge | Udana płatność z opóźnioną odpowiedzią autoryzacji (timeout) — sprawdza obsługę statusu przychodzącego później. |
+| `4400000000000008`<br>`5500000000000012` | ❌ Odrzucona | bez challenge | Odmowa na weryfikacji BIN-ów sankcyjnych. |
+| `4444444444444083`<br>`5555555555552083` | ❌ Odrzucona* | bez challenge | Karta kredytowa: odmowa `V01`, jeśli Serwis akceptuje wyłącznie karty debetowe. |
 
 \* Tylko gdy dla Serwisu włączono akceptowanie wyłącznie kart debetowych; w innym przypadku płatność jest udana.
 
 ## Płatności automatyczne i cykliczne
 
-<table><thead><tr><th width="190">Visa</th><th width="190">Mastercard</th><th width="130">Wynik</th><th>Scenariusz</th></tr></thead><tbody><tr><td><code>4444444444447706</code></td><td><code>5555555555555706</code></td><td>✅ Udana</td><td>Zapisanie karty (<code>GatewayID=1503</code>, aktywacja z 3DS challenge, komunikat RPAN), potem udane obciążenia: <code>RecurringAction=AUTO</code> bez udziału Klienta i <code>MANUAL</code> z 3DS.</td></tr><tr><td><code>4444444444447805</code></td><td><code>5555555555555805</code></td><td>✅ Udana</td><td>Płatność cykliczna o stałej kwocie (FIXED): aktywacja z 3DS challenge i udane kolejne obciążenia.</td></tr></tbody></table>
+| Karta (Visa / Mastercard) | Wynik | Scenariusz |
+| --- | --- | --- |
+| `4444444444447706`<br>`5555555555555706` | ✅ Udana | Zapisanie karty (`GatewayID=1503`, aktywacja z 3DS challenge, komunikat RPAN), potem udane obciążenia: `RecurringAction=AUTO` bez udziału Klienta i `MANUAL` z 3DS. |
+| `4444444444447805`<br>`5555555555555805` | ✅ Udana | Płatność cykliczna o stałej kwocie (FIXED): aktywacja z 3DS challenge i udane kolejne obciążenia. |
 
 Kartę do scenariusza odrzuconego obciążenia znajdziesz w [scenariuszach testowych](test-scenarios.md#płatności-automatyczne-kartą) (scenariusz 5).
 
