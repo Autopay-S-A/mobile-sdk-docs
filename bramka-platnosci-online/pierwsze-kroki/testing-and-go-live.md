@@ -16,7 +16,7 @@ Do testów możesz użyć wspólnego testowego Serwisu albo Serwisu dedykowanego
 | --- | --- |
 | ServiceID | `903206` |
 | Klucz współdzielony | na prośbę — przekaże go opiekun integracji |
-| Adres startu transakcji | `https://pay-accept.bm.pl/payment` |
+| Adres startu transakcji | `https://testpay.autopay.eu/payment` |
 
 Dedykowany Serwis może mieć dodatkowe parametry startu transakcji lub ITN, zależne od:
 
@@ -24,8 +24,6 @@ Dedykowany Serwis może mieć dodatkowe parametry startu transakcji lub ITN, zal
 * modelu Serwisu (`MERCHANT` lub `PAYER`) — zwraca go metoda [legalData](../pozostale-operacje-api/legal-consents.md) w polu `serviceModel`,
 * dostępnych kanałów płatności — zwraca je metoda [gatewayList](../pozostale-operacje-api/gateway-list.md); znajdziesz je też w panelu administracyjnym,
 * dostępnych języków — w panelu administracyjnym.
-
-<!-- TODO: Adres startu z arkusza scenariuszy (pay-accept.bm.pl) różni się od hosta testowego na stronie „Środowiska” (testpay.autopay.eu) — do potwierdzenia, który obowiązuje dla ServiceID 903206. -->
 
 ## Testy i migracja na środowisko produkcyjne
 

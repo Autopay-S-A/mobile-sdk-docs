@@ -59,7 +59,7 @@ ServiceID=903206
 OrderID=7bde489ff55026a4b51e83fcefc1a1ce
 Amount=1.00
 GatewayID=106
-CustomerEmail=devnull0@bm.pl
+CustomerEmail=test@example.com
 Hash=7165b53089ee7c003beb3e27976cf18a99a3616a69571bf004e51cc4f098f795
 ```
 {% endtab %}
@@ -69,7 +69,7 @@ Hash=7165b53089ee7c003beb3e27976cf18a99a3616a69571bf004e51cc4f098f795
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <transaction>
     <status>PENDING</status>
-    <redirecturl>https://pay-accept.bm.pl/payment/continue/AZSSTZU7WZ/1CXRGCZHR</redirecturl>
+    <redirecturl>https://testpay.autopay.eu/payment/continue/AZSSTZU7WZ/1CXRGCZHR</redirecturl>
     <orderID>7bde489ff55026a4b51e83fcefc1a1ce</orderID>
     <remoteID>AZSSTZU7WZ</remoteID>
     <hash>5a0e5bf591ab931e829b3527bd2be549177d03f52fefe8cc68255caed4da257c</hash>
@@ -143,7 +143,7 @@ ServiceID=903206
 OrderID=ced3badee82cee67ff279f2cac45f1cd
 Amount=1.00
 GatewayID=509
-CustomerEmail=devnull0@bm.pl
+CustomerEmail=test@example.com
 AuthorizationCode=111112
 Hash=7b0b276c54cb14db50010b423151615d5c48edd38b44e8d1ac5fe2c7edebf8df
 ```
@@ -213,7 +213,7 @@ ServiceID=903206
 OrderID=1f7dc18dc291f5c15a66129a6a4a09db
 Amount=1.00
 GatewayID=509
-CustomerEmail=devnull0@bm.pl
+CustomerEmail=test@example.com
 AuthorizationCode=111111
 BlikUIDKey=20210118112
 BlikUIDLabel=Label1
@@ -245,13 +245,13 @@ Scenariusze używają kanału `GatewayID=1503`. Rejestracja karty zwraca `Client
 
 | # | Scenariusz | Dane | Oczekiwany wynik |
 | --- | --- | --- | --- |
-| 1 | Rejestracja karty | `GatewayID=1503`, karta `4444 4444 4444 4000`, CVV `111` | ITN `SUCCESS` i RPAN |
+| 1 | Rejestracja karty | `GatewayID=1503`, karta `4444 4444 4444 7706` (Mastercard `5555 5555 5555 5706`), 3DS challenge | ITN `SUCCESS` i RPAN |
 | 2 | Rejestracja karty z niepowodzeniem | `GatewayID=1503`, karta `4444 4444 4444 4000`, CVV `251` | ITN `FAILURE` |
 | 3 | Obciążenie automatyczne | `RecurringAction=AUTO`, `ClientHash` z rejestracji | Odpowiedź `PENDING`, ITN `SUCCESS` |
 | 4 | Obciążenie z udziałem Klienta (OneClick) | `RecurringAction=MANUAL`, `ClientHash` z rejestracji | Odpowiedź `PENDING` z linkiem do 3DS; po weryfikacji ITN `SUCCESS` |
-| 5 | Obciążenie odrzucone | rejestracja kartą `4444 4444 4444 7714`, CVV `111`, potem obciążenie | Odpowiedź `PENDING`, ITN `FAILURE` z `CARD_LIMIT_EXCEEDED` (61) |
+| 5 | Obciążenie odrzucone | rejestracja kartą `4444 4444 4444 7714`, potem obciążenie | Odpowiedź `PENDING`, ITN `FAILURE` z `CARD_LIMIT_EXCEEDED` (61) |
 
-<!-- TODO: Scenariusze 1 i 2 używają karty 4444 4444 4444 4000 z CVV 111/251 (źródło: arkusz scenariuszy testowych). Według nowych mocków kartowych ta karta nie obsługuje 1503 INIT — do potwierdzenia z zespołem kart (np. 4444 4444 4444 7706 dla rejestracji). -->
+<!-- TODO: Scenariusz 2 — czekamy na kartę z nowych mocków, której rejestracja (1503 INIT) kończy się niepowodzeniem; karta 4444 4444 4444 4000 z CVV 251 pochodzi ze starych mocków. -->
 
 <details>
 
@@ -260,7 +260,7 @@ Scenariusze używają kanału `GatewayID=1503`. Rejestracja karty zwraca `Client
 **1. Rejestracja karty**
 
 1. Wyślij przedtransakcję z `GatewayID=1503`; w odpowiedzi otrzymasz link do kontynuacji płatności.
-2. Na stronie płatności podaj kartę `4444 4444 4444 4000` z CVV `111` i zatwierdź płatność.
+2. Na stronie płatności podaj kartę `4444 4444 4444 7706` (lub Mastercard `5555 5555 5555 5706`), zatwierdź płatność i przejdź weryfikację 3DS.
 3. Odbierz i potwierdź ITN (`paymentStatus=SUCCESS`) oraz RPAN z `ClientHash`.
 
 **2. Rejestracja z niepowodzeniem** — jak wyżej, z CVV `251`; odbierz ITN z `paymentStatus=FAILURE`.
@@ -278,7 +278,7 @@ Scenariusze używają kanału `GatewayID=1503`. Rejestracja karty zwraca `Client
 
 **5. Obciążenie odrzucone**
 
-1. Zarejestruj kartę `4444 4444 4444 7714` (CVV `111`) jak w scenariuszu 1.
+1. Zarejestruj kartę `4444 4444 4444 7714` (lub Mastercard `5555 5555 5555 5714`) jak w scenariuszu 1.
 2. Po otrzymaniu ITN i RPAN wyślij obciążenie z otrzymanym `ClientHash`.
 3. W odpowiedzi otrzymasz `paymentStatus=PENDING`, a następnie ITN `FAILURE` z `paymentStatusDetails=CARD_LIMIT_EXCEEDED`.
 
@@ -295,7 +295,7 @@ ServiceID=102183
 OrderID=TEST120718012021
 Amount=1.00
 GatewayID=1503
-CustomerEmail=devnull@bm.pl
+CustomerEmail=test@example.com
 RecurringAcceptanceState=NOT_APPLICABLE
 RecurringAction=AUTO
 ClientHash=84d2cc014bc31a56b90d2b7a824a77f3a791459b
