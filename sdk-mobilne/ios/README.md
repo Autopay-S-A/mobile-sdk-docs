@@ -21,48 +21,45 @@ layout:
     visible: true
 ---
 
-# IOS
+# iOS
 
-## Przygotowanie projektu - wymagana konfiguracja
+## 1. Przygotowanie projektu - wymagana konfiguracja
 
-SDK dystrybuowane jest w formie xcframework za pomocą SPM lub cocoa pods. Wspiera projekty napisane w Swift oraz Objective-C, dla systemu iOS 15.0 lub wyższego. SDK jest kompatybilne z projektami budowanymi w Xcode wersji 16 lub wyższej.
+SDK dystrybuowane jest w formie xcframework za pomocą SPM lub cocoa pods. Wspiera projekty napisane w Swift, dla systemu iOS 15.0 lub wyższego. SDK jest kompatybilne z projektami budowanymi w Xcode wersji 16 lub wyższej.
 
 ### Zanim zaczniesz
+Instrukcja dodania SDK do aplikacji iOS przez **Swift Package Manager** oraz **CocoaPods** i **dwóch wariantów** biblioteki:
 
-Instrukcja dodania SDK do aplikacji iOS przez **Swift Package Manager** oraz **CocoaPods**, z uwzględnieniem projektów **Objective‑C** i **dwóch wariantów** biblioteki:
-
-* `AutopaySdk` – wariant pełny (z OCR)
-* `AutopaySdkWithoutOCR` – wariant bez OCR
+- `AutopaySdk` – wariant pełny (z OCR)
+- `AutopaySdkWithoutOCR` – wariant bez OCR
 
 **Repozytorium:** `https://github.com/Autopay-S-A/autopay-sdk-pay-ios`
 
-{% tabs %}
-{% tab title="Swift Package Manager (SPM)" %}
-#### 1.1 Instalacja przez Swift Package Manager (SPM)
+---
 
-**1.1.1 Dodanie przez UI Xcode**
+### 1.1 Instalacja przez Swift Package Manager (SPM)
 
+#### 1.1.1 Dodanie przez UI Xcode
 1. Otwórz projekt → **File** → **Add Package Dependencies…**
 2. Wklej URL repozytorium: `https://github.com/Autopay-S-A/autopay-sdk-pay-ios`
-3. Wybierz regułę wersji (np. **Exact** `4.0.3` lub **Up to Next…** od tej wersji).
+3. Wybierz regułę wersji (np. **Exact** `4.1.0` lub **Up to Next…** od tej wersji).
 4. Z listy produktów zaznacz **jeden**:
-   * `AutopaySdk`
-   * `AutopaySdkWithoutOCR`
+   - `AutopaySdk`
+   - `AutopaySdkWithoutOCR`
 5. Zatwierdź.
 
-**1.1.2 Dodanie przez Packages.swift**
-
+#### 1.1.2 Dodanie przez Packages.swift
 W pliku **Package.swift** dodaj nowe dependencies
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Autopay-S-A/autopay-sdk-pay-ios", .upToNextMajor(from: "4.0.3"))
+    .package(url: "https://github.com/Autopay-S-A/autopay-sdk-pay-ios", .upToNextMajor(from: "4.1.0"))
 ]
 ```
-{% endtab %}
 
-{% tab title="CocoaPods" %}
-#### 1.2 Instalacja przez CocoaPods
+---
+
+### 1.2 Instalacja przez CocoaPods
 
 Wybierz **jeden** wariant SDK (lub użyj różnych w odrębnych targetach):
 
@@ -80,69 +77,49 @@ end
 ```
 
 Instalacja:
-
 ```ruby
 pod deintegrate
 rm -rf Pods Podfile.lock
 pod install
 ```
-{% endtab %}
-{% endtabs %}
+
+---
 
 ### 1.3 Import w kodzie
+**Swift:**
 
-{% tabs %}
-{% tab title="Swift" %}
 ```swift
 import AutopaySdk               // lub import AutopaySdkWithoutOCR
 ```
-{% endtab %}
-
-{% tab title="Objective-C" %}
-Pamiętaj, aby sprawdzić czy w projekcie istnieje plik `[nazwa projektu]-Bridging-Header.h`. Dodaj do niego wpis:
-
-```objc
-@import AutopaySdk;            // albo: @import AutopaySdkWithoutOCR;
-```
-
-Jeżeli chcesz użyć któregoś komponentu frameworka, w wykorzystującym go pliku dodaj u góry deklarację import
-
-```objc
-#import <AutopaySdk/AutopaySdk-Swift.h>    // lub: #import <AutopaySdkWithoutOCR/AutopaySdkWithoutOCR-Swift.h>
-```
-{% endtab %}
-{% endtabs %}
-
-***
 
 ### 1.4 Wybór wariantu SDK
+- **`AutopaySdk`** – pełny (z OCR, korzysta z Vision/VisionKit).
+- **`AutopaySdkWithoutOCR`** – lżejszy, bez OCR.
+- W jednym **targetcie** aplikacji używaj **jednego** wariantu.
 
-* **`AutopaySdk`** – pełny (z OCR, korzysta z Vision/VisionKit).
-* **`AutopaySdkWithoutOCR`** – lżejszy, bez OCR.
-* W jednym **targetcie** aplikacji używaj **jednego** wariantu.
+---
 
 ### 1.5 Uprawnienia, capabilities i manifest prywatności
 
-* **Apple Pay / PassKit** – włącz Capability **Apple Pay** oraz skonfiguruj **Merchant ID** w `*.entitlements`.
-* **Kamera** – wymagane jest dodanie do `Info.plist` klucza:\
+- **Apple Pay / PassKit** – włącz Capability **Apple Pay** oraz skonfiguruj **Merchant ID** w `*.entitlements`.
+- **Kamera** – wymagane jest dodanie do `Info.plist` klucza:  
   `NSCameraUsageDescription` z opisem powodu użycia kamery. SDK wymaga dostępu do kamery w celu realizacji niektórych metod płatności oraz do odczytywania danych z karty (OCR)
-* **Privacy manifest (`PrivacyInfo.xcprivacy`)** – plik jest dołączony w `.framework` SDK i zostanie wbudowany automatycznie (SPM i CocoaPods).\
+- **Privacy manifest (`PrivacyInfo.xcprivacy`)** – plik jest dołączony w `.framework` SDK i zostanie wbudowany automatycznie (SPM i CocoaPods).  
   Jeśli aplikacja używa dodatkowych „Required Reason APIs”, dołącz **własny** manifest.
 
-{% hint style="warning" %}
-Ważne: Klucz `NSCameraUsageDescription` jest wymagany niezależnie od wariantu integracji SDK. Jego brak może zakłócić działanie zarówno SDK jak i aplikacji mobilnej.
-{% endhint %}
+📌 Ważne: Klucz `NSCameraUsageDescription` jest wymagany niezależnie od wariantu integracji SDK. Jego brak może zakłócić działanie zarówno SDK jak i aplikacji mobilnej.
+
+---
 
 ### 1.6 Aktualizacja wersji
+- **SPM:** `File → Packages → Update to Latest Package Versions` lub ręcznie zmień wersję w panelu pakietów.
+- **CocoaPods:** `pod update AutopaySdk` (lub `AutopaySdkWithoutOCR`).
 
-* **SPM:** `File → Packages → Update to Latest Package Versions` lub ręcznie zmień wersję w panelu pakietów.
-* **CocoaPods:** `pod update AutopaySdk` (lub `AutopaySdkWithoutOCR`).
-
-***
+---
 
 ## 2. Tutorial - przykładowa implementacja
 
-Poniższy tutorial opisuje sposób integracji biblioteki w wariancie z wykorzystaniem tokenu transakcyjnego uzyskanego z backendu aplikacji (Wariant 2). Zalecany jest wariant mieszany – z użyciem `WebView` i tworzeniem transakcji po stronie backendu. Aplikacja otrzymuje jedynie link do kontynuacji, który następnie jest ładowany w komponencie [WebView](https://github.com/Autopay-S-A/mobile-sdk-docs/blob/develop/ios/tutorial-przykladowa-implementacja/README.md#webview).
+Poniższy tutorial opisuje sposób integracji biblioteki w wariancie z wykorzystaniem tokenu transakcyjnego uzyskanego z backendu aplikacji (Wariant 2). Zalecany jest wariant mieszany – z użyciem `WebView` i tworzeniem transakcji po stronie backendu. Aplikacja otrzymuje jedynie link do kontynuacji, który następnie jest ładowany w komponencie [WebView](#webview--webviewcontainerview).
 
 Wykonaj poniższe czynności, aby zintegrować Twoją aplikację na Androida z **Autopay SDK**:
 
@@ -154,7 +131,7 @@ Aplikacja odpytuje swój backend o token transakcyjny (akcja dzieje się bez udz
 {% endstep %}
 
 {% step %}
-Backend aplikacji odpytuje backend Autopay o token transakcyjny (opis w dokumencie [**Specyfikacja integracji Serwisu Partnera z Systemem Płatności Online Autopay w zakresie obsługi transakcji – Usługa pobrania tymczasowego Tokena**](https://github.com/Autopay-S-A/mobile-sdk-docs/blob/develop/ios/download/System_platnosci_online_obsluga_transakcji_Dodatek_oAuth_1.0.0.pdf)).
+Backend aplikacji odpytuje backend Autopay o token transakcyjny (zob. [Skąd wziąć token?](../token.md)).
 {% endstep %}
 
 {% step %}
@@ -170,46 +147,44 @@ Aplikacja wykorzystuje token do dokonania transakcji.
 {% endstep %}
 
 {% step %}
-Status transakcji zostaje przesłany do backendu partnera jako ITN (punkt [**5. Natychmiastowe powiadomienia o zmianie statusu transakcji wejściowej**](https://developers.autopay.pl/online/dokumentacja#powiadomienia-natychmiastowe-\(itn\)) w dokumencie **Specyfikacja integracji Serwisu Partnera z Systemem Płatności Online Autopay w zakresie obsługi transakcji i rozliczeń**).
+Status transakcji zostaje przesłany do backendu partnera jako ITN (zob. [Powiadomienia ITN](../../bramka-platnosci-online/powiadomienia/itn.md)).
 {% endstep %}
 {% endstepper %}
 
 ### Przygotowanie obiektu APConfig
 
-Do poprawnego działania **SDK** w większości klas niezbędne jest przekazanie obiektu `APConfig` zainicjalizowanego specjalnym **tokenem transakcyjnym** do bezpośredniej komunikacji SDK z Systemem Płatności Online BM, **numerem serwisu**, **numerem akceptanta** przydzielonymi przez System Płatności Online BM, **typem środowiska** Systemu Płatności Online BM oraz opcjonalnie **identyfikatorem Merchant Apple Pay**.
+Do poprawnego działania **SDK** w większości klas niezbędne jest przekazanie obiektu `APConfig` zainicjalizowanego specjalnym **tokenem transakcyjnym** do bezpośredniej komunikacji SDK z Systemem Płatności Online BM, **numerem serwisu**, **numerem akceptanta** przydzielonymi przez System Płatności Online BM, **typem środowiska** Systemu Płatności Online BM oraz opcjonalnie **identyfikatorem Merchant Apple Pay**.
 
 Wymagane pola:
 
-* `token`
-* `serviceId`
-* `acceptorId`
-* `environmentType` - `APEnvironmentEnum.dev` lub `APEnvironmentEnum.prod`, w zalezności od środowiska (sandbox lub produkcjne)
+- `token`
+- `serviceId`
+- `acceptorId`
+- `environmentType` - `APEnvironmentEnum.dev` lub `APEnvironmentEnum.prod`, w zalezności od środowiska (sandbox lub produkcjne)
 
 Opcjonalne pola:
 
-* `contextPath` - ścieżka endpointu inicjującego transakcję, domyślnie `/payment`
-* `applePayMerchantId` — identyfikator merchanta Apple Pay
-* `currencies` — lista obsługiwanych walut (domyślnie tylko `PLN`); zaleca się podanie jednej waluty
-* `countryCode` - kod kraju wykorzystywany do płatności **ApplePay**, domyślnie `PL`
-* `defaultRegulationsCode` - domyślny kod kraju dla którego zostaną pobrane regulaminy w przypadku gdy dla obecnego języka urządzenia nie jest możliwe pobranie regulaminów, domyślnie `PL`
-* `regulationsHidden` - steruje możliwością wyświetlania regulaminów na kanałach płatności, domyślnie na wszystkich kanałach regulaminy są widoczne
+- `contextPath` - ścieżka endpointu inicjującego transakcję, domyślnie `/payment`
+- `applePayMerchantId` — identyfikator merchanta Apple Pay
+- `currencies` — lista obsługiwanych walut (domyślnie tylko `PLN`); zaleca się podanie jednej waluty
+- `countryCode` - kod kraju wykorzystywany do płatności **ApplePay**, domyślnie `PL`
+- `defaultRegulationsCode` - domyślny kod kraju dla którego zostaną pobrane regulaminy w przypadku gdy dla obecnego języka urządzenia nie jest możliwe pobranie regulaminów, domyślnie `PL`. Dopuszczalne wartości to: PL, EN, DE, CS, ES, FR, IT.
+Użycie innych wartości niż PL powinno być potwierdzone w trakcie integracji i powinno zależeć od faktycznego wyboru języka w Serwisie przez Klienta.
+- `regulationsHidden ` - steruje możliwością wyświetlania regulaminów na kanałach płatności oraz całych grupach, domyślnie na wszystkich kanałach i grupach regulaminy są widoczne
+- `useWebBlik ` - wyłącza możliwość wprowadzania kodu BLIK na ekranie natywnym. W takim przypadku proces wpisywania kodu BLIK jest realizowany w WebView.
 
-Dodatkowo klasa `APConfig` posiada następujące metody aktualizujące:
+Dodatkowo klasa `APConfig` posiada następujące metody aktualizujące: 
 
-* `setCurrencies(currencies: [String])` przyjmująca listę obsługujących walut
-* `setCountryCode(countryCode: String)` przyjmująca kod kraju
-* `setRegulationsHidden(hidden: [APGatewayPaymentGroup])` - przyjmuje listę grup płatności na których sekcja ragulaminów zostanie ukryta
-* `setToken(token: String)` - aktualizuje token
+- `setCurrencies(currencies: [String])` przyjmująca listę obsługujących walut
+- `setCountryCode(countryCode: String)` przyjmująca kod kraju
+- `setRegulationsHidden(hidden: APExcluding?)` - przyjmuje model z typami grup płatności oraz typami kanałów płatności na których sekcja ragulaminów zostanie ukryta
+- `setToken(token: String)` - aktualizuje token
 
 {% hint style="warning" %}
-Ważne: W przypadku przekazania do `setRegulationsHidden` typu `.card` np `[.card]` sekcja regulaminów nie zostanie wyświetlona zarówno na kanale płatności kartą płatniczą jak i aktywacji karty płatniczej.
+Token transakcyjny ma ograniczony czas ważności, tym samym przed każdym użyciem metody z klasy `Autopay` zalecane jest pobranie z backendu aplikacji nowego tokenu transakcyjnego.
 {% endhint %}
 
-**UWAGA**: Token transakcyjny ma ograniczony czas ważności, tym samym przed każdym użyciem metody z klasy `Autopay` zalecane jest pobranie z backendu aplikacji nowego tokenu transakcyjnego.
-
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     APConfig(
             token: String,
             serviceId: Int,
@@ -220,25 +195,10 @@ Ważne: W przypadku przekazania do `setRegulationsHidden` typu `.card` np `[.car
             currencies: [String]?,
             countryCode: String?,
             defaultRegulationsCode: String? = nil,
-            regulationsHidden: [APGatewayPaymentGroup]? = nil
+            regulationsHidden: APExcluding? = nil,
+            useWebBlik: Bool = false
     )
 ```
-{% endtab %}
-
-{% tab title="Objective-C" %}
-```objective-c
-APConfig * config = [[APConfig alloc]
-    initWithToken:(NSString *)token
-    serviceId:(NSInteger)serviceId
-    acceptorId:(NSInteger)acceptorId
-    applePayMerchantId:(nullable NSString *)applePayMerchantId
-    environment:(APEnvironmentEnum)environment
-    contextPath:(nullable NSString *)contextPath
-    currencies:(nullable NSArray<NSString *> *)currencies
-    countryCode:(nullable NSString *)countryCode;
-```
-{% endtab %}
-{% endtabs %}
 
 ### Przygotowanie obiektu APGatewayBaseViewModelData
 
@@ -246,60 +206,47 @@ Obiekt niezbędny przy wykorzystywaniu widoku takiego jak `APGatewayListView` lu
 
 Wymagane:
 
-* `config` — obiekt konfiguracyjny - [Przygotowanie obiektu APConfig.](./#przygotowanie-obiektu-apconfig-)
-* `amount` — kwota transakcji bez opłaty konsumenckiej
+- `config` — obiekt konfiguracyjny - [Przygotowanie obiektu APConfig.](#przygotowanie-obiektu-apconfig)
+- `amount` — kwota transakcji bez opłaty konsumenckiej
 
 Opcjonalne:
 
-* `summary` — tekst w podsumowaniu płatności; jeśli null lub pusty, podsumowanie nie będzie widoczne, wykorzystywane również do podsumowania płatności ApplePay
-* `customerEmail` — adres e-mail
-* `customerPhone` — numer telefonu klienta
-* `blikContentHeaderTitle` — indywidualne tłumaczenie nagłówka przy płatności Blik. Domyślnie wykorzystywane jest tłumaczenie z SDK.
-* `bankContentHeaderTitle` — indywidualne tłumaczenie nagłówka przy płatności Przelewu bankowego. Domyślnie wykorzystywane jest tłumaczenie z SDK.
-* `paymentViewCallback` - callback zwracający status płatności lub błąd w przypadku gdy płatność realizowana jest przez SDK
-* `payTappedCallback` - callback zwracający dane niezbędne do realizacji płatności przez aplikację, wywoływany jest w momencie kliknięcia przycisku płatności.
-* `customerFeeDidUpdatedCallback` — callback wywoływany w momencie zaktualizowania opłaty konsumenckiej.
-* `tokenExpiredCallback` - callback wywoływany gdy SDK wykryje wygaśnięty token, zwraca obiekt błędu `APError`.
+- `summary` — tekst w podsumowaniu płatności; jeśli null lub pusty, podsumowanie nie będzie widoczne, wykorzystywane również do podsumowania płatności ApplePay
+- `orderId` — opcjonalny identyfikator transakcji, musi zawierać przynajmniej 1 a maksymalnie 32 znaki z zakresu "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_", jeśli nie spełni tego kryterium, będzie wygenerowany automatycznie
+- `customerEmail` — adres e-mail klienta
+- `customerPhone` — numer telefonu klienta
+- `customerFirstName` — imię klienta, umożliwia wstępne uzupełnienie imienia w formularzu płatności kartą.
+- `customerLastName` — nazwisko klienta, umożliwia wstępne uzupełnienie nazwiska w formularzu płatności kartą.
+- `blikContentHeaderTitle` — indywidualne tłumaczenie nagłówka przy płatności Blik. Domyślnie wykorzystywane jest tłumaczenie z SDK.
+- `customParams` - tablica indywidualnych parametrów przekazywanych podczas rozpoczęcia transakcji
+- `paymentViewCallback` - callback zwracający status płatności lub błąd w przypadku gdy płatność realizowana jest przez SDK
+- `payTappedCallback` - callback zwracający dane niezbędne do realizacji płatności przez aplikację, wywoływany jest w momencie kliknięcia przycisku płatności.
+- `customerFeeDidUpdatedCallback` — callback wywoływany w momencie zaktualizowania opłaty konsumenckiej.
+- `tokenExpiredCallback` - callback wywoływany gdy SDK wykryje wygaśnięty token, zwraca obiekt błędu `APError`.
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     APGatewayBaseViewModelData(
             config: APConfig,
             amount: Double,
+            orderId: String? = nil,
             summary: String?,
             customerEmail: String?,
             customerPhone: String?,
+            customerFirstName: String? = nil,
+       	  customerLastName: String? = nil,
+            customParams: [String: String]? = nil,
             paymentViewCallback: APPPaymentViewCallback?,
             payTappedCallback: APPayTappedCallback?,
             customerFeeDidUpdatedCallback: APCustomerFeeDidUpdatedCallback?,
             tokenExpiredCallback: APTokenExpiredCallback?
         )
 ```
-{% endtab %}
-
-{% tab title="Objective-C" %}
-```objective-c
-    APGatewayBaseViewModelData(
-            config: APConfig,
-            amount: Double,
-            summary: String?,
-            customerEmail: String?,
-            customerPhone: String?,
-            paymentViewCallback: APPPaymentViewCallback?,
-            payTappedCallback: APPayTappedCallback?,
-            customerFeeDidUpdatedCallback: APCustomerFeeDidUpdatedCallback?,
-            tokenExpiredCallback: APTokenExpiredCallback?
-        )
-```
-{% endtab %}
-{% endtabs %}
-
-**UWAGA:** Jeśli token wygaśnie, należy zablokować interfejs użytkownika, pobrać nowy token, zaktualizować go w obiekcie configuracyjnym `APConfig` metodą `setToken(token: String)`, odblokować interfejs i pozwolić użytkownikowi na kontynuowanie płatności.
 
 {% hint style="warning" %}
-Ważne: W zależnośći od tego czy zostanie przekazany `payTappedCallback` czy `paymentViewCallback` SDK realizuje różne scenariusze, jeśli planujesz przetwarzać płatność po stronie aplikacji nie przekazuj `paymentViewCallback` do modelu danych oraz adekwatnie jeśli chcesz aby SDK przeprowadziło pełny proces transakcji nie przekazuj `payTappedCallback`.
+Jeśli token wygaśnie, należy zablokować interfejs użytkownika, pobrać nowy token, zaktualizować go w obiekcie configuracyjnym `APConfig` metodą `setToken(token: String)`, odblokować interfejs i pozwolić użytkownikowi na kontynuowanie płatności.
 {% endhint %}
+
+📌 Ważne: W zależnośći od tego czy zostanie przekazany `payTappedCallback` czy `paymentViewCallback` SDK realizuje różne scenariusze, jeśli planujesz przetwarzać płatność po stronie aplikacji nie przekazuj `paymentViewCallback` do modelu danych oraz adekwatnie jeśli chcesz aby SDK przeprowadziło pełny proces transakcji nie przekazuj `payTappedCallback`.
 
 ### Informacje ogólne
 
@@ -307,128 +254,139 @@ Poniżej przedstawiono podstawowe użycie **SDK Autopay** z wykorzystaniem udost
 
 Widoki:
 
-* nie zawierają tła — należy je nadać nadrzędnemu widokowi,
-* nie posiadają marginesów ani paddingów — należy dodać je samodzielnie.
-* nie posiadają navigation bara
+- nie zawierają tła — należy je nadać nadrzędnemu widokowi,
+- nie posiadają marginesów ani paddingów — należy dodać je samodzielnie.
+- nie posiadają navigation bara
 
-{% hint style="info" %}
-**Zalecenie:** opakować widok w scrollowalny komponent, aby uniknąć zasłaniania widoku przez klawiaturę lub brak miejsca na ekranie urządzenia.
-{% endhint %}
+📌 **Zalecenie:** opakować widok w scrollowalny komponent, aby uniknąć zasłaniania widoku przez klawiaturę lub brak miejsca na ekranie urządzenia.
 
-{% hint style="warning" %}
-**Ważne:**\
+📌 **Ważne:**
 W przypadku osadzenia dowolnego wiodku pochodzącego z SDK przy użyciu SwiftUI należy przekazać obiekt styli `APStyleManager` jako `enviromentObject`.
-{% endhint %}
 
 ### Lista kanałów płatności
 
-Za wyświetlanie rozbudowanego widoku listy kanałów płatności odpowiadają klasy `APGatewayListView` oraz `APGatewayListContainerView` w zależności, czy korzystasz w swojej aplikacji z `SwiftUI` czy `UIKit`.\
-Widoki te obsługują pobieranie i wyświetlanie dostępnych kanałów płatności. Po rozwinięciu grupy kanałów, SDK wykonuje zapytanie o kwotę opłaty konsumenckiej oraz odpowiednie regulaminy. Wysokość opłaty konsumenckiej jest zależna od modelu biznesowego jaki został ustalony dla merchanta.
+Za wyświetlanie rozbudowanego widoku listy kanałów płatności odpowiadają klasy `APGatewayListView` oraz `APGatewayListContainerView` w zależności, czy korzystasz w swojej aplikacji z `SwiftUI` czy `UIKit`. 
+Widoki te obsługują pobieranie i wyświetlanie dostępnych grup oraz kanałów płatności. Po wyborze kanału płatności, SDK wykonuje zapytanie o kwotę opłaty konsumenckiej oraz o odpowiednie regulaminy. Wysokość opłaty konsumenckiej jest zależna od modelu biznesowego jaki został ustalony dla merchanta.
 
 {% tabs %}
-{% tab title="SwiftUI" %}
-```swiftui
+{% tab title="APGatewayListView / APGatewayListContainerView" %}
+```SwiftUI
     APGatewayListView(
         data: APGatewayBaseViewModelData,
-        excludedGatewayPaymentGroups: [APGatewayPaymentGroup] = [],
-        selectedPaymentGroupHandler: @escaping (APGatewayPaymentGroup?) -> Void
+        showSingleItemGroup: Bool = false,
+        excludedGateways: APExcluding? = nil,
+        selectedGatewayHandler: @escaping (APGatewayItem?) -> Void
     ).environmentObject(APStyleManager)
 ```
 {% endtab %}
 
-{% tab title="UIKit" %}
-```uikit
+{% tab title="APGatewayListView / APGatewayListContainerView" %}
+```UIKit
     APGatewayListContainerView(
         data: APGatewayBaseViewModelData,
+        showSingleItemGroup: Bool = false,
         styleManager: APStyleManager = .init(),
-        excludedGatewayPaymentGroups: [APGatewayPaymentGroup],
-        selectedPaymentGroupHandler: @escaping (APGatewayPaymentGroup) -> Void,
-        deselectedPaymentGroupHandler: @escaping () -> Void
+        excludedGateways: APExcluding? = nil,
+        selectedGatewayHandler: @escaping (APGatewayItem?) -> Void,
+        sizeChanged: @escaping (CGSize) -> Void
     )
 ```
 {% endtab %}
 {% endtabs %}
 
+![Lista form płatności](../../.gitbook/assets/sdk/ios/00_gateway_list.jpg)
+![Lista form płatności rozwinięte](../../.gitbook/assets/sdk/ios/00_gateway_list_expanded.jpg)
 Parametry widoku:
 
 Wymagane:
 
-* `data` — obiekt konfiguracyjny widoku - [Przygotowanie obiektu APGatewayBaseViewModelData.](./#przygotowanie-obiektu-apgatewaybaseviewmodeldata-)
-* `selectedPaymentGroupHandler` — callback zwracający informacje o wybranym kanale płatności, moze zostać wykorzystane do aktualizacji nagłówka w navigation bar
+- `data` — obiekt konfiguracyjny widoku - [Przygotowanie obiektu APGatewayBaseViewModelData.](#przygotowanie-obiektu-apgatewaybaseviewmodeldata)
+- `selectedGatewayHandler` — callback zwracający informacje o wybranym kanale płatności oraz jego grupie, moze zostać wykorzystane do aktualizacji nagłówka w navigation bar
 
 Opcjonalne:
 
-* `styleManager` — W przypadku użycia **APGatewayListContainerView** manager styli domyślnie przyjmuje style zadeklarowane w SDK, w przypadku użycia przy pomocy SwiftUI konieczne jest przekazanie go jako `.enviromentObject(APStyleManager())`
-* `excludedGatewayPaymentGroups` — lista wyłączonych grup kanałów płatności (domyślnie wszystkie są włączone)
+- `styleManager` — W przypadku użycia **APGatewayListContainerView** manager styli domyślnie przyjmuje style zadeklarowane w SDK, w przypadku użycia przy pomocy SwiftUI konieczne jest przekazanie go jako `.enviromentObject(APStyleManager())`
+- `excludedGateways` — lista wyłączonych grup oraz kanałów płatności (domyślnie wszystkie są włączone)
+- `showSingleItemGroup` - przy wartości `true` wyświetla rozwijalną grupe niezależnie od tego czy jest tam tylko jeden kanał. Domyślna wartość `false` konwertuje jedno kanałową grupę bezpośrednio w kanał płatności.
 
-{% hint style="info" %}
-**Zalecenie:** opakować widok w scrollowalny komponent, aby uniknąć zasłaniania widoku przez klawiaturę lub brak miejsca na ekranie urządzenia.
-{% endhint %}
+📌 **Zalecenie:** opakować widok w scrollowalny komponent, aby uniknąć zasłaniania widoku przez klawiaturę lub brak miejsca na ekranie urządzenia.
 
 ### Podsumowanie płatności
 
+![Podsumowanie płatności zwinięte](../../.gitbook/assets/sdk/ios/00_payment_summary_collapsed.png)
+
+![Podsumowanie płatności rozwinięte](../../.gitbook/assets/sdk/ios/00_payment_summary_expanded.png)
+
 Jeśli `summary` zawiera wartość, widok wyświetli nagłówek z kwotą. Po rozwinięciu grupy kanałów, jeśli pobrane regulaminy dla kanału płatności posiadają parametr `serviceModel` o wartości `PAYER`, pobierana i dodawana jest kwota opłaty konsumenckiej, aktualizująca sumę.
 
-**Wyjątek:**\
+**Wyjątek:**
 Dla **Przelewu bankowego** opłata konsumencka i regulaminy ładowane są dopiero po wyborze banku.
 
 ### Regulaminy
 
-* SDK automatycznie pobiera i prezentuje użytkownikowi zestaw dokumentów regulaminowych odpowiednich dla wybranego kanału płatności.
-* Wymagane regulaminy posiadają checkboxy - brak zgody blokuje transakcję
-* Długie zgody można rozwinąć przyciskiem „Zobacz więcej”
-* Możliwość wyświetlenia pełnych treści regulaminów (przycisk „Zapoznaj się z treścią”)
+![Regulaminy](../../.gitbook/assets/sdk/ios/00_regulations_content.png)
 
-W celu ukrycia sekcji regulaminów przekazujemy odpowiednią wartość w polu `regulationsHidden` przy inicjalizacji obiektu konfiguracyjnego `APConfig` lub wywołujemy `setRegulationsHidden` na tym obiekcie. Podając typ kanału płatności wyłączamy widoczność regulaminów na wybranym kanale płatności. Umożliwia to merchantowi wyświetlenie regulaminów w innym miejscu aplikacji.
+![Regulaminy - linki](../../.gitbook/assets/sdk/ios/00_regulations_links.png)
 
-{% hint style="warning" %}
-**Ważne:** W przypadku przekazania w polu `regulationsHidden` lub funkcji `setRegulationsHidden` typu `.card` np `[.card]` sekcja regulaminów nie zostanie wyświetlona zarówno na kanale płatności kartą płatniczą jak i aktywacji karty płatniczej.
-{% endhint %}
+- SDK automatycznie pobiera i prezentuje użytkownikowi zestaw dokumentów regulaminowych odpowiednich dla wybranego kanału płatności.
+- Wymagane regulaminy posiadają checkboxy - brak zgody blokuje transakcję
+- Długie zgody można rozwinąć przyciskiem „Zobacz więcej”
+- Możliwość wyświetlenia pełnych treści regulaminów (przycisk „Zapoznaj się z treścią”)
+
+W celu ukrycia sekcji regulaminów przekazujemy odpowiednią wartość w polu `regulationsHidden` przy inicjalizacji obiektu konfiguracyjnego `APConfig` lub wywołujemy `setRegulationsHidden` na tym obiekcie. Podając typ kanału płatności lub grupy wyłączamy widoczność regulaminów na wybranym kanale płatności / całej grupie. Umożliwia to merchantowi wyświetlenie regulaminów w innym miejscu aplikacji.
 
 ### Grupy kanłów płatności
 
-Wyświetlane są na podstawie danych z REST API, ale można je ograniczyć parametrem `excludedGatewayPaymentGroups`.
+Wyświetlane są na podstawie danych z REST API, ale można je ograniczyć parametrem `excludedGateways`. Grupy z jednym kanałem płatności domyślnie konwertowane są bezpośrednio na kanał płatności (nie tworzy się rozwijalna grupa), zachowanie to można zmienić parametrem `showSingleItemGroup`.
 
-**Uwaga**: SDK narzuca kolejność ich wyświetlania.
+{% hint style="warning" %}
+SDK ustawia kolejność ich wyświetlania na podstawie pola `order` zwracanego przez REST API.
+{% endhint %}
 
-Każda grupa zawiera przycisk „Zmień formę płatności”, prowadzący z powrotem do listy wszystkich grup. Widoki zawierają także regulaminy i przycisk rozpoczęcia transakcji (aktywny tylko po spełnieniu wszystkich warunków).
+Każdy kanał w grupie po wybraniu zawiera przycisk „Zmień formę płatności”, prowadzący z powrotem do listy wszystkich grup. Widoki zawierają także regulaminy i przycisk rozpoczęcia transakcji (aktywny tylko po spełnieniu wszystkich warunków).
 
 #### Płatności Blika
 
-* Wymagane jest wpisanie 6-cyfrowego kodu
-* Przycisk aktywuje się po wpisaniu ostatniej cyfry oraz po zaakcpetowaniu wymaganych regulaminów jeśli takie istnieją
+![Formularz płatności BLIK](../../.gitbook/assets/sdk/ios/00_gateway_blik.png)
+
+- Wymagane jest wprowadzenie 6-cyfrowego kodu BLIK. Wyjątkiem jest sytuacja, gdy włączona jest opcja useWebBlik — wtedy kod jest wprowadzany w WebView.
+- Przycisk aktywuje się po wpisaniu ostatniej cyfry oraz po zaakcpetowaniu wymaganych regulaminów jeśli takie istnieją
 
 #### Karta płatnicza / Płatność automatyczna
 
-* Nazwa zależy od konfiguracji: „Karta płatnicza” lub „Karta płatnicza - płatność automatyczna”
-* Możliwa aktywacja płatności automatycznej przy pomocy przełącznika
-* Wszystkie pola formularza są wymagane
-* Wariant z OCR'em umożliwia skanowanie karty (kamera)
-* Poprawne wypełnienie aktywuje przycisk płatności
-* Formatka kartowa spełnia wymagania PCI DSS i gwarantuje, że żadne wrażliwe dane kartowe nie trafiają do backendu ani aplikacji Merchanta.
+![Formularz płatności kartą płatniczą](../../.gitbook/assets/sdk/ios/00_gateway_card.png)
+
+- Nazwa zależy od konfiguracji: „Karta płatnicza” lub „Karta płatnicza - płatność automatyczna”
+- Możliwa aktywacja płatności automatycznej przy pomocy przełącznika
+- Wszystkie pola formularza są wymagane
+- Wariant z OCR'em umożliwia skanowanie karty (kamera)
+- Poprawne wypełnienie aktywuje przycisk płatności
+- Formatka kartowa spełnia wymagania PCI DSS i gwarantuje, że żadne wrażliwe dane kartowe nie trafiają do backendu ani aplikacji Merchanta.
+- Możliwość wstępnego uzupełnienia imienia i nazwiska klienta w polach formularza
 
 Po poprawnym wypełnieniu formularza przycisk rozpoczynania płatności zmieni stan na aktywny.
 
-#### Przelew bankowy
-
-* Opłata konsumencka i regulaminy ładowane dopiero po wyborze banku
-* Po załadowaniu dane umożliwiają rozpoczęcie transakcji
-
-#### Płatności Visa Mobile
-
 #### Apple Pay
 
-* Wymagane `merchantId` w `APConfig` oraz włączone capability opisane w [1.5 Uprawnienia, capabilities i manifest prywatności](./#uprawnienia-capabilities-i-manifest-prywatnosci)
-* SDK samodzielnie wykrywa dostępność usługi
-* Przycisk otwiera interfejs płatności Apple Pay
+![Formularz płatności Apple Pay](../../.gitbook/assets/sdk/ios/00_gateway_apple_pay.png)
+
+- Wymagane `merchantId` w `APConfig` oraz włączone capability opisane w [1.5 Uprawnienia, capabilities i manifest prywatności](#15-uprawnienia-capabilities-i-manifest-prywatności)
+- SDK samodzielnie wykrywa dostępność usługi
+- Przycisk otwiera interfejs płatności Apple Pay
+
+#### Pozostałe kanały płatności
+
+Do wyświetlenia pozostałych form płatności wykorzystywany jest widok `APGenericGatewayView`. 
+
+![Formularz pozostałych płatności](../../.gitbook/assets/sdk/ios/00_gateway_generic.jpg)
 
 ### WebView / WebViewContainerView
 
-SDK zawiera własną implementację `WKWebView` w postaci klasy `WebView` oraz `WebViewContainerView` dla implementacji UIKIt
+SDK zawiera własną implementację `WKWebView` w postaci klasy `WebView` oraz `WebViewContainerView ` dla implementacji UIKIt
 
 {% tabs %}
-{% tab title="SwiftUI" %}
-```swiftui
+{% tab title="WebView / WebContainerView" %}
+```SwiftUI
     WebView(
         url: URL,
         transactionCallback: (_ result: APResult?, _ error: APError?) -> Void
@@ -436,8 +394,8 @@ SDK zawiera własną implementację `WKWebView` w postaci klasy `WebView` oraz `
 ```
 {% endtab %}
 
-{% tab title="UIKit" %}
-```uikit
+{% tab title="WebView / WebContainerView" %}
+```UIKit
     WebViewContainerView(
         url: URL,
         transactionCallback: (_ result: APResult?, _ error: APError?) -> Void
@@ -446,20 +404,18 @@ SDK zawiera własną implementację `WKWebView` w postaci klasy `WebView` oraz `
 {% endtab %}
 {% endtabs %}
 
-* `url` — URL który ma zostać otwarty w webView
-* `transactionCallback` — callback zwracający status transakcji lub błąd. Callback może zwrócić zarówno status jak i bład w postaci nil ponieważ jest to wstępna informacja o statusie transakcji. Dla potwierdzenia rezultatu należy skorzystać z metody `getTransactionStatus(orderId: String)` z klasy `Autopay`
+- `url` — URL który ma zostać otwarty w webView
+- `transactionCallback` — callback zwracający status transakcji lub błąd. Callback może zwrócić zarówno status jak i bład w postaci nil ponieważ jest to wstępna informacja o statusie transakcji. Dla potwierdzenia rezultatu należy skorzystać z metody `getTransactionStatus(orderId: String)` z klasy `Autopay`
 
-**Zalecane użycie**: do obsługi `redirectUrl`
+**Zalecane użycie**: do obsługi `redirectUrl` 
 
 ### Kompletny przykład poprawnie zintegrowanej biblioteki
 
-{% stepper %}
-{% step %}
-Inicjalizacja niezbędnych danych do wyświetlania widoku w viewModelu:
+1. Inicjalizacja niezbędnych danych do wyświetlania widoku w viewModelu:
 
 {% tabs %}
-{% tab title="SwiftUI" %}
-```swiftui
+{% tab title="Konfiguracja danych" %}
+```SwiftUI
 import AutopaySdk
 import Combine
 import SwiftUI
@@ -471,7 +427,7 @@ class PaymentContentViewModel: ObservableObject {
     @Published var shouldShowWebView: Bool = false
     @Published var navigationTitle: LocalizedStringKey = "demo_list_title"
     @Published var styleManager: APStyleManager = APStyleManager()
-
+    
     private var orderId: String?
     private var error: APError?
     private var subscriptions = Set<AnyCancellable>()
@@ -479,7 +435,7 @@ class PaymentContentViewModel: ObservableObject {
     init() {
         setupBinding()
     }
-
+    
     var viewData: APGatewayBaseViewModelData {
         return APGatewayBaseViewModelData(
             config: SdkConfigManager.shared.config,
@@ -537,15 +493,8 @@ class PaymentContentViewModel: ObservableObject {
         }
     }
 
-    func setSelectedPaymentGroup(_ paymentGroup: APGatewayPaymentGroup?) {
-        switch paymentGroup {
-        case .applePay: navigationTitle = "demo_apple_pay_title"
-        case .bankTransfer: navigationTitle = "demo_bank_title"
-        case .blik: navigationTitle = "demo_blik_title"
-        case .card: navigationTitle = "demo_card_title"
-        case .visa: navigationTitle = "demo_visa_title"
-        default: navigationTitle = "demo_list_title"
-        }
+    func setSelectedPayment(_ gatewayItem: APGatewayItem?) {
+        navigationTitle = gatewayItem?.group.title ?? "demo_list_title"
     }
 
     private func setupBinding() {
@@ -563,8 +512,8 @@ class PaymentContentViewModel: ObservableObject {
 ```
 {% endtab %}
 
-{% tab title="UIKit" %}
-```uikit
+{% tab title="Konfiguracja danych" %}
+```UIKit
 import Foundation
 import Combine
 import AutopaySdk
@@ -627,28 +576,19 @@ final class PaymentContentViewModelUIKit {
         }
     }
 
-    func setSelectedPaymentGroup(_ group: APGatewayPaymentGroup?) {
-        switch group {
-        case .applePay:     navigationTitle = "demo_apple_pay_title"
-        case .bankTransfer: navigationTitle = "demo_bank_title"
-        case .blik:         navigationTitle = "demo_blik_title"
-        case .card:         navigationTitle = "demo_card_title"
-        case .visa:         navigationTitle = "demo_visa_title"
-        default:            navigationTitle = "demo_list_title"
-        }
+    func setSelectedPayment(_ gatewayItem: APGatewayItem?) {
+        navigationTitle = gatewayItem?.group.title ?? "demo_list_title"
     }
 }
 ```
 {% endtab %}
 {% endtabs %}
-{% endstep %}
 
-{% step %}
-Konfiguracja widoku wraz z obsługą **redirectUrl** w **WebView**:
+2. Konfiguracja widoku wraz z obsługą **redirectUrl** w **WebView**:
 
 {% tabs %}
-{% tab title="SwiftUI" %}
-```swiftui
+{% tab title="Konfiguracja widoku" %}
+```SwiftUI
 import AutopaySdk
 import SwiftUI
 
@@ -674,7 +614,7 @@ struct PaymentContentView: View {
         )
         .navigationTitle(viewModel.navigationTitle)
     }
-
+    
     @ViewBuilder
     var content: some View {
         if #available(iOS 17.0, *) {
@@ -692,14 +632,14 @@ struct PaymentContentView: View {
             }
         }
     }
-
+    
     var paymentView: some View {
         APGatewayListView(
-            data: viewModel.viewData) { viewModel.setSelectedPaymentGroup($0) }
+            data: viewModel.viewData) { viewModel.setSelectedPayment($0) }
             .background(.white)
             .environmentObject(viewModel.styleManager)
     }
-
+    
     var webViewNavigationLink: some View {
         NavigationLink(
             destination: webView,
@@ -735,8 +675,8 @@ struct RedirectWebView: View {
 ```
 {% endtab %}
 
-{% tab title="UIKit" %}
-```uikit
+{% tab title="Konfiguracja widoku" %}
+```UIKit
 import UIKit
 import Combine
 import AutopaySdk
@@ -745,32 +685,36 @@ final class PaymentContentViewController: UIViewController {
 
     let viewModel = PaymentContentViewModelUIKit()
     private var gatewayContainerView: APGatewayListContainerView!
+    private var gatewayHeightConstraint: NSLayoutConstraint!
     private var bag = Set<AnyCancellable>()
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-
         gatewayContainerView = APGatewayListContainerView(
             data: viewModel.viewData,
-            selectedPaymentGroupHandler: { [weak self] group in
-                self?.viewModel.setSelectedPaymentGroup(group)
+            selectedGatewayHandler: { [weak self] group in
+                self?.viewModel.setSelectedPayment(group)
             },
-            deselectedPaymentGroupHandler: { [weak self] group in
-                self?.viewModel.setSelectedPaymentGroup(nil)
+            sizeChanged: { [weak self] size in
+                guard let self else { return }
+                self.gatewayHeightConstraint.constant = size.height
+                UIView.animate(withDuration: 0.25) {
+                    self.view.layoutIfNeeded()
+                }
             }
         )
-
         view.addSubview(gatewayContainerView)
         gatewayContainerView.translatesAutoresizingMaskIntoConstraints = false
+        gatewayHeightConstraint = gatewayContainerView.heightAnchor.constraint(equalToConstant: 0)
         NSLayoutConstraint.activate([
             gatewayContainerView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             gatewayContainerView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
             gatewayContainerView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
-            gatewayContainerView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor)
+            gatewayHeightConstraint
         ])
-
         bindViewModel()
+
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -869,14 +813,12 @@ public final class RedirectWebViewController: UIViewController {
 ```
 {% endtab %}
 {% endtabs %}
-{% endstep %}
-{% endstepper %}
 
 ## 3. Funkcjonalności zaawansowane
 
 ### Kontynuacja transakcji z linku
 
-Oprócz startu transakcji bezpośrednio z aplikacji mobilnej, istnieje również możliwość kontynuacji transakcji na podstawie adresu **URL** otrzymanego z backendu aplikacji. W takim przypadku wykorzystywany jest widok `WebView` lub `WebViewContainerView` w przypadku UIKit, który posiada specjalnie przygotowane `WKWebView`.
+Oprócz startu transakcji bezpośrednio z aplikacji mobilnej, istnieje również możliwość kontynuacji transakcji na podstawie adresu **URL** otrzymanego z backendu aplikacji. W takim przypadku wykorzystywany jest widok `WebView` lub `WebViewContainerView` w przypadku UIKit, który posiada specjalnie przygotowane `WKWebView`.
 
 Wykonaj poniższe czynności, aby zintegrować Twoją aplikację w trybie kontynuacji transakcji.
 
@@ -890,7 +832,7 @@ Aplikacja odpytuje swój backend o token transakcyjny (akcja dzieje się bez udz
 {% endstep %}
 
 {% step %}
-Backend aplikacji odpytuje backend Autopay o token transakcyjny (opis w dokumencie [token.md](../token.md "mention"))
+Backend aplikacji odpytuje backend Autopay o token transakcyjny (zob. [Skąd wziąć token?](../token.md)).
 {% endstep %}
 
 {% step %}
@@ -902,11 +844,7 @@ Backend aplikacji przekazuje token transakcyjny do aplikacji mobilnej.
 {% endstep %}
 
 {% step %}
-Aplikacja za pośrednictwem SDK wyświetla listę z kanałami płatności, lub indywidualny kanał.
-{% endstep %}
-
-{% step %}
-SDK odbiera listę kanałów płatności i ładuje ją do natywnych widoków.
+Aplikacja za pośrednictwem SDK wyświetla listę z kanałami płatności, lub indywidalny kanał.
 {% endstep %}
 
 {% step %}
@@ -919,7 +857,6 @@ Backend partnera wykonuje odpytanie o przedtransakcję do backendu Autopay, dla 
 
 {% step %}
 W rezultacie żądania rozpoczęcia transakcji, backend partnera dostaje w zależności od kanału płatności:
-
 * Link do kontynuacji transakcji (PBL, Fast Transfer, Google Pay, Aktywacja i płatność kartą)
 * Wstępne informacje o statusie transakcji (Blik, Apple Pay)
 {% endstep %}
@@ -933,11 +870,11 @@ Aplikacja uruchamia link do kontynuacji transakcji poprzez załadowanie go do SD
 {% endstep %}
 
 {% step %}
-Status transakcji zostaje przesłany do backendu partnera jako ITN (punkt [**5. Natychmiastowe powiadomienia o zmianie statusu transakcji wejściowej**](https://developers.autopay.pl/online/dokumentacja#powiadomienia-natychmiastowe-\(itn\)) w dokumencie **Specyfikacja integracji Serwisu Partnera z Systemem Płatności Online Autopay w zakresie obsługi transakcji i rozliczeń**).
+Status transakcji zostaje przesłany do backendu partnera jako ITN (zob. [Powiadomienia ITN](../../bramka-platnosci-online/powiadomienia/itn.md)).
 {% endstep %}
 {% endstepper %}
 
-```swift
+```Swift
 import AutopaySdk
 import SwiftUI
 
@@ -958,17 +895,16 @@ struct TransactionView: View {
                     // config.setToken(token: "new_token_here")
                     // And let user use retry button or pay button
                }
-            )) { viewModel.setSelectedPaymentGroup($0) }
+            )) { viewModel.setSelectedPayment($0) }
             .background(.white)
             .environmentObject(viewModel.styleManager)
     }
     ...
 }
 
-
 class TransactionViewModel: ObservableObject {
     ...
-    func processTransaction(paymentGroup: APGatewayPaymentGroup, gateway: APGateway, transactionData: APTransactionData) {
+    func processTransaction(paymentGroup: APGatewayGroup, gateway: APGateway, transactionData: APTransactionData) {
         Task {
             do {
                 let data = try await Autopay(config: SdkConfigManager.shared.config).startTransaction(transactionData: transactionData)
@@ -992,7 +928,7 @@ Aplikacja informuje swój backend o potrzebie wystartowania transakcji na skutek
 {% endstep %}
 
 {% step %}
-Backend aplikacji odpytuje backend Autopay o przedtransakcję (punkt **1.1 Przedtransakcja** w dokumencie **Specyfikacja integracji Serwisu Partnera z Systemem Płatności Online Autopay w zakresie obsługi transakcji i rozliczeń – Dodatek**).
+Backend aplikacji odpytuje backend Autopay o przedtransakcję ([Przedtransakcja](../../bramka-platnosci-online/zaawansowane-scenariusze-platnosci/pretransaction.md)).
 {% endstep %}
 
 {% step %}
@@ -1008,20 +944,20 @@ Aplikacja uruchamia link do kontynuacji transakcji poprzez załadowanie go do SD
 {% endstep %}
 
 {% step %}
-Status transakcji zostaje przesłany do backendu partnera jako ITN (punkt [**Natychmiastowe powiadomienia o zmianie statusu transakcji wejściowej**](https://developers.autopay.pl/online/dokumentacja#powiadomienia-natychmiastowe-\(itn\)) w dokumencie **Specyfikacja integracji Serwisu Partnera z Systemem Płatności Online Autopay w zakresie obsługi transakcji i rozliczeń**).
+Status transakcji zostaje przesłany do backendu partnera jako ITN (zob. [Powiadomienia ITN](../../bramka-platnosci-online/powiadomienia/itn.md)).
 {% endstep %}
 {% endstepper %}
 
 Aplikacja ma również możliwość samodzielnie odpytać o status transakcji poprzez wykorzystanie metody `getTransactionStatus()` z klasy `Autopay` (Otrzymany status jest równoznaczny z ITN’ami). Do tego celu potrzebuje `orderId` procesowanej transakcji (może go otrzymać wraz z linkiem do kontynuacji transakcji od swojego backendu).
 
-```swift
+```Swift
 import AutopaySdk
 import SwiftUI
 
 struct TransactionView: View {
     @State var url: URL?
     @StateObject private var viewModel: TransactionViewModel = TransactionViewModel()
-
+    
     var body: some View {
         Group {
             if let url = viewModel.url {
@@ -1036,7 +972,6 @@ struct TransactionView: View {
         }
     }
 }
-
 
 class TransactionViewModel: ObservableObject {
     @Published var url: URL?
@@ -1056,11 +991,20 @@ class TransactionViewModel: ObservableObject {
 
 ### Aktywacja karty płatniczej
 
+![Formularz aktywacji karty płatniczej](../../.gitbook/assets/sdk/ios/00_gateway_card_activation.png)
+
 {% tabs %}
-{% tab title="SwiftUI" %}
-```swiftui
+{% tab title="APCardActivationGatewayView / APCardActivationGatewayContainerView" %}
+```SwiftUI
     APCardActivationGatewayView(
         apConfig: APConfig,
+        orderId: String? = nil,
+        customParams: [String: String]? = nil,
+        recurringAction: APCardActivationRecurringAction = .initWithoutPayment,
+        customPayButtonTitle: String? = nil,
+        customActivationFeeText: String? = nil,
+        customerFirstName: String? = nil,
+        customerLastName: String? = nil,
         payTappedCallback: APPayTappedCallback? = nil,
         paymentViewCallback: APPPaymentViewCallback? = nil,
         tokenExpiredCallback: APTokenExpiredCallback? = nil
@@ -1068,14 +1012,22 @@ class TransactionViewModel: ObservableObject {
 ```
 {% endtab %}
 
-{% tab title="UIKit" %}
-```uikit
+{% tab title="APCardActivationGatewayView / APCardActivationGatewayContainerView" %}
+```UIKit
     APCardActivationGatewayContainerView(
         apConfig: APConfig,
+        orderId: String? = nil,
+        customParams: [String: String]? = nil,
+        recurringAction: APCardActivationRecurringAction = .initWithoutPayment,
+        customPayButtonTitle: String? = nil,
+        customActivationFeeText: String? = nil,
+        customerFirstName: String? = nil,
+        customerLastName: String? = nil,
         styleManager: APStyleManager = .init(),
         payTappedCallback: APPayTappedCallback? = nil,
         paymentViewCallback: APPPaymentViewCallback? = nil,
-        tokenExpiredCallback: APTokenExpiredCallback? = nil
+        tokenExpiredCallback: APTokenExpiredCallback? = nil,
+        sizeChanged: @escaping (CGSize) -> Void
     )
 ```
 {% endtab %}
@@ -1083,52 +1035,56 @@ class TransactionViewModel: ObservableObject {
 
 **SDK** udostępnia widok pozwalający na dokonanie aktywacji karty płatniczej. Występuje tutaj zarówno wersja dla SwiftUI **APCardActivationGatewayView**, jak i implementacja dla aplikacji wykorzystujących widoki UIKit **APCardActivationGatewayContainerView**.
 
-{% hint style="info" %}
-**Zalecenie:** opakować widok w scrollowalny komponent, aby uniknąć zasłaniania widoku przez klawiaturę lub brak miejsca na ekranie urządzenia.
-{% endhint %}
+📌 **Zalecenie:** opakować widok w scrollowalny komponent, aby uniknąć zasłaniania widoku przez klawiaturę lub brak miejsca na ekranie urządzenia.
 
-* Wszystkie pola formularza są obowiązkowe.
-* Niepoprawne uzupełnienie skutkuje pokazaniem błędu przy danym polu.
-* Jeśli używany wariant SDK zawiera OCR – pojawi się ikona aparatu umożliwiająca odczyt danych karty.
-* Po poprawnym wypełnieniu formularza, przycisk aktywacji staje się aktywny.
+- Wszystkie pola formularza są obowiązkowe.
+- Niepoprawne uzupełnienie skutkuje pokazaniem błędu przy danym polu.
+- Jeśli używany wariant SDK zawiera OCR – pojawi się ikona aparatu umożliwiająca odczyt danych karty.
+- Po poprawnym wypełnieniu formularza, przycisk aktywacji staje się aktywny.
+- Sposób inicjacji płatności rekurencyjnych można określić za pomocą parametru `recurringAction` typu `APCardActivationRecurringAction`. Domyślnie aktywacja karty odbywa się bez pobierania opłaty (`initWithoutPayment`).
+- Opcjonalny parametr `customPayButtonTitle` pozwala zastąpić domyślny tekst przycisku aktywacji.
+- Opcjonalny parametr `customActivationFeeText` pozwala zastąpić domyślną informację o opłacie aktywacyjnej. Własny tekst jest używany niezależnie od wartości `recurringAction`.
+- Opcjonalne parametry `customerFirstName` i `customerLastName` umożliwiają wstępne uzupełnienie imienia i nazwiska w formularzu.
 
-{% hint style="warning" %}
-**Ważne**: W zależności od tego czy zostanie przekazany `payTappedCallback` czy `paymentViewCallback` SDK realizuje różne scenariusze, jeśli planujesz przetwarzać transakcje po stronie aplikacji nie przekazuj `paymentViewCallback` do modelu danych oraz adekwatnie jeśli chcesz aby SDK przeprowadziło pełny proces transakcji nie przekazuj `payTappedCallback`.
-{% endhint %}
+📌 Ważne: W zależnośći od tego czy zostanie przekazany `payTappedCallback` czy `paymentViewCallback` SDK realizuje różne scenariusze, jeśli planujesz przetwarzać transakcje po stronie aplikacji nie przekazuj `paymentViewCallback` do modelu danych oraz adekwatnie jeśli chcesz aby SDK przeprowadziło pełny proces transakcji nie przekazuj `payTappedCallback`.
 
 ### Samodzielna komunikacja z serwisem Autopay
 
-**SDK** udostępnia szereg metod pozwalających na samodzielną obsługę płatności z serwisem **Autopay**. Tak samo jak w przypadku korzystania z dedykowanych widoków, na początku trzeba przygotować obiekt konfiguracyjny `APConfig` a następnie przekazać go podczas inicjalizacji klasy `Autopay` lub w przypadku Obj-C `AutopayObjC`.
+**SDK** udostępnia szereg metod pozwalających na samodzielną obsługę płatności z serwisem **Autopay**. Tak samo jak w przypadku korzystania z dedykowanych widoków, na początku trzeba przygotować obiekt konfiguracyjny `APConfig` a następnie przekazać go podczas inicjalizacji klasy `Autopay`.
 
-```swift
+```Swift
     Autopay(
         config: APConfig
     )
 ```
 
-Wszystkie metody dostępne są z obiektu _Autopay_.
+Wszystkie metody dostępne są z obiektu *Autopay*.
 
 #### Pobieranie listy kanałów płatności
 
 Swift
 
-`func getGatewayList() async throws -> [APGateway]`
+`func getGatewayList() async throws -> APGatewayList` 
 
-Obj-c
+Wywołanie tej metody zwraca w rezultacie listę dostępnych kanałów płatności oraz grup w podanej konfiguracji. Najistotniejszym elementem w dalszej komunikacji z serwisem **Autopay** będzie parametr **APGateway**.*gatewayId*, który posłuży do rozpoczynania transakcji, a także pozwala na pobranie regulaminów i opłaty konsumenckiej dla danego kanału płatności.
 
-`func getGatewayList(completion: @escaping ([APGateway]?, NSError?) -> Void)`
+📌 Ważne: Zwracane kanały nie są filtrowane ani sortowane, zalecane jest odfiltrować kanały niezgodne dla danej waluty, kwoty i kanały niekatywne oraz posortować zgodnie z polem `order`.
 
-Wywołanie tej metody zwraca w rezultacie listę dostępnych kanałów płatności w podanej konfiguracji. Najistotniejszym elementem w dalszej komunikacji z serwisem **Autopay** będzie parametr **APGateway**._gatewayId_, który posłuży do rozpoczynania transakcji, a także pozwala na pobranie regulaminów i opłaty konsumenckiej dla danego kanału płatności.
+#### Pobieranie pogrupowanej listy kanałów płatności
+
+Swift
+
+`func getGroupedGatewayList() async throws -> [APGroupedGatewayItem]` 
+
+Wywołanie tej metody zwraca w rezultacie listę dostępnych kanałów płatności oraz grup w podanej konfiguracji. Zwracana jest lista obiektów w pogrupowanej strukturze grupa i kanały płatności do niej przynależne. Zakres danych zwracanych w tej metodzie jest taki sam jak w przypadku metody `getGatewayList() -> APGatewayList`.
+
+📌 Ważne: Zwracane kanały są posortowoane po polu `order` zarówno grupy jak i kanały płatności znajdujące się pod nią, ale nie są wykonywane żadne operacje filtrowania, zalecane jest odfiltrować kanały niezgodne dla danej waluty i kwoty oraz kanały nieaktywne.
 
 #### Pobieranie regulaminów
 
 Swift
 
 `func getRegulations(gatewayId: Int) async throws -> APRegulations`
-
-Obj-c
-
-`func getRegulations(gatewayId: Int, completion: @escaping (APRegulationsObjC?, NSError?) -> Void)`
 
 Wywołanie tej metody zwraca listę regulaminów dla wybranego kanału płatności na podstawie jego identyfikatora. Pobieranie regulaminów nie jest wymagane, ale zalecane, ze względu na możliwą wymagalność ich akceptacji, która będzie musiała być przekazana jako parametry w obiekcie przekazywanym do metody rozpoczynającej transakcję w serwisie **Autopay**.
 
@@ -1138,11 +1094,7 @@ Swift
 
 `func getCustomerFee(gatewayId: Int, amount: Double) async throws -> APCustomerFee`
 
-Obj-c
-
-`func getCustomerFee(gatewayId: Int, amount: Double, completion: @escaping (APCustomerFee?, NSError?) -> Void)`
-
-Opcjonalna metoda zwracająca informację o wymaganej opłacie konsumenckiej i jej odbiorcy. Opłata konsumencka zależna jest od identyfikatora wybranego kanału płatności oraz kwoty transakcji. Nie jest to wymagane w celu rozpoczęcia transakcji, jednak informacja o tej opłacie pojawi się na stronie z adresu przekierowania z obiektu transakcji.
+Opcjonalna metoda zwracająca informację o wymaganej opłacie konsumenckiej i jej odbiorcy. Opłata konsumencka zależna jest od identyfikatora wybranego kanału płatności oraz kwoty transakcji. Nie jest to wymagane w celu rozpoczęcia transakcji, jednak informacja o tej opłacie pojawi się na stronie z adresu przekierowania z obiektu transakcji. 
 
 #### Rozpoczynanie transakcji
 
@@ -1150,42 +1102,40 @@ Swift
 
 `func startTransaction(transactionData: APTransactionData) async throws -> APTransaction`
 
-Obj-c
+Kluczowa metoda rozpoczynająca transakcję w serwisie **Autopay**. Na podstawie obiektu *transactionData* tworzony jest request pozwalający na dokonanie transakcji. 
+Jedynym wymaganym parametrem tej klasy jest kwota *amount*, a brak uzupełnienia parametru takiego jak *gatewayId*, będzie skutkować adresem przekierowania, na którym będzie możliwość wyboru kanału płatności.
+Dodatkowo istnieje opcjonalny parametr orderId jest to identyfikator transakcji, musi on zawierać przynajmniej 1 a maksymalnie 32 znaki z zakresu "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_", jeśli nie spełni tego kryterium lub nie jest podany, będzie wygenerowany automatycznie przez SDK.
 
-`func startTransaction(transactionData: APTransactionData, completion: @escaping (APTransaction?, NSError?) -> Void)`
-
-Kluczowa metoda rozpoczynająca transakcję w serwisie **Autopay**. Na podstawie obiektu _transactionData_ tworzony jest request pozwalający na dokonanie transakcji.\
-Jedynym wymaganym parametrem tej klasy jest kwota _amount_, a brak uzupełnienia parametru takiego jak _gatewayId_, będzie skutkować adresem przekierowania, na którym będzie możliwość wyboru kanału płatności.\
 Istnieje kilka kluczowych metod, które aktualizują parametry obiektu, niektóre z nich są wymagane dla poszczególnych kanałów płatności:
 
 **Funkcje ogólne**
 
-* `func setCustomerEmail(_ customerEmail: String)` - adres email klienta
-* `func setCustomerPhone(_ customerPhone: String)` - numer telefonu klienta
-* `func setGatewayId(_ gatewayId: String)` - id kanału płatności (domyślnie 0)
-* `func setProductList(_ products: APProductList)` - lista produktów
-* `func setRegulations(regulations: [APRegulations])` - przekazywanie listy regulaminów ze stanami akceptacji <!-- TODO (zespół SDK): zaktualizować pod Objective-C -->
-* `func addParam(value: String, key: String)` - dodwanie parametrów reqestu na podstawie dostępnych w `APRequestDataParamKey` lub customowych
+- `func setCustomerEmail(_ customerEmail: String)` - adres email klienta
+- `func setCustomerPhone(_ customerPhone: String)` - numer telefonu klienta
+- `func setGatewayId(_ gatewayId: String)` - id kanału płatności (domyślnie 0)
+- `func setProductList(_ products: APProductList)` - lista produktów
+- `func setRegulations(regulations: [APRegulations])` - przekazywanie listy regulaminów ze stanami akceptacji
+- `func addParam(value: String, key: String)` - dodwanie parametrów reqestu na podstawie dostępnych w `APRequestDataParamKey` lub customowych
 
 **Apple Pay**
 
-* `func setApplePayPaymentToken(_ paymentToken: PKPaymentToken)` - token transakcji Apple Pay otrzymany z PassKit
+- `func setApplePayPaymentToken(_ paymentToken: PKPaymentToken)` - token transakcji Apple Pay otrzymany z PassKit
 
 **Blik**
 
-* `func setBlikCode(_ blikCode: String)` - kod BLIK
+- `func setBlikCode(_ blikCode: String)` - kod BLIK
 
 **Płatność kartą**
 
-* `func setRecurringAction(_ recurringAction: APRecurringActionEnum)`
+- `func setRecurringAction(_ recurringAction: APRecurringActionEnum)` 
 
 Dla płatności kartą z płatnością automatyczną należy dodać **recurringAction** - `initWithPayment`
 
-Dla aktywacji karty płatniczej należy dodać **recurringAction** - `initWithRefund`
+Dla aktywacji karty płatniczej należy ustawić **recurringAction** na `initWithoutPayment` (aktywacja bez płatności) lub `initWithRefund` (aktywacja z pobraniem wpłaty, która następnie zostanie zwrócona klientowi).
 
-W rezutacie do wykonanej transakcji otrzymamy obiekt **APTransaction** - można go obsłużyć otwierając url _redirectUrl_ w dedykowanym widoku _WebView_. Brak takiego zwracanego parametru lub jego pusta wartość, oznacza, że w dalszym kroku można sprawdzić status transakcji na podstawie parametru _orderId_.
+W rezutacie do wykonanej transakcji otrzymamy obiekt **APTransaction** - można go obsłużyć otwierając url *redirectUrl* w dedykowanym widoku *WebView*. Brak takiego zwracanego parametru lub jego pusta wartość, oznacza, że w dalszym kroku można sprawdzić status transakcji na podstawie parametru *orderId*.
 
-***
+****
 
 #### Sprawdzanie statusu transakcji
 
@@ -1193,42 +1143,44 @@ Swift
 
 `func getTransactionStatus(orderId: String) async throws -> APTransactionStatus`
 
-Obj-c
+Metoda pozwala na sprawdzenie statusu transakcji na podstawie jej identyfikatora - orderId, otrzymanego przy rozpoczynaniu transakcji jako parametr **APTransaction**.*orderId*. Zwracany obiekt `APTransactionStatus` określa status transakcji dla danego *orderId*.
 
-`func getTransactionStatus(orderId: String, completion: @escaping (APTransactionStatus?, NSError?) -> Void)`
+### Indywidualne kanały płatności
 
-Metoda pozwala na sprawdzenie statusu transakcji na podstawie jej identyfikatora - orderId, otrzymanego przy rozpoczynaniu transakcji jako parametr **APTransaction**._orderId_. Zwracany obiekt `APTransactionStatus` określa status transakcji dla danego _orderId_.
+**Autopay SDK** umożliwia użycia dedykowanych kanałów płatności, zamiast pełnej listy z grupami kanałów. Dla każdego kanału dostępne są oddzielne komponenty.
 
-### Indywidualne grupy płatności
+| **Kanał płatności** | **SwiftUI** | **UIKit** |
+|---|---|---|
+| BLIK | APBlikGatewayView | APBlikPaymentContainerView |
+| Karty | APCardGatewayView | APCardGatewayContainerView |
+| Apple Pay | APApplePayGatewayView | APApplePayGatewayContainerView |
+| Pozostałe kanały | APGenericGatewayView | APGenericGatewayContainerView |
 
-**Autopay SDK** umożliwia użycie dedykowanych kanałów płatności, zamiast pełnej listy kanałów. Dla każdej grupy dostępne są oddzielne komponenty.
+Wszystkie komponenty należy zainicjalizować przy pomocy obiektu `APGatewayBaseViewModelData`. 
 
-| **Grupa płatności** | **SwiftUI**               | **UIKit**                          |
-| ------------------- | ------------------------- | ---------------------------------- |
-| Banki               | APBankTransferGatewayView | APBankTransferGatewayContainerView |
-| BLIK                | APBlikGatewayView         | APBlikPaymentContainerView         |
-| Karty               | APCardGatewayView         | APCardGatewayContainerView         |
-| Apple Pay           | APApplePayGatewayView     | APApplePayGatewayContainerView     |
-| Visa Mobile         | APVisaGatewayView         | APVisaGatewayContainerView         |
-
-Wszystkie komponenty należy zainicjalizować przy pomocy obiektu `APGatewayBaseViewModelData`:
+W przypadku `APGenericGatewayView / APGenericGatewayContainerView` dodatkowym wymaganym parametrem jest `gatewayType: APGatewayType` określający typ kanału. 
 
 {% hint style="warning" %}
-**Ważne:** W przypadku osadzenia dowolnego wiodku pochodzącego z SDK przy użyciu SwiftUI należy przekazać obiekt styli `APStyleManager` jako `enviromentObject`.
+Natywne kanały płatności (Apple Pay, BLIK, Pałatność kartą) nie są obsługiwane przez ten widok i zostaną automatycznie przekierowane do przepływu WebView.
 {% endhint %}
 
-Przykładowa implementacja dla banków jako grupy kanałów płatności:
+📌 **Ważne:**
+W przypadku osadzenia dowolnego wiodku pochodzącego z SDK przy użyciu SwiftUI należy przekazać obiekt styli `APStyleManager` jako `enviromentObject`.
+
+Przykładowa implementacja dla BLIK jako indywidualny kanał płatności:
 
 {% tabs %}
-{% tab title="SwiftUI" %}
-```swiftui
-        APBankTransferGatewayView(
+{% tab title="APBlikGatewayView / APBlikGatewayContainerView" %}
+```SwiftUI
+        APBlikGatewayView(
             data: APGatewayBaseViewModelData(
                 config: APConfig,
                 amount: Double,
+                orderId: String?,
                 summary: String?,
                 customerEmail: String?,
                 customerPhone: String?,
+                customParams: [String: String]?,
                 paymentViewCallback: APPPaymentViewCallback?,
                 payTappedCallback: APPayTappedCallback?,
                 customerFeeDidUpdatedCallback: APCustomerFeeDidUpdatedCallback?,
@@ -1238,21 +1190,93 @@ Przykładowa implementacja dla banków jako grupy kanałów płatności:
 ```
 {% endtab %}
 
-{% tab title="UIKit" %}
-```uikit
-        APBankTransferGatewayContainerView(
+{% tab title="APBlikGatewayView / APBlikGatewayContainerView" %}
+```UIKit
+        APBlikGatewayContainerView(
             data: APGatewayBaseViewModelData(
                 config: APConfig,
                 amount: Double,
+                orderId: String?,
                 summary: String?,
                 customerEmail: String?,
                 customerPhone: String?,
+                customParams: [String: String]?,
                 paymentViewCallback: APPPaymentViewCallback?,
                 payTappedCallback: APPayTappedCallback?,
                 customerFeeDidUpdatedCallback: APCustomerFeeDidUpdatedCallback?,
                 tokenExpiredCallback: APTokenExpiredCallback?
             ),
-            styleManager: APStyleManager = .init()
+            styleManager: APStyleManager = .init(),
+            sizeChanged: @escaping (CGSize) -> Void
+        )
+```
+{% endtab %}
+{% endtabs %}
+
+### Indywidualny widok grupy
+
+**Autopay SDK** umożliwia użycia dedykowanego ekranu `APGenericGroupView / APGenericGroupContainerView` dla całej grupy kanałów płatności, zamiast pełnej listy z wszystkimi grupami lub indywidualnym kanałem płatności. Można wykorzystać ten ekarn w przypadku wyświetlenia listy banków.
+
+Komponenty należy zainicjalizować przy pomocy obiektu `APGatewayBaseViewModelData` oraz przekazując typ oczekiwanej grupy `groupType: APGatewayGroupType`. Jeśli zachodzi potrzeba wykluczenia jakiegoś kanału płatności należy w polu `excludedGateways` przekazać odpowiedni typ gateway.
+
+{% hint style="warning" %}
+Natywne kanały płatności (Apple Pay, BLIK, Pałatność kartą) nie są obsługiwane przez ten widok i zostaną automatycznie przekierowane do przepływu WebView.
+{% endhint %}
+
+📌 **Ważne:**
+W przypadku osadzenia dowolnego wiodku pochodzącego z SDK przy użyciu SwiftUI należy przekazać obiekt styli `APStyleManager` jako `enviromentObject`.
+
+![Widok generyczny grupy](../../.gitbook/assets/sdk/ios/00_generic_group.png)
+
+Przykładowa implementacja dla grupy kanałów płatności typu wallet:
+
+{% tabs %}
+{% tab title="APGenericGroupView / APGenericGroupContainerView" %}
+```SwiftUI
+        APGenericGroupView(
+            groupType: APGatewayGroupType,
+            excludedGateways: APExcluding? = nil,
+            data: APGatewayBaseViewModelData(
+                config: APConfig,
+                amount: Double,
+                orderId: String?,
+                summary: String?,
+                customerEmail: String?,
+                customerPhone: String?,
+                customerFirstName: String? = nil,
+                customerLastName: String? = nil,
+                customParams: [String: String]?,
+                paymentViewCallback: APPPaymentViewCallback?,
+                payTappedCallback: APPayTappedCallback?,
+                customerFeeDidUpdatedCallback: APCustomerFeeDidUpdatedCallback?,
+                tokenExpiredCallback: APTokenExpiredCallback?
+            )
+        ).environmentObject(APStyleManager)
+```
+{% endtab %}
+
+{% tab title="APGenericGroupView / APGenericGroupContainerView" %}
+```UIKit
+        APGenericGroupContainerView(
+            groupType: APGatewayGroupType,
+            excludedGateways: APExcluding? = nil,
+            data: APGatewayBaseViewModelData(
+                config: APConfig,
+                amount: Double,
+                orderId: String?,
+                summary: String?,
+                customerEmail: String?,
+                customerPhone: String?,
+                customerFirstName: String? = nil,
+        		   customerLastName: String? = nil,
+                customParams: [String: String]?,
+                paymentViewCallback: APPPaymentViewCallback?,
+                payTappedCallback: APPayTappedCallback?,
+                customerFeeDidUpdatedCallback: APCustomerFeeDidUpdatedCallback?,
+                tokenExpiredCallback: APTokenExpiredCallback?
+            ),
+            styleManager: APStyleManager = .init(),
+            sizeChanged: @escaping (CGSize) -> Void
         )
 ```
 {% endtab %}
@@ -1265,20 +1289,20 @@ Przykładowa implementacja dla banków jako grupy kanałów płatności:
 **SDK** umożliwa szereg globalnych personalizacji widoków, które udostępnia. Służy do tego metoda **APStyleManager** przekazywany jako `enviromentObject` w przypadku implementacji SwiftUI oraz atrybut `styleManager: APStyleManager` w inicjalizatorach w przypadku implementacji UIKit. Obiekt ten zawiera style domyślne oraz kolorystykę przedstawioną w aplikacji demonstracyjnej, tak by użytkownik mógł podmienić tylko to czego potrzebuje.
 
 {% tabs %}
-{% tab title="SwiftUI" %}
-```swiftui
+{% tab title="APStyleManager" %}
+```SwiftUI
 import AutopaySdk
 import SwiftUI
 
 class PaymentViewModel: ObservableObject {
-
+    
     lazy var styleManager: APStyleManager = {
         let styleManager = APStyleManager()
         styleManager.typography.labelLargeFont = .systemFont(ofSize: 12)
         styleManager.primaryButtonStyle.containerColor = APColor(light: .blue, dark: .yellow)
         return styleManager
     }()
-
+    
     lazy var config: APGatewayBaseViewModelData = {
         return APGatewayBaseViewModelData(
             config: SdkConfigManager.shared.config,
@@ -1295,14 +1319,14 @@ class PaymentViewModel: ObservableObject {
 }
 
 struct PaymentView: View {
-
+    
     @StateObject private var viewModel: PaymentViewModel = .init()
-
+    
     var body: some View {
         APGatewayListView(
             data: viewModel.config,
-            excludedGatewayPaymentGroups: [.applePay]) { group in
-                // did select group
+            excludedGateways: APExcluding(gateways: [.applePay])) { gateway in
+                // did select gateway
             }
             .background(.white)
             .environmentObject(viewModel.styleManager)
@@ -1311,20 +1335,20 @@ struct PaymentView: View {
 ```
 {% endtab %}
 
-{% tab title="UIKit" %}
-```uikit
+{% tab title="APStyleManager" %}
+```UIKit
 import AutopaySdk
 import UIKit
 
 class PaymentViewModel {
-
+    
     lazy var styleManager: APStyleManager = {
         let styleManager = APStyleManager()
         styleManager.typography.labelLargeFont = .systemFont(ofSize: 12)
         styleManager.primaryButtonStyle.containerColor = APColor(light: .blue, dark: .yellow)
         return styleManager
     }()
-
+    
     lazy var config: APGatewayBaseViewModelData = {
         return APGatewayBaseViewModelData(
             config: SdkConfigManager.shared.config,
@@ -1341,22 +1365,20 @@ class PaymentViewModel {
 }
 
 class PaymentViewController: UIViewController {
-
+    
     private var viewModel: PaymentViewModel = .init()
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupPaymentView()
     }
-
+    
     private func setupPaymentView() {
         let gatewayListView = APGatewayListContainerView(
             data: viewModel.config,
             styleManager: viewModel.styleManager,
-            excludedGatewayPaymentGroups: [.applePay]) { group in
-                // did select group
-            } deselectedPaymentGroupHandler: {
-                // did deselect group
+            excludedGateways: APExcluding(gateways: [.applePay])) { gateway in
+                // did select gateway
             }
         view.addSubview(gatewayListView)
         NSLayoutConstraint.activate([
@@ -1364,7 +1386,7 @@ class PaymentViewController: UIViewController {
             gatewayListView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
             gatewayListView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 16)
         ])
-
+        
         gatewayListView.attach(to: self)
 
     }
@@ -1377,124 +1399,137 @@ Klasa ta zawiera zestaw klas grupujących personalizację odpowiednich widoków 
 
 W klasie **APStyleManager** możemy dostarczyć personalizację poszczególnych elementów:
 
-* typography - zestaw czcionek oraz domyślnym kolorem tekstu.
-  * labelSmallFont - rozmiar 12, standardowa (400)
-  * labelMediumFont - rozmiar 14, standardowa (400)
-  * labelLargeFont - rozmiar 16, standardowa (400)
-  * labelXLargeFont - rozmiar 18, standardowa (400)
-  * labelSmallBoldFont - rozmiar 12, pogrubiona (500)
-  * defaultTextColor - domyślny kolor tekstu
-* primaryButtonStyle - zestaw parametrów stylizujacych przycisk główny (wypełniony) w SDK, używany w większości ekranów np. jako przycisk płatności lub innej głównej akcji.
-  * containerColor - kolor wypełnienia przycisku
-  * inactiveContainerColor - kolor wypełnienia przycisku w stanie zablokowanym
-  * textStyle - czcionka i kolor treści przycisku (czcionka w rozmiarze 18, waga standardowa (400))
-  * textInactiveStyle - czcionka i kolor treści przycisku w stanie zablokowanym (czcionka w rozmiarze 18, waga standardowa (400))
-  * borderColor - kolor obramowania przycisku
-  * inactiveBorderColor - kolor obramowania przycisku w stanie zablokowanym
-  * borderWidth - grubość obramowania
-  * radius - promień zaokąglenia przycisku
-  * minHeight - minimalna wysokość przycisku
-* secondaryButtonStyle - zestaw parametrów stylizujacych przycisk dodatkowy (obramowany) w SDK, użwany w dialogu z odnośnikami do Regulaminów, dialogu przewalutowania
-  * containerColor - kolor wypełnienia przycisku
-  * inactiveContainerColor - kolor wypełnienia przycisku w stanie zablokowanym
-  * textStyle - czcionka i kolor treści przycisku (czcionka w rozmiarze 18, waga standardowa (400))
-  * textInactiveStyle - czcionka i kolor treści przycisku w stanie zablokowanym (czcionka w rozmiarze 18, waga standardowa (400))
-  * borderColor - kolor obramowania przycisku
-  * inactiveBorderColor - kolor obramowania przycisku w stanie zablokowanym
-  * borderWidth - grubość obramowania
-  * radius - promień zaokąglenia przycisku
-  * minHeight - minimalna wysokość przycisku
-* tertiaryButtonStyle - zestaw parametrów stylizujacych przycisk pomocniczny (obramowany) w SDK, używany w sekcji regulaminów
-  * containerColor - kolor wypełnienia przycisku
-  * inactiveContainerColor - kolor wypełnienia przycisku w stanie zablokowanym
-  * textStyle - czcionka i kolor treści przycisku (czcionka w rozmiarze 12, waga standardowa (400))
-  * textInactiveStyle - czcionka i kolor treści przycisku w stanie zablokowanym (czcionka w rozmiarze 12, waga standardowa (400))
-  * borderColor - kolor obramowania przycisku
-  * inactiveBorderColor - kolor obramowania przycisku w stanie zablokowanym
-  * borderWidth - grubość obramowania
-  * radius - promień zaokąglenia przycisku
-  * minHeight - minimalna wysokość przycisku
-* bankGridStyle - zestaw parametrów stylizujacych siatkę banków na grupie Przelewy bankowe
-  * columns - liczba kolumn w siatce banków
-  * cellHeight - wysokość komórki z ikoną banku
-  * radius - promień załamania obramowania komórki
-  * backgroundColor - kolor wypełnienia komórki wewnątrz obramowania
-  * checkedBorderColor - kolor obramowania zaznaczonego banku
-  * uncheckedBorderColor - kolor obramowania banku gdy nie jest zaznaczony
-* checkboxStyle - zestaw parametrów stylizujacych widoki typu checkbox
-  * checkedColor - kolor wypełnienia zaznaczonego checkboxa
-  * uncheckedColor - kolor obramowania w stanie domyślnym niezaznaczonym
-  * errorColor - kolor obramowania w przpadku błędu spowodowanego niezaznaczeniem checkboxa
-* dccPaymentFormStyle - zestaw parametrów stylizujących okno z formularzem przewalutowania przy płatności kartą
-  * selectedBorderColor - kolor obramowania etykiety zaznaczonej waluty
-  * unselectedBorderColor - kolor obramowania etykiety niezaznaczonej waluty
-  * cellRadius - promień załamania obrammowania etykiety z walutą
-  * cellBackgroundColor - kolor wypełnienia etykiety z walutą wewnątrz obramowania
-* dialogStyle - zestaw parametrów stylizujących wyświetlane okna w SDK
-  * dialogRadius - zaokrąglenie okna
-  * dialogBackgroundColor - kolor okna
-* loaderStyle - zestaw parametrów stylizujących widoki ładowania danych
-  * color - kolor loadera
-  * size - rozmiar loadera
-* paymentMethodButtonStyle - zestaw parametrów stylizujących przycisk kanału płatności na liście kanałów płatności
-  * containerColor - kolor wypełnienia przycisku
-  * inactiveContainerColor - kolor wypełnienia przycisku w stanie zablokowanym
-  * textStyle - czcionka i kolor treści przycisku (czcionka w rozmiarze 16, waga standardowa (400))
-  * textInactiveStyle - czcionka i kolor treści przycisku w stanie zablokowanym (czcionka w rozmiarze 16, waga standardowa (400))
-  * borderColor - kolor obramowania przycisku
-  * inactiveBorderColor - kolor obramowania przycisku w stanie zablokowanym
-  * borderWidth - grubość obramowania
-  * iconColor - kolor ikon na przycisku - tylko w przypadku Karty płatniczej oraz Przelewów bankowych, pozostałe przyciski mają ikony wielokolorowe odpowiadające ich markom
-  * radius - promień zaokąglenia przycisku
-  * minHeight - minimalna wysokość przycisku
-* paymentMethodTitleStyle - zestaw parametrów stylizujących tytuł kanału płatności, po wybraniu danej formy i rozwinięciu jej szczegółów
-  * backgroundColor - kolor tła
-  * iconColor - kolor ikon na przycisku - tylko w przypadku Karty płatniczej oraz Przelewów bankowych, pozostałe przyciski mają ikony wielokolorowe odpowiadające ich markom
-  * textStyle - kolor i styl tekstu elementu (czcionka w rozmiarze 16, waga standardowa (400))
-  * radius - promień załamania tła
-* radioButtonStyle - zestaw parametrów stylizujacych widoki typu radio button
-  * checkedColor - kolor w stanie zaznaczonym
-  * uncheckedColor - kolor w stanie odznaczonym
-* switchStyle - zestaw parametrów stylizujących widoki typu switch
-  * checkedThumbColor - kolor przełącznika w stanie zaznaczonym
-  * uncheckedThumbColor - kolor przełącznika w stanie niezaznaczonym
-  * checkedTrackColor - kolor tła w stanie zaznaczonym
-  * uncheckedTrackColor - kolor tła w stanie niezaznaczonym
-  * checkedBorderColor - kolor obramowania w stanie zaznaczonym
-  * uncheckedBorderColor - kolor obramowania w stanie niezaznaczonym
-* paymentSummaryStyle - zestaw parametrów stylizujących etykietę z podsumowaniem płatności
-  * backgroundColor - kolor tła etykiety
-  * borderColor - kolor obramowania etykiety
-  * borderWidth - grubość obramowania etykiety
-  * dividerColor - kolor separatora w etykiecie
-  * dividerHeight - grubość separatora w etykiecie
-  * radius - promień załamania obramowania etykiety
-* textInputStyle - zestaw parametrów stylizujacych widoki wprowadzania danych tekstowych
-  * inputTextStyle - kolor i czcionka tekstu wprowadzanego (czcionka w rozmiarze 16, waga standardowa (400))
-  * labelTextStyle - kolor i styl tekstu etykiety nad widokiem (czcionka w rozmiarze 14, waga standardowa (400))
-  * errorTextStyle - kolor i styl tekstu błędu pod widokiem (czcionka w rozmiarze 14, waga standardowa (400))
-  * borderInactiveColor - kolor obramowania w stanie domyślnym
-  * borderActiveColor - kolor obramowania w stanie zaznaczonym
-  * borderErrorColor - kolor obramowania w przypadku błędu w formularzu
-  * backgroundColor - kolor tła wewnatrz obramowania
-  * trailingIconsColor - kolor ikon dodatkowych
-  * radius - promień załamania obramowania
-  * strokeWidth - grubość obramowania
-  * spaceBetweenInputs - odległość między polami w formularzu
-* errorColor - kolor błędów
-* footerIconsColor - kolor ikon partnerów wystepujący na dole listy kanałów płatności
+- typography - zestaw czcionek oraz domyślnym kolorem tekstu.
+    - labelSmallFont - rozmiar 12, standardowa (400)
+    - labelMediumFont - rozmiar 14, standardowa (400)
+    - labelLargeFont - rozmiar 16, standardowa (400)
+    - labelXLargeFont - rozmiar 18, standardowa (400)
+    - labelSmallBoldFont - rozmiar 12, pogrubiona (500)
+    - defaultTextColor - domyślny kolor tekstu
+- primaryButtonStyle - zestaw parametrów stylizujacych przycisk główny (wypełniony) w SDK, używany w większości ekranów np. jako przycisk płatności lub innej głównej akcji. 
+    - containerColor - kolor wypełnienia przycisku
+    - inactiveContainerColor - kolor wypełnienia przycisku w stanie zablokowanym
+    - textStyle - czcionka i kolor treści przycisku (czcionka w rozmiarze 18, waga standardowa (400))
+    - textInactiveStyle - czcionka i kolor treści przycisku w stanie zablokowanym (czcionka w rozmiarze 18, waga standardowa (400))
+    - borderColor - kolor obramowania przycisku
+    - inactiveBorderColor - kolor obramowania przycisku w stanie zablokowanym
+    - borderWidth - grubość obramowania
+    - radius - promień zaokąglenia przycisku
+    - minHeight - minimalna wysokość przycisku
+- secondaryButtonStyle - zestaw parametrów stylizujacych przycisk dodatkowy (obramowany) w SDK, użwany w dialogu z odnośnikami do Regulaminów, dialogu przewalutowania
+    - containerColor - kolor wypełnienia przycisku
+    - inactiveContainerColor - kolor wypełnienia przycisku w stanie zablokowanym
+    - textStyle - czcionka i kolor treści przycisku (czcionka w rozmiarze 18, waga standardowa (400))
+    - textInactiveStyle - czcionka i kolor treści przycisku w stanie zablokowanym (czcionka w rozmiarze 18, waga standardowa (400))
+    - borderColor - kolor obramowania przycisku
+    - inactiveBorderColor - kolor obramowania przycisku w stanie zablokowanym
+    - borderWidth - grubość obramowania
+    - radius - promień zaokąglenia przycisku
+    - minHeight - minimalna wysokość przycisku
+- tertiaryButtonStyle - zestaw parametrów stylizujacych przycisk pomocniczny (obramowany) w SDK, używany w sekcji regulaminów
+    - containerColor - kolor wypełnienia przycisku
+    - inactiveContainerColor - kolor wypełnienia przycisku w stanie zablokowanym
+    - textStyle - czcionka i kolor treści przycisku (czcionka w rozmiarze 12, waga standardowa (400))
+    - textInactiveStyle - czcionka i kolor treści przycisku w stanie zablokowanym (czcionka w rozmiarze 12, waga standardowa (400))
+    - borderColor - kolor obramowania przycisku
+    - inactiveBorderColor - kolor obramowania przycisku w stanie zablokowanym
+    - borderWidth - grubość obramowania
+    - radius - promień zaokąglenia przycisku
+    - minHeight - minimalna wysokość przycisku
+- genericGroupGridStyle - zestaw parametrów stylizujacych siatkę kanałów płatności na generycznym ekranie grupy
+    - columns - liczba kolumn w siatce kanałów płatności
+    - cellHeight - wysokość komórki z ikoną kanału płatności
+    - radius - promień załamania obramowania komórki
+    - backgroundColor - kolor wypełnienia komórki wewnątrz obramowania
+    - checkedBorderColor - kolor obramowania zaznaczonej komórki
+    - uncheckedBorderColor - kolor obramowania komórki gdy nie jest zaznaczony
+    - inactiveBorderColor - kolor obramowania komórki w stanie nieaktywnym
+- checkboxStyle - zestaw parametrów stylizujacych widoki typu checkbox
+    - checkedColor - kolor wypełnienia zaznaczonego checkboxa
+    - uncheckedColor - kolor obramowania w stanie domyślnym niezaznaczonym
+    - errorColor - kolor obramowania w przpadku błędu spowodowanego niezaznaczeniem checkboxa
+- dccPaymentFormStyle - zestaw parametrów stylizujących okno z formularzem przewalutowania przy płatności kartą
+    - selectedBorderColor - kolor obramowania etykiety zaznaczonej waluty
+    - unselectedBorderColor - kolor obramowania etykiety niezaznaczonej waluty
+    - cellRadius - promień załamania obrammowania etykiety z walutą
+    - cellBackgroundColor - kolor wypełnienia etykiety z walutą wewnątrz obramowania
+- dialogStyle - zestaw parametrów stylizujących wyświetlane okna w SDK
+    - dialogRadius - zaokrąglenie okna
+    - dialogBackgroundColor - kolor okna
+- loaderStyle - zestaw parametrów stylizujących widoki ładowania danych
+    - color - kolor loadera
+    - size - rozmiar loadera
+- paymentListTileStyle - zestaw parametrów stylizujących rozwijalny przycisk grupy oraz kanału płatności na liście.
+    - containerColor - kolor wypełnienia przycisku
+    - containerInactiveColor - kolor wypełnienia przycisku w stanie zablokowanym
+    - borderColor - kolor obramowania przycisku
+    - inactiveBorderColor - kolor obramowania przycisku w stanie zablokowanym
+    - borderWidth - grubość obramowania
+    - borderInactiveWidth - grubość obramowania w stanie zablokowanym
+    - leadingIconColor - kolor ikon na przycisku po lewej - tylko w przypadku ikon jednokolorowych, ikony wielokolorowe pozostają w kolorystyce odpowiadającej ich markom
+    - trailingIconColor - kolor ikon na przycisku po prawej
+    - titleStyle - czcionka i kolor treści przycisku (czcionka w rozmiarze 16, waga standardowa (400))
+    - titleInactiveStyle - czcionka i kolor treści przycisku w stanie zablokowanym (czcionka w rozmiarze 16, waga standardowa (400))
+    - subtitleStyle - czcionka i kolor opisu grypy po rozwinięciu (czcionka w rozmiarze 14, waga standardowa (400))
+    - expandedCornerRadius - promień zaokąglenia przycisku w stanie rozwiniętym
+    - collapsedCornerRadius - promień zaokąglenia przycisku w stanie zwiniętym
+    - minCollapsedHeight - minimalna wysokość przycisku w stanie zwiniętym
+    - dividerColor - kolor separatora pomiędzy elementem grupy a kanałami płatności
+    - dividerHeight - wysokść separatora pomiędzy elementem grupy a kanałami płatności
+    - itemGridStyle - zestaw parametrów siatki kanałów płatności po rozwinięciu grupy
+    	- columns - ilość wyświetlanych kolumn
+    	- cellHeight - wysokość komórki z kanałem płatności
+    	- cornerRadius - promień zaokąglenia komórki z kanałem płatności
+    	- backgroundColor - kolor tła komórki z kanałem płatności
+    	- borderColor - kolor obramowania komórki z kanałem płatności
+    	- borderInactiveColor - kolor obramowania komórki z kanałem płatności w stanie nieaktywnym
+    	- borderWidth grubość obramowania komórki z kanałem płatności
+- paymentMethodTitleStyle - zestaw parametrów stylizujących tytuł kanału płatności, po wybraniu danej formy i rozwinięciu jej szczegółów
+    - backgroundColor - kolor tła
+    - iconColor - kolor ikon na przycisku - tylko w przypadku Karty płatniczej oraz Przelewów bankowych, pozostałe przyciski mają ikony wielokolorowe odpowiadające ich markom
+    - textStyle - kolor i styl tekstu elementu (czcionka w rozmiarze 16, waga standardowa (400))
+    - radius - promień załamania tła
+- radioButtonStyle - zestaw parametrów stylizujacych widoki typu radio button
+    - checkedColor - kolor w stanie zaznaczonym
+    - uncheckedColor - kolor w stanie odznaczonym
+- switchStyle - zestaw parametrów stylizujacych widoki typu switch
+    - checkedThumbColor - kolor przełącznika w stanie zaznaczonym
+    - uncheckedThumbColor - kolor przełącznika w stanie niezaznaczonym
+    - checkedTrackColor - kolor tła w stanie zaznaczonym
+    - uncheckedTrackColor - kolor tła w stanie niezaznaczonym
+    - checkedBorderColor - kolor obramowania w stanie zaznaczonym
+    - uncheckedBorderColor - kolor obramowania w stanie niezaznaczonym
+- paymentSummaryStyle - zestaw parametrów stylizujących etykietę z podsumowaniem płatności
+    - backgroundColor - kolor tła etykiety
+    - borderColor - kolor obramowania etykiety
+    - borderWidth - grubość obramowania etykiety
+    - dividerColor - kolor separatora w etykiecie
+    - dividerHeight - grubość separatora w etykiecie
+    - radius - promień załamania obramowania etykiety
+- textInputStyle - zestaw parametrów stylizujacych widoki wprowadzania danych tekstowych
+    - inputTextStyle - kolor i czcionka tekstu wprowadzanego (czcionka w rozmiarze 16, waga standardowa (400))
+    - labelTextStyle - kolor i styl tekstu etykiety nad widokiem (czcionka w rozmiarze 14, waga standardowa (400))
+    - errorTextStyle - kolor i styl tekstu błędu pod widokiem (czcionka w rozmiarze 14, waga standardowa (400))
+    - borderInactiveColor - kolor obramowania w stanie domyślnym
+    - borderActiveColor - kolor obramowania w stanie zaznaczonym
+    - borderErrorColor - kolor obramowania w przypadku błędu w formularzu
+    - backgroundColor - kolor tła wewnatrz obramowania
+    - trailingIconsColor - kolor ikon dodatkowych
+    - radius - promień załamania obramowania
+    - strokeWidth - grubość obramowania
+    - spaceBetweenInputs - odległość między polami w formularzu
+- errorColor - kolor błędów
+- footerIconsColor - kolor ikon partnerów wystepujący na dole listy kanałów płatności
 
-Dodatkowo jako developer możesz zmienić wartość nagłówka na płatności typu BLIK oraz Przelewy bakowego przekazując odpowiednie tłumaczenie do obiektu _APGatewayBaseViewModelData_: **blikContentHeaderTitle** oraz **bankContentHeaderTitle**.
+Dodatkowo jako developer możesz zmienić wartość nagłówka na płatności typu BLIK przekazując odpowiednie tłumaczenie do obiektu *APGatewayBaseViewModelData*: **blikContentHeaderTitle**.
 
-### Przykładowe personalizacje
+### Przykładowe personalizacje 
 
-**Typografia**
+##### Typografia
 
 Przykład zmiany czcionek na inną wagę oraz rozmiar, wraz ze zmianą koloru czcionki
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.typography.labelSmallFont = .systemFont(ofSize: 10, weight: .light)
     styleManager.typography.labelMediumFont = .systemFont(ofSize: 13, weight: .light)
@@ -1503,28 +1538,14 @@ Przykład zmiany czcionek na inną wagę oraz rozmiar, wraz ze zmianą koloru cz
     styleManager.typography.labelSmallBoldFont = .systemFont(ofSize: 10, weight: .heavy)
     styleManager.typography.defaultTextColor = APColor(light: .brown, dark: .yellow)
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.typography.labelSmallFont = .systemFont(ofSize: 10, weight: .light)
-styleManager.typography.labelMediumFont = .systemFont(ofSize: 13, weight: .light)
-styleManager.typography.labelLargeFont = .systemFont(ofSize: 15, weight: .light)
-styleManager.typography.labelXLargeFont = .systemFont(ofSize: 20, weight: .light)
-styleManager.typography.labelSmallBoldFont = .systemFont(ofSize: 10, weight: .heavy)
-styleManager.typography.defaultTextColor = [[APColor alloc] initWithLight:UIColor.brownColor dark:UIColor.yellowColor];
-```
-{% endtab %}
-{% endtabs %}
+![Style typografia](../../.gitbook/assets/sdk/ios/00_style_font.png)
 
-**Przycisk główny**
+##### Przycisk główny
 
 Przykład zmiany parametrów głównego przycisku.
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.primaryButtonStyle.containerColor = APColor(light: .orange)
     styleManager.primaryButtonStyle.containerInactiveColor = APColor(light: .orange.opacity(0.4))
@@ -1541,30 +1562,14 @@ Przykład zmiany parametrów głównego przycisku.
         color: APColor(light: .gray.opacity(0.4))
     )
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.primaryButtonStyle.containerColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.primaryButtonStyle.containerInactiveColor = [[APColor alloc] initWithLight:[UIColor.orangeColor colorWithAlphaComponent:0.4]];
-styleManager.primaryButtonStyle.borderColor = [[APColor alloc] initWithLight:UIColor.blueColor];
-styleManager.primaryButtonStyle.borderInactiveColor = [[APColor alloc] initWithLight:[UIColor.blueColor colorWithAlphaComponent:0.4]];
-styleManager.primaryButtonStyle.borderWidth = 1;
-styleManager.primaryButtonStyle.cornerRadius = 15;
-styleManager.primaryButtonStyle.textStyle = [[APTextStyle alloc] initWithFont:[UIFont systemFontOfSize:20 weight:UIFontWeightHeavy] color:[[APColor alloc] initWithLight:UIColor.grayColor]];
-styleManager.primaryButtonStyle.textInactiveStyle = [[APTextStyle alloc] initWithFont:[UIFont systemFontOfSize:20 weight:UIFontWeightHeavy] color:[[APColor alloc] initWithLight:[UIColor.grayColor colorWithAlphaComponent:0.4]]];
-```
-{% endtab %}
-{% endtabs %}
+![Style przycisk główny](../../.gitbook/assets/sdk/ios/00_style_button_1.png)
 
-**Przycisk dodatkowy**
+##### Przycisk dodatkowy
 
 Przykład zmiany parametrów dodatkowego przycisku.
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.secondaryButtonStyle.containerColor = APColor(light: .gray)
     styleManager.secondaryButtonStyle.containerInactiveColor = APColor(light: .gray.opacity(0.4))
@@ -1580,29 +1585,14 @@ Przykład zmiany parametrów dodatkowego przycisku.
         color: APColor(light: .orange.opacity(0.4))
     )
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.secondaryButtonStyle.containerColor = [[APColor alloc] initWithLight:UIColor.grayColor];
-styleManager.secondaryButtonStyle.containerInactiveColor = [[APColor alloc] initWithLight:[UIColor.grayColor colorWithAlphaComponent:0.4]];
-styleManager.secondaryButtonStyle.borderColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.secondaryButtonStyle.borderInactiveColor = [[APColor alloc] initWithLight:[UIColor.orangeColor colorWithAlphaComponent:0.4]];
-styleManager.secondaryButtonStyle.cornerRadius = 15;
-styleManager.secondaryButtonStyle.textStyle = [[APTextStyle alloc] initWithFont:[UIFont systemFontOfSize:20 weight:UIFontWeightHeavy] color:[[APColor alloc] initWithLight:UIColor.orangeColor]];
-styleManager.secondaryButtonStyle.textInactiveStyle = [[APTextStyle alloc] initWithFont:[UIFont systemFontOfSize:20 weight:UIFontWeightHeavy] color:[[APColor alloc] initWithLight:[UIColor.orangeColor colorWithAlphaComponent:0.4]]];
-```
-{% endtab %}
-{% endtabs %}
+![Style przycisk dodatkowy](../../.gitbook/assets/sdk/ios/00_style_button_2.png)
 
-**Przycisk pomocniczy**
+##### Przycisk pomocniczy
 
 Przykład zmiany parametrów pomocniczego przycisku.
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.tertiaryButtonStyle.containerColor = APColor(light: .gray)
     styleManager.tertiaryButtonStyle.containerInactiveColor = APColor(light: .gray.opacity(0.4))
@@ -1618,178 +1608,121 @@ Przykład zmiany parametrów pomocniczego przycisku.
         color: APColor(light: .orange.opacity(0.4))
     )
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.tertiaryButtonStyle.containerColor = [[APColor alloc] initWithLight:UIColor.grayColor];
-styleManager.tertiaryButtonStyle.containerInactiveColor = [[APColor alloc] initWithLight:[UIColor.grayColor colorWithAlphaComponent:0.4]];
-styleManager.tertiaryButtonStyle.borderColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.tertiaryButtonStyle.borderInactiveColor = [[APColor alloc] initWithLight:[UIColor.orangeColor colorWithAlphaComponent:0.4]];
-styleManager.tertiaryButtonStyle.cornerRadius = 15;
-styleManager.tertiaryButtonStyle.textStyle = [[APTextStyle alloc] initWithFont:[UIFont systemFontOfSize:15 weight:UIFontWeightLight] color:[[APColor alloc] initWithLight:UIColor.orangeColor]];
-styleManager.tertiaryButtonStyle.textInactiveStyle = [[APTextStyle alloc] initWithFont:[UIFont systemFontOfSize:15 weight:UIFontWeightLight] color:[[APColor alloc] initWithLight:[UIColor.orangeColor colorWithAlphaComponent:0.4]]];
-```
-{% endtab %}
-{% endtabs %}
+![Style przycisk pomocniczy](../../.gitbook/assets/sdk/ios/00_style_button_3.png)
 
-**Siatka banków**
+##### Generyczna grupa
 
-Przykład zmiany parametrów siatki banków na grupie Przelewy bankowe
+Przykład zmiany parametrów generycznego widoku grupy.
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
-    styleManager.bankGridStyle.columns = 1
-    styleManager.bankGridStyle.cellHeight = 120
-    styleManager.bankGridStyle.radius = 5
-    styleManager.bankGridStyle.checkedBorderColor = APColor(light: .orange)
-    styleManager.bankGridStyle.uncheckedBorderColor = APColor(light: .orange.opacity(0.4))
-    styleManager.bankGridStyle.backgroundColor = APColor(light: .gray)
+    styleManager.genericGroupGridStyle.columns = 2
+    styleManager.genericGroupGridStyle.cellHeight = 120
+    styleManager.genericGroupGridStyle.radius = 30
+    styleManager.genericGroupGridStyle.backgroundColor = APColor(light: .gray)
+    styleManager.genericGroupGridStyle.checkedBorderColor = APColor(light: .orange)
+    styleManager.genericGroupGridStyle.uncheckedBorderColor = APColor(light: .black)
+    styleManager.genericGroupGridStyle.inactiveBorderColor = APColor(light: .brown)
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.bankGridStyle.columns = 1;
-styleManager.bankGridStyle.cellHeight = 120;
-styleManager.bankGridStyle.radius = 5;
-styleManager.bankGridStyle.checkedBorderColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.bankGridStyle.uncheckedBorderColor = [[APColor alloc] initWithLight:[UIColor.orangeColor colorWithAlphaComponent:0.4]];
-styleManager.bankGridStyle.backgroundColor = [[APColor alloc] initWithLight:UIColor.grayColor];
-```
-{% endtab %}
-{% endtabs %}
+![Style siatka banków](../../.gitbook/assets/sdk/ios/00_style_generic_grid.png)
 
-**Checkbox**
+##### Checkbox
 
 Przykład zmiany parametrów siatki banków na grupie Przelewy bankowe
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.checkboxStyle.checkedColor = APColor(light: .orange)
     styleManager.checkboxStyle.uncheckedColor = APColor(light: .gray)
     styleManager.checkboxStyle.errorColor = APColor(light: .red)
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.checkboxStyle.checkedColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.checkboxStyle.uncheckedColor = [[APColor alloc] initWithLight:UIColor.grayColor];
-styleManager.checkboxStyle.errorColor = [[APColor alloc] initWithLight:UIColor.redColor];
-```
-{% endtab %}
-{% endtabs %}
+![Style chceckbox on](../../.gitbook/assets/sdk/ios/00_style_checkbox_on.png)
+![Style chceckbox off](../../.gitbook/assets/sdk/ios/00_style_checkbox_off.png)
 
-**Formularzem przewalutowania**
+##### Formularzem przewalutowania
 
 Przykład zmiany parametrów okna z formularzem przewalutowania przy płatności kartą
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.dccPaymentFormStyle.cellBackgroundColor = APColor(light: .gray.opacity(0.3))
     styleManager.dccPaymentFormStyle.selectedBorderColor = APColor(light: .orange)
     styleManager.dccPaymentFormStyle.unselectedBorderColor = APColor(light: .orange.opacity(0.4))
     styleManager.dccPaymentFormStyle.cellRadius = 5
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.dccPaymentFormStyle.cellBackgroundColor = [[APColor alloc] initWithLight:[UIColor.grayColor colorWithAlphaComponent:0.3]];
-styleManager.dccPaymentFormStyle.selectedBorderColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.dccPaymentFormStyle.unselectedBorderColor = [[APColor alloc] initWithLight:[UIColor.orangeColor colorWithAlphaComponent:0.4]];
-styleManager.dccPaymentFormStyle.cellRadius = 5;
-```
-{% endtab %}
-{% endtabs %}
+![Style dcc](../../.gitbook/assets/sdk/ios/00_style_dcc.png)
 
-**Okna dialogu**
+##### Okna dialogu
 
 Przykład zmiany parametrów okna dialogu
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.dialogStyle.dialogBackgroundColor = APColor(light: .white)
     styleManager.dialogStyle.dialogRadius = 5
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.dialogStyle.dialogBackgroundColor = [[APColor alloc] initWithLight:UIColor.whiteColor];
-styleManager.dialogStyle.dialogRadius = 5;
-```
-{% endtab %}
-{% endtabs %}
+![Style dialog](../../.gitbook/assets/sdk/ios/00_style_dialog.png)
 
-**Loader**
+##### Loader
 
 Przykład zmiany parametrów komponentu ładowania danych
 
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.loaderStyle.size = 30
     styleManager.loaderStyle.color = APColor(light: .orange)
 ```
 
-```sbjective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.loaderStyle.size = 30;
-styleManager.loaderStyle.color = [[APColor alloc] initWithLight:UIColor.orangeColor];
-```
+![Style loader](../../.gitbook/assets/sdk/ios/00_style_loader.png)
 
-**Przycisków kanału płatności**
+##### Przycisków kanału płatności i grupy na liście
 
-Przykład zmiany parametrów przycisków kanału płatności na liście kanałów płatności
+Przykład zmiany parametrów przycisków na liście kanałów płatności i grup
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
-    styleManager.paymentMethodButtonStyle.containerColor = APColor(light: .gray)
-    styleManager.paymentMethodButtonStyle.borderColor = APColor(light: .orange)
-    styleManager.paymentMethodButtonStyle.cornerRadius = 15
-    styleManager.paymentMethodButtonStyle.iconColor = APColor(light: .orange)
-    styleManager.paymentMethodButtonStyle.textStyle = APTextStyle(
+    styleManager.paymentListTileStyle.containerColor = APColor(light: .gray)
+    styleManager.paymentListTileStyle.containerInactiveColor = APColor(light: .gray.opacity(0.4))
+    styleManager.paymentListTileStyle.borderColor = APColor(light: .black)
+    styleManager.paymentListTileStyle.borderInactiveColor = APColor(light: .brown)
+    styleManager.paymentListTileStyle.titleStyle = APTextStyle(
         font: .systemFont(ofSize: 20, weight: .heavy),
-        color: APColor(light: .orange)
+        color: APColor(light: .black)
     )
+    styleManager.paymentListTileStyle.titleInactiveStyle = APTextStyle(
+        font: .systemFont(ofSize: 20, weight: .light),
+        color: APColor(light: .black.opacity(0.4))
+    )
+    styleManager.paymentListTileStyle.subtitleStyle = APTextStyle(
+        font: .systemFont(ofSize: 15, weight: .light),
+        color: APColor(light: .black)
+    )
+    styleManager.paymentListTileStyle.expandedCornerRadius = 30
+    styleManager.paymentListTileStyle.collapsedCornerRadius = 10
+    styleManager.paymentListTileStyle.minCollapsedHeight = 80
+    styleManager.paymentListTileStyle.dividerHeight = 3
+    styleManager.paymentListTileStyle.dividerColor = APColor(light: .orange)
+    styleManager.paymentListTileStyle.itemGridStyle.columns = 1
+    styleManager.paymentListTileStyle.itemGridStyle.cellHeight = 120
+    styleManager.paymentListTileStyle.itemGridStyle.cornerRadius = 5
+    styleManager.paymentListTileStyle.itemGridStyle.backgroundColor = APColor(light: .gray)
+    styleManager.paymentListTileStyle.itemGridStyle.borderColor = APColor(light: .black)
+    styleManager.paymentListTileStyle.itemGridStyle.borderInactiveColor = APColor(light: .gray.opacity(0.4))
+    styleManager.paymentListTileStyle.itemGridStyle.borderWidth = 2
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.paymentMethodButtonStyle.containerColor = [[APColor alloc] initWithLight:UIColor.grayColor];
-styleManager.paymentMethodButtonStyle.borderColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.paymentMethodButtonStyle.cornerRadius = 15;
-styleManager.paymentMethodButtonStyle.iconColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.paymentMethodButtonStyle.textStyle = [[APTextStyle alloc] initWithFont:[UIFont systemFontOfSize:20 weight:UIFontWeightHeavy] color:[[APColor alloc] initWithLight:UIColor.orangeColor]];
-```
-{% endtab %}
-{% endtabs %}
+![Style przycisk kanału i grupy](../../.gitbook/assets/sdk/ios/00_style_button_payment.png)
 
-**Tytułu kanału płatności**
+##### Tytułu kanału płatności
 
 Przykład zmiany parametrów tytułu kanału płatności po wybraniu danej formy i rozwinięciu jej szczegółów
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.paymentMethodTitleStyle.backgroundColor = APColor(light: .gray)
     styleManager.paymentMethodTitleStyle.iconColor = APColor(light: .orange)
@@ -1799,26 +1732,14 @@ Przykład zmiany parametrów tytułu kanału płatności po wybraniu danej formy
         color: APColor(light: .orange)
     )
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.paymentMethodTitleStyle.backgroundColor = [[APColor alloc] initWithLight:UIColor.grayColor];
-styleManager.paymentMethodTitleStyle.iconColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.paymentMethodTitleStyle.radius = 15;
-styleManager.paymentMethodTitleStyle.textStyle = [[APTextStyle alloc] initWithFont:[UIFont systemFontOfSize:20 weight:UIFontWeightHeavy] color:[[APColor alloc] initWithLight:UIColor.orangeColor]];
-```
-{% endtab %}
-{% endtabs %}
+![Style tytuł kanału](../../.gitbook/assets/sdk/ios/00_style_payment_title.png)
 
-**Podsumowanie płatności**
+##### Podsumowanie płatności
 
 Przykład zmiany parametrów komponentu z podsumowaniem płatności
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.paymentSummaryStyle.backgroundColor = APColor(light: .white)
     styleManager.paymentSummaryStyle.borderColor = APColor(light: .orange)
@@ -1827,50 +1748,27 @@ Przykład zmiany parametrów komponentu z podsumowaniem płatności
     styleManager.paymentSummaryStyle.dividerColor = APColor(light: .orange)
     styleManager.paymentSummaryStyle.dividerHeight = 2
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.paymentSummaryStyle.backgroundColor = [[APColor alloc] initWithLight:UIColor.whiteColor];
-styleManager.paymentSummaryStyle.borderColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.paymentSummaryStyle.borderWidth = 2;
-styleManager.paymentSummaryStyle.radius = 5;
-styleManager.paymentSummaryStyle.dividerColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.paymentSummaryStyle.dividerHeight = 2;
-```
-{% endtab %}
-{% endtabs %}
+![Style podsumowanie](../../.gitbook/assets/sdk/ios/00_style_summary.png)
 
-**RadioButton**
+##### RadioButton
 
-Przykład zmiany parametrów komponentu typu radio button
+Przykład zmiany parametrów komponentu typu radio button 
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.radioButtonStyle.checkedColor = APColor(light: .orange)
     styleManager.radioButtonStyle.uncheckedColor = APColor(light: .gray)
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.radioButtonStyle.checkedColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.radioButtonStyle.uncheckedColor = [[APColor alloc] initWithLight:UIColor.grayColor];
-```
-{% endtab %}
-{% endtabs %}
+![Style radioButton on](../../.gitbook/assets/sdk/ios/00_style_radio_on.png)
+![Style radioButton off](../../.gitbook/assets/sdk/ios/00_style_radio_off.png)
 
-**Switch / Toggle**
+##### Switch / Toggle
 
 Przykład zmiany parametrów komponentu typu switch / toggle
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.switchStyle.checkedThumbColor = APColor(light: .orange)
     styleManager.switchStyle.uncheckedThumbColor = APColor(light: .gray)
@@ -1879,28 +1777,14 @@ Przykład zmiany parametrów komponentu typu switch / toggle
     styleManager.switchStyle.checkedBorderColor = APColor(light: .orange)
     styleManager.switchStyle.uncheckedBorderColor = APColor(light: .orange.opacity(0.4))
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.switchStyle.checkedThumbColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.switchStyle.uncheckedThumbColor = [[APColor alloc] initWithLight:UIColor.grayColor];
-styleManager.switchStyle.checkedTrackColor = [[APColor alloc] initWithLight:UIColor.blackColor];
-styleManager.switchStyle.uncheckedTrackColor = [[APColor alloc] initWithLight:UIColor.grayColor];
-styleManager.switchStyle.checkedBorderColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.switchStyle.uncheckedBorderColor = [[APColor alloc] initWithLight:[UIColor.orangeColor colorWithAlphaComponent:0.4]];
-```
-{% endtab %}
-{% endtabs %}
+![Style switch](../../.gitbook/assets/sdk/ios/00_style_switch.png)
 
-**Pole tekstowe**
+##### Pole tekstowe
 
 Przykład zmiany parametrów pola tekstowego do wprowadzania danych
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.textInputStyle.inputTextStyle = APTextStyle(
             font: .systemFont(ofSize: 20, weight: .heavy),
@@ -1922,61 +1806,27 @@ Przykład zmiany parametrów pola tekstowego do wprowadzania danych
     styleManager.textInputStyle.radius = 5
     styleManager.textInputStyle.spaceBetweenInputs = 25
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.textInputStyle.inputTextStyle = [[APTextStyle alloc] initWithFont:[UIFont systemFontOfSize:20 weight:UIFontWeightHeavy] color:[[APColor alloc] initWithLight:UIColor.blueColor]];
-styleManager.textInputStyle.labelTextStyle = [[APTextStyle alloc] initWithFont:[UIFont systemFontOfSize:15 weight:UIFontWeightHeavy] color:[[APColor alloc] initWithLight:UIColor.blueColor]];
-styleManager.textInputStyle.errorTextStyle = [[APTextStyle alloc] initWithFont:[UIFont systemFontOfSize:12 weight:UIFontWeightHeavy] color:[[APColor alloc] initWithLight:UIColor.redColor]];
-styleManager.textInputStyle.backgroundColor = [[APColor alloc] initWithLight:UIColor.grayColor];
-styleManager.textInputStyle.borderActiveColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.textInputStyle.borderInactiveColor = [[APColor alloc] initWithLight:[UIColor.orangeColor colorWithAlphaComponent:0.4]];
-styleManager.textInputStyle.borderErrorColor = [[APColor alloc] initWithLight:UIColor.redColor];
-styleManager.textInputStyle.trailingIconsColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-styleManager.textInputStyle.radius = 5;
-styleManager.textInputStyle.spaceBetweenInputs = 25;
-```
-{% endtab %}
-{% endtabs %}
+![Style pola tekstowego](../../.gitbook/assets/sdk/ios/00_style_input.png)
 
-**Stopka logo partnerów**
+##### Stopka logo partnerów
 
 Przykład zmiany koloru ikon stopki z logo partnerów
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.footerIconsColor = APColor(light: .orange)
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.footerIconsColor = [[APColor alloc] initWithLight:UIColor.orangeColor];
-```
-{% endtab %}
-{% endtabs %}
+![Style stopki](../../.gitbook/assets/sdk/ios/00_style_footer.png)
 
-**Kolor błędu**
+##### Kolor błędu
 
 Przykład zmiany koloru ikon błędu
 
-{% tabs %}
-{% tab title="Swift" %}
-```swift
+```Swift
     let styleManager = APStyleManager()
     styleManager.errorColor = APColor(light: .black)
 ```
-{% endtab %}
 
-{% tab title="Objective-C" %}
-```objective-c
-APStyleManager *styleManager = [APStyleManager new];
-styleManager.errorColor = [[APColor alloc] initWithLight:UIColor.blackColor];
-```
-{% endtab %}
-{% endtabs %}
+![Style stopki](../../.gitbook/assets/sdk/ios/00_style_error.png)
