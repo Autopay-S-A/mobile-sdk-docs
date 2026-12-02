@@ -5,7 +5,6 @@
 ## Zacznij tutaj
 
 * [O Płatnościach Online Autopay](zacznij-tutaj/getting-started.md)
-* [Wybierz sposób integracji](zacznij-tutaj/choose-integration.md)
 * [Środowisko testowe i produkcyjne](zacznij-tutaj/environments.md)
 
 ## Bramka Płatności Online
