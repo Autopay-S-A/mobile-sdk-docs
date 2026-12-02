@@ -60,7 +60,7 @@ gdzie
 b. Rozpoczęcie transakcji. Wywołanie POST z koszykiem.
 
 {% hint style="info" %}
-Opcja szczegółowo omówiona w części [Koszyk produktów](../dane-transakcji/product-basket.md#koszyk-produktów).
+Opcja szczegółowo omówiona w części [Koszyk produktów](../dane-transakcji/product-basket.md#koszyk-produktow).
 {% endhint %}
 
 > ServiceID = 2

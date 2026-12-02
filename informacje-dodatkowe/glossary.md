@@ -26,7 +26,7 @@
 
 **Koszyk produktów** – jest to informacja o składowych płatności, przekazywana (w Linku płatności) do Systemu w celu późniejszego jej przetwarzania. Każdy produkt koszyka opisują dwa obowiązkowe pola: kwota składowa oraz pole pozwalające przekazać parametry charakterystyczne dla produktu.
 
-**Link płatności** – żądanie umożliwiające start Transakcji wejściowej (opisanej w części [Rozpoczęcie transakcji](../bramka-platnosci-online/podstawowy-proces-platnosci/start-transaction.md#rozpoczęcie-transakcji)). Można go stosować bezpośrednio na stronach www (metoda POST), natomiast w mailach do Klientów należy posłużyć się _Przedtransakcją_ w celu uzyskania krótkiego linka do płatności (metoda GET).
+**Link płatności** – żądanie umożliwiające start Transakcji wejściowej (opisanej w części [Rozpoczęcie transakcji](../bramka-platnosci-online/podstawowy-proces-platnosci/start-transaction.md#rozpoczecie-transakcji)). Można go stosować bezpośrednio na stronach www (metoda POST), natomiast w mailach do Klientów należy posłużyć się _Przedtransakcją_ w celu uzyskania krótkiego linka do płatności (metoda GET).
 
 **Model Płatnika** – model, w którym prowizję za przeprowadzoną transakcję opłaca klient na rzecz AP (koszt doliczany do kwoty transakcji). W tym przypadku klient podczas płatności akceptuje również regulamin AP.
 

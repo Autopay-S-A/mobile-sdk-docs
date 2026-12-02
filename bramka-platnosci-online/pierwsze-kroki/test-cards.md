@@ -26,7 +26,7 @@ Imię, nazwisko i CVV mogą być dowolne, a data ważności — dowolna z przysz
 | `4444444444447706`<br>`5555555555555706` | ✅ Udana | Zapisanie karty (`GatewayID=1503`, aktywacja z 3DS challenge, komunikat RPAN), potem udane obciążenia: `RecurringAction=AUTO` bez udziału Klienta i `MANUAL` z 3DS. |
 | `4444444444447805`<br>`5555555555555805` | ✅ Udana | Płatność cykliczna o stałej kwocie (FIXED): aktywacja z 3DS challenge i udane kolejne obciążenia. |
 
-Kartę do scenariusza odrzuconego obciążenia znajdziesz w [scenariuszach testowych](test-scenarios.md#płatności-automatyczne-kartą) (scenariusz 5).
+Kartę do scenariusza odrzuconego obciążenia znajdziesz w [scenariuszach testowych](test-scenarios.md#platnosci-automatyczne-karta) (scenariusz 5).
 
 ## Portfele — wynik sterowany kwotą
 

@@ -42,11 +42,11 @@ W modelu **Whitelabel** należy zintegrować się zgodnie z opisem, a następnie
 Usługa umożliwia obciążenie karty, której szczegóły podano na bezpiecznej formatce kartowej SDK, a sam start transakcji wykonuje backend aplikacji mobilnej.
 {% endhint %}
 
-Oprócz odpowiedniego GatewayID - 1500 dla płatności jednorazowej lub 1503 dla aktywacji płatności automatycznej (oraz innych parametrów) – należy podać uzyskany z SDK PaymentToken oraz parametr WalletType=SDK\_NATIVE (opis w części [Rozpoczęcie transakcji z dodatkowymi parametrami](../dane-transakcji/additional-parameters.md#rozpoczęcie-transakcji-z-dodatkowymi-parametrami))
+Oprócz odpowiedniego GatewayID - 1500 dla płatności jednorazowej lub 1503 dla aktywacji płatności automatycznej (oraz innych parametrów) – należy podać uzyskany z SDK PaymentToken oraz parametr WalletType=SDK\_NATIVE (opis w części [Rozpoczęcie transakcji z dodatkowymi parametrami](../dane-transakcji/additional-parameters.md#rozpoczecie-transakcji-z-dodatkowymi-parametrami))
 
 ### Wywołanie Przedtransakcji
 
-Obowiązkowym elementem w przypadku przedtransakcji jest przesłanie backendowo (używając np. cURL) standardowego komunikatu startu transakcji (patrz [Rozpoczęcie transakcji](../podstawowy-proces-platnosci/start-transaction.md#rozpoczęcie-transakcji)), z nagłówkiem 'BmHeader' o wartości: 'pay-bm-continue-transaction-url':
+Obowiązkowym elementem w przypadku przedtransakcji jest przesłanie backendowo (używając np. cURL) standardowego komunikatu startu transakcji (patrz [Rozpoczęcie transakcji](../podstawowy-proces-platnosci/start-transaction.md#rozpoczecie-transakcji)), z nagłówkiem 'BmHeader' o wartości: 'pay-bm-continue-transaction-url':
 
 Przykład nagłówka
 
@@ -123,7 +123,7 @@ Kolejność atrybutów do wyliczenia Hash musi być zgodna z ich numeracją.
 | 2              | redirecturl | TAK      | string{1,100} | Adres do kontynuacji transakcji rozpoczętej przez komunikat przedtransakcji.                                                                                                                                                          |
 | 3              | orderID     | TAK      | string{1,32}  | Identyfikator transakcji nadany w Serwisie Partnera i przekazany w starcie transakcji.                                                                                                                                                |
 | 4              | remoteID    | TAK      | string{1,20}  | Unikalny identyfikator transakcji nadany w Systemie AP.                                                                                                                                                                               |
-| nd.            | hash        | TAK      | string{1,128} | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczeństwo-transakcji). **Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez herwis**. |
+| nd.            | hash        | TAK      | string{1,128} | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczenstwo-transakcji). **Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez herwis**. |
 
 ### Odpowiedź na Przedtransakcję – brak kontynuacji transakcji
 
@@ -169,7 +169,7 @@ Kolejność atrybutów do wyliczenia Hash musi być zgodna z ich numeracją.
 | 4              | reason        | NIE      | string{1,1000}  | Wyjaśnienie przyczyny odrzucenia zlecenia (dla confirmation=NOTCONFIRMED), jeśli jest ona dostępna.                                                                                                                                                                                                                           |
 | 5              | blikAMList    | NIE      | string{1,10000} | Lista dostępnych aplikacji mobilnych banków w opcji BLIK 0 OneClick (dla confirmation=NOTCONFIRMED oraz reason=ALIAS\_NONUNIQUE).                                                                                                                                                                                             |
 | 6              | paymentStatus | NIE      | enum            | <p>Status autoryzacji transakcji, przyjmuje wartości:<br>- PENDING – transakcja rozpoczęta<br>- SUCCESS – poprawna autoryzacja transakcji<br>- FAILURE – transakcja nie została zakończona poprawnie</p>                                                                                                                      |
-| nd.            | hash          | TAK      | string{1,128}   | <p>Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części <a href="../bezpieczenstwo/hashing.md#bezpieczeństwo-transakcji">Bezpieczeństwo transakcji</a>. <strong>Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis.</strong><br><strong>Wymagany dla confirmation=CONFIRMED.</strong></p> |
+| nd.            | hash          | TAK      | string{1,128}   | <p>Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części <a href="../bezpieczenstwo/hashing.md#bezpieczenstwo-transakcji">Bezpieczeństwo transakcji</a>. <strong>Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis.</strong><br><strong>Wymagany dla confirmation=CONFIRMED.</strong></p> |
 
 Format dla blikAMList:
 

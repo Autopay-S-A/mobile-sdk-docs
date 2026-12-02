@@ -24,7 +24,7 @@ Usługę (np. wysyłkę towaru) realizuj tylko raz — przy pierwszym ITN ze sta
 {% step %}
 ### Odeślij potwierdzenie
 
-Odeślij potwierdzenie zgodnie z [opisem odpowiedzi na ITN](../powiadomienia/itn.md#odpowiedź-na-powiadomienie-natychmiastowe). Brak poprawnej odpowiedzi powoduje [ponawianie](../powiadomienia/retry-policy.md).
+Odeślij potwierdzenie zgodnie z [opisem odpowiedzi na ITN](../powiadomienia/itn.md#odpowiedz-na-powiadomienie-natychmiastowe). Brak poprawnej odpowiedzi powoduje [ponawianie](../powiadomienia/retry-policy.md).
 {% endstep %}
 {% endstepper %}
 

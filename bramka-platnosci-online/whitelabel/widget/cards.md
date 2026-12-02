@@ -3,7 +3,7 @@
 ## Widget Kartowy - Przykład implementacji na stronie partnera
 
 {% hint style="warning" %}
-[Poniższy przykład kodu HTML](cards.md#omówienie-przykładowego-kodu-html-js-widget-kartowy-i-visamobile) powstał gównie w celach poglądowych. Aby go faktycznie uruchomić na swoim lokalnym komputerze, poniższy plik HTML musi zostać umieszczony pod jakąś lokalną domeną (dowolną, może być `test.local`). Ten HTML nie może być odpalany w przeglądarce w formie lokalnego pliku ponieważ eventyJS wymieniane pomiędzy IFRAME a stroną są weryfikowane pod kątem zgodności domeny (a wieć jakaś domena musi być obecna).
+[Poniższy przykład kodu HTML](cards.md#omowienie-przykladowego-kodu-html-js-widget-kartowy-i-visamobile) powstał gównie w celach poglądowych. Aby go faktycznie uruchomić na swoim lokalnym komputerze, poniższy plik HTML musi zostać umieszczony pod jakąś lokalną domeną (dowolną, może być `test.local`). Ten HTML nie może być odpalany w przeglądarce w formie lokalnego pliku ponieważ eventyJS wymieniane pomiędzy IFRAME a stroną są weryfikowane pod kątem zgodności domeny (a wieć jakaś domena musi być obecna).
 {% endhint %}
 
 Poniższa strona ma za zadanie imitować Front Merchanta, pokazując jakie elementy należy zaimplementować aby dokonać integracji z Widget'em Autopay.
@@ -116,7 +116,7 @@ Bezpieczne przekazania danych karty do systemu Autopay oraz pełny flow transakc
 * (5) Front Merchanta poprzez Event JavaScript otrzymuje z Widget'a token platniczy
 * (6) Front Merchanta przekazuje do Backendu Merchanta token płatniczy
 * (7) Następuje backendowy start [Przedtransakcji z paymentToken'em](../../zaawansowane-scenariusze-platnosci/pretransaction.md#przedtransakcja) otrzymanym wcześniej z frontu
-* (8) Autopay API zwraca URL [kontynuacji transakcji](../../zaawansowane-scenariusze-platnosci/pretransaction.md#odpowiedź-na-przedtransakcję--link-do-kontynuacji-transakcji) który posłuży przekierowania do startu transakcji z użytkownikiem
+* (8) Autopay API zwraca URL [kontynuacji transakcji](../../zaawansowane-scenariusze-platnosci/pretransaction.md#odpowiedz-na-przedtransakcje-link-do-kontynuacji-transakcji) który posłuży przekierowania do startu transakcji z użytkownikiem
 * (9) Backend Merchanta przekazuje do FrontuMerchanta URL przekierowujący
 * (10) Przekierowanie Cardholdera ze strony Merchanta na PayAutopay w celu autentykacji 3DS
 * Następuje weryfikacja 3DS (w zależności od decyzji banku może to być werfikacja pełna lub uproszczona)
