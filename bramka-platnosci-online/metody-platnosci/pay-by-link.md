@@ -6,7 +6,7 @@
 
 Szybki Przelew to forma płatności, która wymaga od Klienta samodzielnego przepisania danych do przelewu dostarczanych przez System. Jakiego typu jest dany Kanał płatności, mówi parametr gatewayType w odpowiedzi na wywołanie usługi „Odpytywanie o listę aktualnie dostępnych Kanałów Płatności". Dane do przelewu mogą być Klientowi wyświetlone:
 
-* na stronie AP (realizacja transakcji w oparciu o standardowy model startu transakcji opisany w części [Rozpoczęcie transakcji](../podstawowy-proces-platnosci/start-transaction.md#rozpoczęcie-transakcji))
+* na stronie AP (realizacja transakcji w oparciu o standardowy model startu transakcji opisany w części [Rozpoczęcie transakcji](../podstawowy-proces-platnosci/start-transaction.md#rozpoczecie-transakcji))
 * w serwisie Partnera (realizację transakcji bez przekierowania Klienta na stronę AP opisano poniżej)
 
 ### Wywołanie
@@ -86,7 +86,7 @@ Kolejność atrybutów do wyliczenia Hash musi być zgodna z ich numeracją.
 | 8              | title           | TAK      | string{1,140} | Pełny tytuł przelewu (ID wraz z doklejonym polem Description ze startu transakcji).                                                                                                                                                                                                                                                                                                   |
 | 9              | remoteID        | TAK      | string{1,20}  | Unikalny identyfikator przelewu nadany w Systemie AP.                                                                                                                                                                                                                                                                                                                                 |
 | 10             | bankHref        | TAK      | string{1,100} | Adres logowania w systemie bankowości internetowej, który można wykorzystać do stworzenia przycisku „Przejdź do banku".                                                                                                                                                                                                                                                               |
-| nd.            | hash            | TAK      | string{1,128} | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczeństwo-transakcji). **Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis**.                                                                                                                                                 |
+| nd.            | hash            | TAK      | string{1,128} | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczenstwo-transakcji). **Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis**.                                                                                                                                                 |
 
 {% hint style="warning" %}
 Powyższe informacje należy wykorzystać do wyświetlenia danych przelewowych oraz przekierowania użytkownika do strony logowania banku.

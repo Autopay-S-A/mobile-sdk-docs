@@ -1,8 +1,8 @@
 # Migracja z poprzednich wersji
 
 W pierwszym kroku usuwamy stary framework z sekcji **Framework, Libraries and Embedded Content**.  Dodanbie nowej wersji biblioteki jest możliwe za pomocą SPM lub Cocoapods opisane szczegółowo w sekcji:
-[1.1 Instalacja przez Swift Package Manager (SPM)](README.md#11-instalacja-przez-swift-package-manager-spm) lub 
-[1.2 Instalacja przez CocoaPods](README.md#12-instalacja-przez-cocoapods)
+[1.1 Instalacja przez Swift Package Manager (SPM)](README.md#id-1.1-instalacja-przez-swift-package-manager-spm) lub 
+[1.2 Instalacja przez CocoaPods](README.md#id-1.2-instalacja-przez-cocoapods)
 
 Najważniejsze aspekty migracji:
 

@@ -119,7 +119,7 @@ import AutopaySdk               // lub import AutopaySdkWithoutOCR
 
 ## 2. Tutorial - przykładowa implementacja
 
-Poniższy tutorial opisuje sposób integracji biblioteki w wariancie z wykorzystaniem tokenu transakcyjnego uzyskanego z backendu aplikacji (Wariant 2). Zalecany jest wariant mieszany – z użyciem `WebView` i tworzeniem transakcji po stronie backendu. Aplikacja otrzymuje jedynie link do kontynuacji, który następnie jest ładowany w komponencie [WebView](#webview--webviewcontainerview).
+Poniższy tutorial opisuje sposób integracji biblioteki w wariancie z wykorzystaniem tokenu transakcyjnego uzyskanego z backendu aplikacji (Wariant 2). Zalecany jest wariant mieszany – z użyciem `WebView` i tworzeniem transakcji po stronie backendu. Aplikacja otrzymuje jedynie link do kontynuacji, który następnie jest ładowany w komponencie [WebView](#webview-webviewcontainerview).
 
 Wykonaj poniższe czynności, aby zintegrować Twoją aplikację na Androida z **Autopay SDK**:
 
@@ -370,7 +370,7 @@ Po poprawnym wypełnieniu formularza przycisk rozpoczynania płatności zmieni s
 
 ![Formularz płatności Apple Pay](../../.gitbook/assets/sdk/ios/00_gateway_apple_pay.png)
 
-- Wymagane `merchantId` w `APConfig` oraz włączone capability opisane w [1.5 Uprawnienia, capabilities i manifest prywatności](#15-uprawnienia-capabilities-i-manifest-prywatności)
+- Wymagane `merchantId` w `APConfig` oraz włączone capability opisane w [1.5 Uprawnienia, capabilities i manifest prywatności](#id-1.5-uprawnienia-capabilities-i-manifest-prywatnosci)
 - SDK samodzielnie wykrywa dostępność usługi
 - Przycisk otwiera interfejs płatności Apple Pay
 

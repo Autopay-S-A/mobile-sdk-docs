@@ -8,7 +8,7 @@ Jeżeli interesuje Cię usługa - zgłoś się do swojego opiekuna biznesowego.
 
 ### Opis ogólny działania usługi płatności z potwierdzeniem merchanta
 
-Proces płatności z potwierdzeniem merchanta to model płatniczy, w którym środki klienta są wstępnie przyjmowane, a następnie – dopiero po decyzji merchanta – przekazywane Merchantowi do rozliczenia ([/transactionConfirm](#opis-metody-potwierdzającej-transakcję)) lub zwracana na rachunek Klienta ([/transactionCancel](../pozostale-operacje-api/cancel-transaction.md#anulowanie-nieopłaconej-transakcji)) na żądanie Merchanta albo na skutek upływu czasu. Umożliwia to weryfikację zamówienia, sprawdzenie dostępności towaru lub wykonanie dodatkowych procesów decyzyjnych, zanim środki faktycznie zostaną przekazane na rachunek bankowy Merchanta. Poniżej przedstawiono przebieg procesu zgodnie z diagramem sekwencji.
+Proces płatności z potwierdzeniem merchanta to model płatniczy, w którym środki klienta są wstępnie przyjmowane, a następnie – dopiero po decyzji merchanta – przekazywane Merchantowi do rozliczenia ([/transactionConfirm](#opis-metody-potwierdzajacej-transakcje)) lub zwracana na rachunek Klienta ([/transactionCancel](../pozostale-operacje-api/cancel-transaction.md#anulowanie-nieoplaconej-transakcji)) na żądanie Merchanta albo na skutek upływu czasu. Umożliwia to weryfikację zamówienia, sprawdzenie dostępności towaru lub wykonanie dodatkowych procesów decyzyjnych, zanim środki faktycznie zostaną przekazane na rachunek bankowy Merchanta. Poniżej przedstawiono przebieg procesu zgodnie z diagramem sekwencji.
 
 ```mermaid
 sequenceDiagram
@@ -65,11 +65,11 @@ W późniejszym momencie (asynchronicznie), po wykonaniu swoich procesów biznes
 
 ### Decyzja pozytywna – pobranie środków (/transactionConfirm)
 
-Jeżeli transakcja jest poprawna i zamówienie może zostać zrealizowane Merchant powinien wywołać endpoint [/transactionConfirm](#opis-metody-potwierdzającej-transakcję) co oznacza chęć przekazania środków do ostatecznego rozliczenia. Na potwierdzenie transakcji ma maksymalnie 120 minut (liczone od momentu otrzymania przez Autopay potwierdzenia autoryzacji). Potwierdzeniem ostatecznej akceptacji transakcji jest asynchroniczny komunikat ITN ze statusem **paymentStatus = SUCCESS**.
+Jeżeli transakcja jest poprawna i zamówienie może zostać zrealizowane Merchant powinien wywołać endpoint [/transactionConfirm](#opis-metody-potwierdzajacej-transakcje) co oznacza chęć przekazania środków do ostatecznego rozliczenia. Na potwierdzenie transakcji ma maksymalnie 120 minut (liczone od momentu otrzymania przez Autopay potwierdzenia autoryzacji). Potwierdzeniem ostatecznej akceptacji transakcji jest asynchroniczny komunikat ITN ze statusem **paymentStatus = SUCCESS**.
 
-### Decyzja negatywna – anulowanie transakcji ([/transactionCancel](../pozostale-operacje-api/cancel-transaction.md#anulowanie-nieopłaconej-transakcji)) lub timeout
+### Decyzja negatywna – anulowanie transakcji ([/transactionCancel](../pozostale-operacje-api/cancel-transaction.md#anulowanie-nieoplaconej-transakcji)) lub timeout
 
-Jeśli transakcja nie może zostać zrealizowana (np. brak towaru, błąd zamówienia, negatywna weryfikacja), Merchant powinien wywołać metodę [/transactionCancel](../pozostale-operacje-api/cancel-transaction.md#anulowanie-nieopłaconej-transakcji). Ostatecznie, jeśli merchant nie podejmie decyzji w odpowiednim czasie, może wystąpić **timeout**, co jest równoznaczne z automatycznym żądaniem anulowania transakcji przez Merchanta. Potwierdzenie anulowania transakcji jest wysyłka komunikatu ITN ze statusem **paymentStatus = FAILURE** - oznaczający zwrot środków do Klienta.
+Jeśli transakcja nie może zostać zrealizowana (np. brak towaru, błąd zamówienia, negatywna weryfikacja), Merchant powinien wywołać metodę [/transactionCancel](../pozostale-operacje-api/cancel-transaction.md#anulowanie-nieoplaconej-transakcji). Ostatecznie, jeśli merchant nie podejmie decyzji w odpowiednim czasie, może wystąpić **timeout**, co jest równoznaczne z automatycznym żądaniem anulowania transakcji przez Merchanta. Potwierdzenie anulowania transakcji jest wysyłka komunikatu ITN ze statusem **paymentStatus = FAILURE** - oznaczający zwrot środków do Klienta.
 
 ### Opis metody potwierdzającej transakcję
 
@@ -90,7 +90,7 @@ Kolejność atrybutów do wyliczenia Hash musi być zgodna z ich numeracją.
 | 1              | ServiceID | TAK      | integer        | Identyfikator Serwisu Partnera.                                                                                                                                                                                                                                                     |
 | 2              | MessageID | TAK      | string{32}     | Identyfikator komunikatu o długości 32 znaków alfanumerycznych alfabetu łacińskiego (np. na bazie UID), wartość pola musi być unikalna i wskazywać konkretne zlecenie wypłaty w Serwisie Partnera.                                                                                  |
 | 3              | RemoteID  | TAK      | string{1,20}   | Alfanumeryczny identyfikator transakcji nadany przez System oraz przekazywany do Partnera w komunikacie ITN transakcji wejściowej. Jego podanie spowoduje obciążenie karty zautoryzowanej w transakcji o wskazanym **RemoteID**, jeśli jest w stanie blokady (**status ON\_HOLD**). |
-| nd.            | Hash      | TAK      | string{1, 128} | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#przykładowe-obliczenia-wartości-funkcji-skrótu-w-odpytaniu-o-listę-kanałów-płatności)                                                            |
+| nd.            | Hash      | TAK      | string{1, 128} | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#przykladowe-obliczenia-wartosci-funkcji-skrotu-w-odpytaniu-o-liste-kanalow-platnosci)                                                            |
 
 ### Lista parametrów odpowiedzi metody potwierdzającej transakcję
 
@@ -100,7 +100,7 @@ Kolejność atrybutów do wyliczenia Hash musi być zgodna z ich numeracją.
 | 2              | messageID    | TAK      | string{1,20}   | <p>Pseudolosowy identyfikator komunikatu o długości 32 znaków alfanumerycznych alfabetu łacińskiego (np. na bazie UID). Pochodzi z żądania metody.<br><strong>Wymagany dla confirmation=CONFIRMED.</strong></p>                                                                                                                        |
 | 3              | confirmation | TAK      | string{1,100}  | <p>Status potwierdzenia przyjęcia zlecenia.<br>Może przyjmować dwie wartości:<br>- CONFIRMED – operacja powiodła się. <em><strong>UWAGA:</strong> Nie oznacza to wykonania obciążenia! System asynchronicznie dostarczy ITN z <strong>paymentStatus=SUCCESS</strong>.</em> - NOTCONFIRMED – operacja nie powiodła się.</p>             |
 | 4              | reason       | NIE      | string{1,1000} | Wyjaśnienie szczegółów przetwarzania żądania.                                                                                                                                                                                                                                                                                          |
-| nd.            | hash         | TAK      | string{1,128}  | <p>Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części <a href="../bezpieczenstwo/hashing.md#bezpieczeństwo-transakcji">Bezpieczeństwo transakcji</a>. <strong>Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis Partnera</strong>.<br><strong>Wymagany dla confirmation=CONFIRMED.</strong></p> |
+| nd.            | hash         | TAK      | string{1,128}  | <p>Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części <a href="../bezpieczenstwo/hashing.md#bezpieczenstwo-transakcji">Bezpieczeństwo transakcji</a>. <strong>Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis Partnera</strong>.<br><strong>Wymagany dla confirmation=CONFIRMED.</strong></p> |
 
 Przykładowa odpowiedź (XML):
 

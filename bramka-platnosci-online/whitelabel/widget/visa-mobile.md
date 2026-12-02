@@ -107,4 +107,4 @@ Obciążenie i zwrócenie wyniku:
 * (13) Następuje przesłanie stanu transakcji do bramki PayAutopay
 * (14) Bramka Autopay wysyła wynik transakcji do Merchanta w formie [ITN'a](../../powiadomienia/itn.md#powiadomienia-natychmiastowe-itn)
 
-[Kompletny przykład HTML/JS dla obu wariantów](cards.md#omówienie-przykładowego-kodu-html-js-widget-kartowy-i-visamobile).
+[Kompletny przykład HTML/JS dla obu wariantów](cards.md#omowienie-przykladowego-kodu-html-js-widget-kartowy-i-visamobile).

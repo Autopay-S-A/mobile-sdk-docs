@@ -149,7 +149,7 @@ Kolejność atrybutów do wyliczenia Hash musi być zgodna z ich numeracją.
 | 1              | ServiceID  | TAK      | string{1,10}  | Identyfikator Serwisu Partnera, nadawany w trakcie rejestracji usługi, jednoznacznie identyfikuje Serwis Partnera w Systemie płatności online.                                                                                        |
 | 2              | MessageID  | TAK      | string{32}    | Pseudolosowy identyfikator komunikatu o długości 32 znaków alfanumerycznych alfabetu łacińskiego (np. na bazie UID), wartość pola musi być unikalna dla Serwisu Partnera.                                                             |
 | 3              | ClientHash | TAK      | string{1,64}  | Identyfikator płatności automatycznej.                                                                                                                                                                                                |
-| nd.            | Hash       | TAK      | string{1,128} | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczeństwo-transakcji). **Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis**. |
+| nd.            | Hash       | TAK      | string{1,128} | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczenstwo-transakcji). **Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis**. |
 
 {% hint style="warning" %}
 Element Hash (komunikatu) służy do autentykacji dokumentu. Wartość tego elementu obliczana jest jako wartość funkcji skrótu z łańcucha zawierającego sklejone wartości wszystkich pól dokumentu oraz dołączonego klucza współdzielonego.
@@ -188,7 +188,7 @@ a) **CONFIRMED** – wartości parametrów są poprawne oraz parametr Hash są z
 b) **NOTCONFIRMED** – wartości w obu komunikatach są niepoprawne lub niezgodność Hash – operacja nieautentyczna;
 
 {% hint style="warning" %}
-Element hash (w odpowiedzi na komunikat) służy do autentykacji odpowiedzi i liczony jest z wartości parametrów odpowiedzi. Wartość tego elementu obliczana jest jako wartość funkcji skrótu z łańcucha zawierającego sklejone wartości wszystkich pól dokumentu (bez znaczników) oraz dołączonego klucza współdzielonego. Opis w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczeństwo-transakcji).
+Element hash (w odpowiedzi na komunikat) służy do autentykacji odpowiedzi i liczony jest z wartości parametrów odpowiedzi. Wartość tego elementu obliczana jest jako wartość funkcji skrótu z łańcucha zawierającego sklejone wartości wszystkich pól dokumentu (bez znaczników) oraz dołączonego klucza współdzielonego. Opis w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczenstwo-transakcji).
 {% endhint %}
 
 [Specyfikacja RPAN i RPDN](../powiadomienia/rpan-rpdn.md)
