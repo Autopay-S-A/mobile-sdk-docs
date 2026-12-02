@@ -76,6 +76,7 @@
   * [Migracja z poprzednich wersji](sdk-mobilne/ios/migracja.md)
   * [Demo App (IOS)](https://github.com/Autopay-S-A/autopay-sdk-pay-ios)
 * [Skąd wziąć token?](sdk-mobilne/token.md)
+* [Historia zmian SDK](sdk-mobilne/changelog.md)
 
 ## Wtyczki e-commerce
 

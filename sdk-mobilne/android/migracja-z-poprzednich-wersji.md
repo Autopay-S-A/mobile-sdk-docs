@@ -1,5 +1,12 @@
 # Migracja z poprzednich wersji
 
+## v4.1.0 → v4.1.1
+Zmieniono domyślny tryb aktywacji karty na `INIT_WITHOUT_PAYMENT` (kwota 0). Integracje w Wariancie I - patrz Aktywacja karty płatniczej. Aby zachować dotychczasowe zachowanie, ustaw `recurringActionType = APCardActivationRecurringAction.INIT_WITH_REFUND`.
+
+## v4.0 → v4.1
+Wersja 4.1.0 wprowadza zmiany niekompatybilne wstecz, wynikające z integracji z API `gatewaylist/v3` (grupy kanałów płatności, nowe modele, zmienione i usunięte widoki). Pełna lista zmian wraz z tabelą zamienników usuniętych klas, widoków i metod znajduje się w Changelogu we wpisie **v4.1.0**.
+
+## v3.x → v4.0
 W pierwszym kroku usuwamy plik `.aar` z starą wersją **SDK**. Dodawanie biblioteki do projektu odbywa się przy pomocy zależności pochodzącej z repozytorium Maven. Konfiguracja i dodawanie zależności opisana jest w pierwszym rozdziale dokumentacji.
 
 Najważniejsze aspekty migracji:

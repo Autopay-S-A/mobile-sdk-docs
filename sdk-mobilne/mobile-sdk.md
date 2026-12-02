@@ -75,6 +75,12 @@ W aplikacji mobilnej ekrany **SDK** mogą być wywoływane na dwa sposoby:
 * **Transakcja oraz dane użytkownika są bezpieczne** - wszelkie dane trzymane są w naszym centrum danych.
 * **Prostota implementacji w każdej aplikacji** - ułatwiamy pracę developerowi dostarczając proste do integracji narzędzie.
 
+| | |
+| --- | --- |
+| ![](../.gitbook/assets/sdk/about/00_about_1.png) | ![](../.gitbook/assets/sdk/about/00_about_2.png) |
+| ![](../.gitbook/assets/sdk/about/00_about_3.png) | ![](../.gitbook/assets/sdk/about/00_about_4.png) |
+| ![](../.gitbook/assets/sdk/about/00_about_5.png) | ![](../.gitbook/assets/sdk/about/00_about_6.png) |
+
 ## Sposoby wykorzystania Autopay SDK
 
 * Wybór metody płatności za towar w koszyku.
