@@ -379,7 +379,7 @@ AndroidView(
 
 ### Analiza rezultatu transakcji
 
-Rezultat transakcji jest otrzymywany w metodach `onPreTransactionDone` i `onActivationDone` i jest taki sam dla wszystkich typów transakcji/kanałów płatności. Rezultat transakcji zwracany przez kanał płatności jest tylko wstępną informacją o statusie transakcji (może być nullem). Jeśli w `APPreTransaction.redirectUrl` znajduje się wartość, **dokończenie transakcji należy wykonać** w `APWebView`. Jeśli w obiekcie `APPreTransaction` występuje parametr `reason` można spróbować go zmapować na enumerator `APErrorType`. Jeśli uda się zmapować, definicje wartości tego enuma są opisane w definicji klasy [APErrorType]( #aperrortype).
+Rezultat transakcji jest otrzymywany w metodach `onPreTransactionDone` i `onActivationDone` i jest taki sam dla wszystkich typów transakcji/kanałów płatności. Rezultat transakcji zwracany przez kanał płatności jest tylko wstępną informacją o statusie transakcji (może być nullem). Jeśli w `APPreTransaction.redirectUrl` znajduje się wartość, **dokończenie transakcji należy wykonać** w `APWebView`. Jeśli w obiekcie `APPreTransaction` występuje parametr `reason` można spróbować go zmapować na enumerator `APErrorType`. Jeśli uda się zmapować, definicje wartości tego enuma są opisane w definicji klasy [APErrorType](szczegolowy-opis-klas-i-metod.md#aperrortype).
 
 [Dla potwierdzenia rezultatu](../../bramka-platnosci-online/pozostale-operacje-api/transaction-status.md) należy skorzystać z metody `checkTransactionStatus()` z klasy `Autopay`.
 
