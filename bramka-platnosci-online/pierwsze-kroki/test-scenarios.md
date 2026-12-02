@@ -246,12 +246,12 @@ Scenariusze używają kanału `GatewayID=1503`. Rejestracja karty zwraca `Client
 | # | Scenariusz | Dane | Oczekiwany wynik |
 | --- | --- | --- | --- |
 | 1 | Rejestracja karty | `GatewayID=1503`, karta `4444444444447706` (Mastercard `5555555555555706`), 3DS challenge | ITN `SUCCESS` i RPAN |
-| 2 | Rejestracja karty z niepowodzeniem | `GatewayID=1503`, karta `4444444444444000`, CVV `251` | ITN `FAILURE` |
+| 2 | Rejestracja karty z niepowodzeniem | `GatewayID=1503`, karta `4444444444444000` (Mastercard `5555555555552000`) | ITN `FAILURE` |
 | 3 | Obciążenie automatyczne | `RecurringAction=AUTO`, `ClientHash` z rejestracji | Odpowiedź `PENDING`, ITN `SUCCESS` |
 | 4 | Obciążenie z udziałem Klienta (OneClick) | `RecurringAction=MANUAL`, `ClientHash` z rejestracji | Odpowiedź `PENDING` z linkiem do 3DS; po weryfikacji ITN `SUCCESS` |
 | 5 | Obciążenie odrzucone | rejestracja kartą `4444444444447714`, potem obciążenie | Odpowiedź `PENDING`, ITN `FAILURE` z `CARD_LIMIT_EXCEEDED` (61) |
 
-<!-- TODO: Scenariusz 2 — czekamy na kartę z nowych mocków, której rejestracja (1503 INIT) kończy się niepowodzeniem; karta 4444 4444 4444 4000 z CVV 251 pochodzi ze starych mocków. -->
+<!-- Scenariusz 2: tymczasowo karta do płatności jednorazowych (FRICTIONLESS_SUCCESS), która nie obsługuje 1503 INIT — rejestracja kończy się niepowodzeniem. Docelowo dedykowana karta z mocków kartowych. -->
 
 <details>
 
@@ -263,7 +263,7 @@ Scenariusze używają kanału `GatewayID=1503`. Rejestracja karty zwraca `Client
 2. Na stronie płatności podaj kartę `4444444444447706` (lub Mastercard `5555555555555706`), zatwierdź płatność i przejdź weryfikację 3DS.
 3. Odbierz i potwierdź ITN (`paymentStatus=SUCCESS`) oraz RPAN z `ClientHash`.
 
-**2. Rejestracja z niepowodzeniem** — jak wyżej, z CVV `251`; odbierz ITN z `paymentStatus=FAILURE`.
+**2. Rejestracja z niepowodzeniem** — jak wyżej, ale z kartą `4444444444444000` (lub Mastercard `5555555555552000`), która obsługuje wyłącznie płatności jednorazowe; odbierz ITN z `paymentStatus=FAILURE`.
 
 **3. Obciążenie automatyczne**
 
