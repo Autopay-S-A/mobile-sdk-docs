@@ -1,45 +1,35 @@
 # PrestaShop
 
+Wtyczka **Płatności Autopay dla PrestaShop** jest dostępna wyłącznie w serwisie PrestaShop Addons. Tam znajdziesz jej aktualną wersję, wymagania (obsługiwane wersje PrestaShop i PHP), instrukcję instalacji i konfiguracji oraz historię zmian.
 
+<a href="https://addons.prestashop.com/pl/inne-srodki-platnosci/49791-platnosci-autopay-dla-prestashop.html" class="button primary">Przejdź do wtyczki w PrestaShop Addons</a>
 
-## O wtyczce
+{% hint style="info" %}
+Autopay nie udostępnia plików wtyczki PrestaShop poza serwisem PrestaShop Addons. Pobieraj i aktualizuj wtyczkę tylko stamtąd — w ten sposób zawsze korzystasz z aktualnej, zweryfikowanej wersji.
+{% endhint %}
 
-<!-- TODO MIG-001: Źródło: Brak załączonej dokumentacji PrestaShop. Problem: Brak materiału źródłowego dla sekcji „O wtyczce”. Wymagana decyzja/materiał: Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji. -->
+## Jak zacząć
 
-> TODO MIG-001: Brak materiału źródłowego dla sekcji „O wtyczce”. Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji.
+{% stepper %}
+{% step %}
+### Zainstaluj wtyczkę z PrestaShop Addons
 
-## Wymagania
+Pobierz wtyczkę ze [strony w PrestaShop Addons](https://addons.prestashop.com/pl/inne-srodki-platnosci/49791-platnosci-autopay-dla-prestashop.html) i zainstaluj ją zgodnie z opisaną tam instrukcją.
+{% endstep %}
 
-<!-- TODO MIG-002: Źródło: Brak załączonej dokumentacji PrestaShop. Problem: Brak materiału źródłowego dla sekcji „Wymagania”. Wymagana decyzja/materiał: Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji. -->
+{% step %}
+### Przygotuj dane z konta Autopay
 
-> TODO MIG-002: Brak materiału źródłowego dla sekcji „Wymagania”. Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji.
+Do konfiguracji wtyczki potrzebujesz identyfikatora serwisu i klucza konfiguracyjnego z konta Autopay. Wartości są różne dla środowiska testowego i produkcyjnego — zobacz [Dane potrzebne do integracji](../bramka-platnosci-online/pierwsze-kroki/integration-credentials.md) i [Środowisko testowe i produkcyjne](../zacznij-tutaj/environments.md).
+{% endstep %}
 
-## Instalacja
+{% step %}
+### Skonfiguruj i przetestuj płatności
 
-<!-- TODO MIG-003: Źródło: Brak załączonej dokumentacji PrestaShop. Problem: Brak materiału źródłowego dla sekcji „Instalacja”. Wymagana decyzja/materiał: Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji. -->
+Skonfiguruj wtyczkę zgodnie z instrukcją w PrestaShop Addons i przetestuj płatności na środowisku testowym, m.in. z użyciem [kart testowych](../bramka-platnosci-online/pierwsze-kroki/test-cards.md). Następnie przełącz wtyczkę na dane produkcyjne.
+{% endstep %}
+{% endstepper %}
 
-> TODO MIG-003: Brak materiału źródłowego dla sekcji „Instalacja”. Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji.
+## Pomoc
 
-## Konfiguracja
-
-<!-- TODO MIG-004: Źródło: Brak załączonej dokumentacji PrestaShop. Problem: Brak materiału źródłowego dla sekcji „Konfiguracja”. Wymagana decyzja/materiał: Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji. -->
-
-> TODO MIG-004: Brak materiału źródłowego dla sekcji „Konfiguracja”. Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji.
-
-## Dostępne metody płatności
-
-<!-- TODO MIG-005: Źródło: Brak załączonej dokumentacji PrestaShop. Problem: Brak materiału źródłowego dla sekcji „Dostępne metody płatności”. Wymagana decyzja/materiał: Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji. -->
-
-> TODO MIG-005: Brak materiału źródłowego dla sekcji „Dostępne metody płatności”. Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji.
-
-## Aktualizacja
-
-<!-- TODO MIG-006: Źródło: Brak załączonej dokumentacji PrestaShop. Problem: Brak materiału źródłowego dla sekcji „Aktualizacja”. Wymagana decyzja/materiał: Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji. -->
-
-> TODO MIG-006: Brak materiału źródłowego dla sekcji „Aktualizacja”. Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji.
-
-## Rozwiązywanie problemów
-
-<!-- TODO MIG-007: Źródło: Brak załączonej dokumentacji PrestaShop. Problem: Brak materiału źródłowego dla sekcji „Rozwiązywanie problemów”. Wymagana decyzja/materiał: Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji. -->
-
-> TODO MIG-007: Brak materiału źródłowego dla sekcji „Rozwiązywanie problemów”. Dostarczyć instrukcję wtyczki PrestaShop dla tej sekcji.
+Jeśli masz pytania dotyczące wtyczki lub konfiguracji konta Autopay, skontaktuj się z opiekunem integracji.
