@@ -24,7 +24,7 @@ Po wykonaniu preautoryzacji (założeniu blokady) możliwe są 3 scenariusze:
 
 Można wyróżnić 3 podstawowe sposoby zakładania blokady na karcie:
 
-a) Założenie blokady podczas autoryzacji płatności jednorazowej (Patrz [Schemat A dla Preautoryzacji](card-preauthorization.md#schemat-a-dla-preautoryzacji-zakładanie-blokady-podczas-autoryzacji-płatności-jednorazowej)). Podstawowe parametry startowe:
+a) Założenie blokady podczas autoryzacji płatności jednorazowej (Patrz [Schemat A dla Preautoryzacji](card-preauthorization.md#schemat-a-dla-preautoryzacji-zakladanie-blokady-podczas-autoryzacji-platnosci-jednorazowej)). Podstawowe parametry startowe:
 
 * kartowy kanał płatności (**GatewayID=1500 / 1512 / 1513 / 1523**) oraz
 * chęć zabezpieczenia środków, zamiast obciążenia (**Hold=true**)
@@ -32,7 +32,7 @@ a) Założenie blokady podczas autoryzacji płatności jednorazowej (Patrz [Sche
   * **FINAL\_AUTHORIZATION** – autoryzowana kwota jest ostateczna i pozostanie niezmieniona do momentu rozliczenia (obciążenia) transakcji,
   * **PREAUTHORIZATION** – w momencie autoryzacji ostateczna kwota nie jest znana; autoryzowana kwota jest szacunkowa i może ulec zmianie.
 
-b) Założenie blokady podczas inicjowania płatności automatycznej (zapisywania karty w Serwisie lub Aplikacji Mobilnej) (Patrz [Schemat B dla Preautoryzacji](card-preauthorization.md#schemat-b-dla-preautoryzacji-zakładanie-blokady-podczas-inicjowania-płatności-automatycznej-zapisywania-karty)).
+b) Założenie blokady podczas inicjowania płatności automatycznej (zapisywania karty w Serwisie lub Aplikacji Mobilnej) (Patrz [Schemat B dla Preautoryzacji](card-preauthorization.md#schemat-b-dla-preautoryzacji-zakladanie-blokady-podczas-inicjowania-platnosci-automatycznej-zapisywa)).
 
 {% hint style="warning" %}
 Dla preautoryzacji wysyłka komunikatu RPAN wraz z ClientHash jest uruchamiana dopiero wraz z wywołaniem usługi transactionClear. Jeżeli dla transakcji inicjującej (Hold=true) nie zostanie wywołane obciążenie (usługa transactionClear) lub preautoryzacja zostanie anulowana (usługa transactionCancel) - karta nie zostanie zapamiętana, gdyż transakcja nie doszła do skutku (nie przyjdzie komunikat RPAN z polem clientHash).
@@ -45,7 +45,7 @@ Podstawowe parametry startowe:
 * wybór inicjalizacji płatności automatycznej wraz z potencjalnym obciążeniem karty (**RecurringAction=INIT\_WITH\_PAYMENT**)
 * chęć zabezpieczenia środków, zamiast obciążenia (**Hold=true**)
 
-c) Załozenie blokady z wykorzystaniem wcześniej zapisanej karty (Patrz [Schemat C dla Preautoryzacji](card-preauthorization.md#schemat-c-dla-preautoryzacji-zakładanie-blokady-z-wykorzystaniem-wcześniej-zapisanej-karty)).
+c) Załozenie blokady z wykorzystaniem wcześniej zapisanej karty (Patrz [Schemat C dla Preautoryzacji](card-preauthorization.md#schemat-c-dla-preautoryzacji-zakladanie-blokady-z-wykorzystaniem-wczesniej-zapisanej-karty)).
 
 Podstawowe parametry startowe:
 
@@ -83,7 +83,7 @@ W celu obciążenia karty po zrealizowanej preautoryzacji należy wywołać dedy
 | 3              | RemoteID  | TAK      | string{1,20}    | Alfanumeryczny identyfikator transakcji nadany przez System oraz przekazywany do Partnera w komunikacie ITN transakcji wejściowej. Jego podanie spowoduje obciążenie karty zautoryzowanej w transakcji o wskazanym **RemoteID**, jeśli jest w stanie blokady (**status ON\_HOLD**).                                                                                                                                                                                                               |
 | 4              | Amount    | TAK      | amount          | Kwota obciążenia (nie może być większa niż kwota blokady); jako separator dziesiętny używana jest kropka - '.' Format: 0.00.                                                                                                                                                                                                                                                                                                                                                                      |
 | 5              | Products  | NIE      | string{1,10000} | <p>Informacje o produktach wchodzących w skład transakcji, przekazywany w postaci zakodowanego protokołem transportowym Base64 XMLa.<br>Struktura musi zawierać wszystkie podane w preautoryzacji produkty, jednak może być uproszczona (w celu identyfikacji produktu, którego kwota ma być zaktualizowana, brany będzie pod uwagę jedynie productID, a nową kwotę należy podać w subAmount).<br>/<strong>Wymagane dla wielu produktów podanych w preautoryzacji.</strong></p> |
-| nd.            | Hash      | TAK      | string{1,128}   | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczeństwo-transakcji). **Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis Partnera**.                                                                                                                                                                                                                                                    |
+| nd.            | Hash      | TAK      | string{1,128}   | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczenstwo-transakcji). **Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis Partnera**.                                                                                                                                                                                                                                                    |
 
 ### Potwierdzenie wykonania operacji dla obciążenia karty na wniosek Partnera
 
@@ -109,15 +109,15 @@ Struktura potwierdzenia (XML)
 | 2              | messageID    | TAK      | string{1,20}   | <p>Pseudolosowy identyfikator komunikatu o długości 32 znaków alfanumerycznych alfabetu łacińskiego (np. na bazie UID). Pochodzi z żądania metody.<br><strong>Wymagany dla confirmation=CONFIRMED.</strong></p>                                                                                                                        |
 | 3              | confirmation | TAK      | string{1,100}  | <p>Status potwierdzenia przyjęcia zlecenia.<br>Może przyjmować dwie wartości:<br>- CONFIRMED – operacja powiodła się. <em><strong>UWAGA:</strong> Nie oznacza to wykonania obciążenia! System asynchronicznie dostarczy ITN z <strong>paymentStatus=SUCCESS</strong>.</em> - NOTCONFIRMED – operacja nie powiodła się.</p>             |
 | 4              | reason       | NIE      | string{1,1000} | Wyjaśnienie szczegółów przetwarzania żądania.                                                                                                                                                                                                                                                                                          |
-| nd.            | hash         | TAK      | string{1,128}  | <p>Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części <a href="../bezpieczenstwo/hashing.md#bezpieczeństwo-transakcji">Bezpieczeństwo transakcji</a>. <strong>Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis Partnera</strong>.<br><strong>Wymagany dla confirmation=CONFIRMED.</strong></p> |
+| nd.            | hash         | TAK      | string{1,128}  | <p>Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części <a href="../bezpieczenstwo/hashing.md#bezpieczenstwo-transakcji">Bezpieczeństwo transakcji</a>. <strong>Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis Partnera</strong>.<br><strong>Wymagany dla confirmation=CONFIRMED.</strong></p> |
 
 ## Zwolnienie blokady na wniosek Partnera
 
-Zwolnienie blokady realizowane jest za pomocą usługi **transactionCancel** (Patrz [Anulowanie nieopłaconej transakcji](../pozostale-operacje-api/cancel-transaction.md#anulowanie-nieopłaconej-transakcji)). Po skutecznym zainicjowaniu zwolnienia blokady (poprawnej odpowiedzi na anulowanie transakcji), System asynchronicznie dostarczy ITN z **paymentStatus=FAILURE** oraz **paymentStatusDetails=CANCELLED**. (Patrz [Schemat E dla Preautoryzacji](card-preauthorization.md#schemat-e-dla-preautoryzacji-zlecenie-przez-partnera-zwolnienia-blokady-bez-potrącania-środków))
+Zwolnienie blokady realizowane jest za pomocą usługi **transactionCancel** (Patrz [Anulowanie nieopłaconej transakcji](../pozostale-operacje-api/cancel-transaction.md#anulowanie-nieoplaconej-transakcji)). Po skutecznym zainicjowaniu zwolnienia blokady (poprawnej odpowiedzi na anulowanie transakcji), System asynchronicznie dostarczy ITN z **paymentStatus=FAILURE** oraz **paymentStatusDetails=CANCELLED**. (Patrz [Schemat E dla Preautoryzacji](card-preauthorization.md#schemat-e-dla-preautoryzacji-zlecenie-przez-partnera-zwolnienia-blokady-bez-potracania-srodkow))
 
 ## Zwolnienie blokady po przeterminowaniu transakcji
 
-W przypadku braku wywołania przez Partnera obciążenia w terminach określonych dla ważności preautoryzacji (Patrz [Czas ważności preautoryzacji](card-preauthorization.md#czas-ważności-preautoryzacji)), następuje jej automatyczne zwolnienie przez System (bez potrącania jakichkolwiek środków) (Patrz [Schemat F dla Preautoryzacji](card-preauthorization.md#schemat-f-dla-preautoryzacji-zwolnienie-blokady-przez-system-bez-potrącania-środków)). System dokona anulowania transakcji, zdjęcia blokady oraz dostarczy ITN z **paymentStatus=FAILURE** oraz **paymentStatusDetails=CANCELLED**.
+W przypadku braku wywołania przez Partnera obciążenia w terminach określonych dla ważności preautoryzacji (Patrz [Czas ważności preautoryzacji](card-preauthorization.md#czas-waznosci-preautoryzacji)), następuje jej automatyczne zwolnienie przez System (bez potrącania jakichkolwiek środków) (Patrz [Schemat F dla Preautoryzacji](card-preauthorization.md#schemat-f-dla-preautoryzacji-zwolnienie-blokady-przez-system-bez-potracania-srodkow)). System dokona anulowania transakcji, zdjęcia blokady oraz dostarczy ITN z **paymentStatus=FAILURE** oraz **paymentStatusDetails=CANCELLED**.
 
 ## Schematy dla Preautoryzacji
 

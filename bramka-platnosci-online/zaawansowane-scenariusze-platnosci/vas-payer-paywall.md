@@ -18,14 +18,14 @@ Zasady kodowania wartości oraz rozróżniania wielkości liter są takie same j
 
 ### Lista parametrów
 
-Obowiązują parametry [Rozpoczęcia transakcji](../dane-transakcji/parameters.md) oraz parametry opisane w części [Rozpoczęcie transakcji z dodatkowymi parametrami](../dane-transakcji/additional-parameters.md#rozpoczęcie-transakcji-z-dodatkowymi-parametrami). Poniżej zestawiono wyłącznie te parametry, których obsługa w tym modelu różni się od standardowej.
+Obowiązują parametry [Rozpoczęcia transakcji](../dane-transakcji/parameters.md) oraz parametry opisane w części [Rozpoczęcie transakcji z dodatkowymi parametrami](../dane-transakcji/additional-parameters.md#rozpoczecie-transakcji-z-dodatkowymi-parametrami). Poniżej zestawiono wyłącznie te parametry, których obsługa w tym modelu różni się od standardowej.
 
 | nazwa | wymagany | opis |
 | ----- | -------- | ---- |
 | Amount | TAK | Kwota transakcji **bez** opłaty za usługę dodatkową (VAS Payer Paywall). Opłatę dolicza System, dlatego Klientowi prezentowana jest kwota wyższa od wartości przekazanej w tym parametrze. |
 | CustomerEmail | TAK | <p>Adres email Klienta, wykorzystywany m.in. do wystawienia faktury za usługę dodatkową (VAS Payer Paywall).<br>Jeśli parametr nie zostanie przekazany, Klient poda adres na stronie AP – bez poprawnego adresu przejście do płatności nie jest możliwe.</p> |
 | GatewayID | TAK | W tym modelu parametr nie pomija strony wyboru Kanałów Płatności. Klient zawsze zobaczy stronę AP z podsumowaniem transakcji i wysokością opłaty. |
-| PayerNip, PayerFirmName, PayerStreet, PayerHouse, PayerFlat, PayerCity, PayerPostCode, PayerCountryCode | NIE | <p>Dane płatnika, na podstawie których wystawiana jest faktura za usługę VAS Payer Paywall – opis w części <a href="../dane-transakcji/additional-parameters.md#rozpoczęcie-transakcji-z-dodatkowymi-parametrami">Rozpoczęcie transakcji z dodatkowymi parametrami</a>.<br>Jeśli parametry nie zostaną przekazane, Klient poda te dane na stronie AP.</p> |
+| PayerNip, PayerFirmName, PayerStreet, PayerHouse, PayerFlat, PayerCity, PayerPostCode, PayerCountryCode | NIE | <p>Dane płatnika, na podstawie których wystawiana jest faktura za usługę VAS Payer Paywall – opis w części <a href="../dane-transakcji/additional-parameters.md#rozpoczecie-transakcji-z-dodatkowymi-parametrami">Rozpoczęcie transakcji z dodatkowymi parametrami</a>.<br>Jeśli parametry nie zostaną przekazane, Klient poda te dane na stronie AP.</p> |
 
 ### Przykład rozpoczęcia transakcji
 
@@ -47,7 +47,7 @@ Parametry:
 	Hash=0c5ca136e8833e40efbf42a4da7c148c50bf99f8af26f5c9400681702bd72056
 ```
 
-Transakcja jest transakcją koszykową, która składa się z dwóch odrębnych opłat. Do kwoty transakcji Partnera doliczana jest opłata za usługę dodatkową (VAS Payer Paywall), wobec czego Klientowi prezentowana jest kwota 5005.00 PLN. Z tą samą kwotą dostarczony zostanie komunikat ITN – w polu **amount** znajdzie się wartość 5005.00, a kwota z rozpoczęcia transakcji dostępna będzie w opcjonalnym polu **startAmount** (patrz [Pełna lista dodatkowych pól w komunikacie ITN/IPN](../powiadomienia/itn.md#pełna-lista-dodatkowych-pól-w-komunikacie-itnipn)).
+Transakcja jest transakcją koszykową, która składa się z dwóch odrębnych opłat. Do kwoty transakcji Partnera doliczana jest opłata za usługę dodatkową (VAS Payer Paywall), wobec czego Klientowi prezentowana jest kwota 5005.00 PLN. Z tą samą kwotą dostarczony zostanie komunikat ITN – w polu **amount** znajdzie się wartość 5005.00, a kwota z rozpoczęcia transakcji dostępna będzie w opcjonalnym polu **startAmount** (patrz [Pełna lista dodatkowych pól w komunikacie ITN/IPN](../powiadomienia/itn.md#pelna-lista-dodatkowych-pol-w-komunikacie-itn-ipn)).
 
 ### Odpowiedź na rozpoczęcie transakcji
 
@@ -60,7 +60,7 @@ HTTP/1.1 303 See Other
 Location: https://{host_bramki}/web/{context}/start/9f2c1ab7d4e84c0fa1b3
 ```
 
-Usługa obsługuje również model [Przedtransakcji](pretransaction.md) – w tym celu należy przesłać nagłówek HTTP `BmHeader` o wartości `pay-bm-continue-transaction-url` (w całości: `BmHeader: pay-bm-continue-transaction-url`). W takim przypadku zwracany jest dokument XML o strukturze opisanej w części [Odpowiedź na Przedtransakcję – link do kontynuacji transakcji](pretransaction.md#odpowiedź-na-przedtransakcję--link-do-kontynuacji-transakcji).
+Usługa obsługuje również model [Przedtransakcji](pretransaction.md) – w tym celu należy przesłać nagłówek HTTP `BmHeader` o wartości `pay-bm-continue-transaction-url` (w całości: `BmHeader: pay-bm-continue-transaction-url`). W takim przypadku zwracany jest dokument XML o strukturze opisanej w części [Odpowiedź na Przedtransakcję – link do kontynuacji transakcji](pretransaction.md#odpowiedz-na-przedtransakcje-link-do-kontynuacji-transakcji).
 
 Przykładowa odpowiedź dla Przedtransakcji (XML):
 
@@ -102,4 +102,4 @@ Przykładowa odpowiedź z błędem (XML):
 W przypadku błędu **INVALID\_HASH** odpowiedź zawiera dodatkowo element **hash**, umożliwiający weryfikację autentyczności komunikatu. Dla pozostałych błędów z powyższej tabeli element **hash** nie jest zwracany.
 {% endhint %}
 
-Pozostałe przypadki, w tym walidację parametrów rozpoczęcia transakcji, System obsługuje standardowo – patrz [Komunikaty błędu](../../informacje-dodatkowe/errors.md#komunikaty-błędu).
+Pozostałe przypadki, w tym walidację parametrów rozpoczęcia transakcji, System obsługuje standardowo – patrz [Komunikaty błędu](../../informacje-dodatkowe/errors.md#komunikaty-bledu).

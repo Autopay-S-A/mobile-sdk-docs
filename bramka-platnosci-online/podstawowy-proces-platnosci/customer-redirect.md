@@ -18,7 +18,7 @@ Kolejność atrybutów do wyliczenia Hash musi być zgodna z ich numeracją.
 | -------------- | --------- | -------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1              | ServiceID | TAK      | string{1,10}  | Identyfikator Serwisu Partnera.                                                                                                                                                                                                       |
 | 2              | OrderID   | TAK      | string{1,32}  | Identyfikator transakcji nadany w Serwisie Partnera i przekazany w starcie transakcji.                                                                                                                                                |
-| nd.            | Hash      | TAK      | string{1,128} | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczeństwo-transakcji). **Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis**. |
+| nd.            | Hash      | TAK      | string{1,128} | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczenstwo-transakcji). **Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis**. |
 
 Przykład komunikatu przekierowującego Klienta z Systemu płatności online do Serwisu Partnera
 
@@ -44,7 +44,7 @@ Kolejność atrybutów do wyliczenia Hash musi być zgodna z ich numeracją.
 | -------------- | --------- | -------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1              | ServiceID | TAK      | string{1,10}  | Identyfikator Serwisu Partnera.                                                                                                                                                                                                       |
 | 2              | OrderID   | TAK      | string{32}    | Identyfikator transakcji nadany w Serwisie Partnera i przekazany w starcie transakcji.                                                                                                                                                |
-| nd.            | Hash      | TAK      | string{1,128} | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczeństwo-transakcji). **Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis**. |
+| nd.            | Hash      | TAK      | string{1,128} | Wartość funkcji skrótu dla komunikatu obliczona zgodnie z opisem w części [Bezpieczeństwo transakcji](../bezpieczenstwo/hashing.md#bezpieczenstwo-transakcji). **Obowiązkowa weryfikacja zgodności wyliczonego skrótu przez Serwis**. |
 
 {% hint style="warning" %}
 Wyświetlanie podsumowania na żądanie (metoda **confirmation**) musi zostać aktywowane po uzgodnieniu z opiekunem biznesowym; automatyczne podsumowanie po płatności nie wymaga aktywacji. Istnieje możliwość zmiany treści komunikatów lub dostosowanie szaty graficznej (podlegają one każdorazowo ustaleniom w formie roboczej podczas integracji).

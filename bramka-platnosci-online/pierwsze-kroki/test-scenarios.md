@@ -2,7 +2,7 @@
 
 Przed uruchomieniem produkcyjnym przejdź scenariusze testowe na środowisku testowym. **Scenariusze podstawowe** dotyczą każdej integracji, **dodatkowe** — tylko usług, które uruchamiasz (BLIK OneClick, płatności automatyczne kartą).
 
-Wszystkie scenariusze startują transakcję przez [przedtransakcję](../zaawansowane-scenariusze-platnosci/pretransaction.md) i sprawdzają, czy Twój serwis poprawnie odbiera i potwierdza [komunikaty ITN](../powiadomienia/itn.md). Dane testowe znajdziesz w części [Uruchomienie i testy](testing-and-go-live.md#dane-do-testów), a numery kart — na stronie [Karty testowe](test-cards.md).
+Wszystkie scenariusze startują transakcję przez [przedtransakcję](../zaawansowane-scenariusze-platnosci/pretransaction.md) i sprawdzają, czy Twój serwis poprawnie odbiera i potwierdza [komunikaty ITN](../powiadomienia/itn.md). Dane testowe znajdziesz w części [Uruchomienie i testy](testing-and-go-live.md#dane-do-testow), a numery kart — na stronie [Karty testowe](test-cards.md).
 
 {% hint style="info" %}
 Dla każdego scenariusza zapisz `OrderID`, datę i godzinę testu oraz otrzymane statusy. Wyniki prześlij opiekunowi integracji przed migracją na środowisko produkcyjne.
@@ -179,7 +179,7 @@ Scenariusze wymagają przekazania aliasu UID w przedtransakcji (`BlikUIDKey`, `B
 | 1.10 | Odmowa: błędny kod | alias + `AuthorizationCode=111121` | `NOTCONFIRMED`, `reason=WRONG_TICKET`; brak ITN |
 | 1.11 | Odmowa: kod wygasł | alias + `AuthorizationCode=111122` | `NOTCONFIRMED`, `reason=TICKET_EXPIRED`; brak ITN |
 | 1.12 | Odmowa: kod użyty | alias + `AuthorizationCode=111123` | `NOTCONFIRMED`, `reason=TICKET_USED`; brak ITN |
-| 3.1–3.10 | Odmowa po przyjęciu zlecenia | alias + `111112` + kwota `756.31`–`756.40` | `CONFIRMED`, ITN `FAILURE` z `paymentStatusDetails` wg [ściągi](#ściąga-wynik-sterowany-danymi-testowymi) |
+| 3.1–3.10 | Odmowa po przyjęciu zlecenia | alias + `111112` + kwota `756.31`–`756.40` | `CONFIRMED`, ITN `FAILURE` z `paymentStatusDetails` wg [ściągi](#sciaga-wynik-sterowany-danymi-testowymi) |
 
 <details>
 
