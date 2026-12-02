@@ -302,9 +302,7 @@ Usunięte:
 {% endtab %}
 
 {% tab title="iOS" %}
-<!-- TODO: uzupełnić datę wydania iOS 4.1.1 (w changelogu źródłowym: XX.XX.2026). -->
-
-### v4.1.1
+### v4.1.1 (02.12.2026)
 
 - Zmieniono domyślny typ rekurencji podczas aktywacji karty z `INIT_WITH_REFUND` na `INIT_WITHOUT_PAYMENT`.
 - Rozszerzono inicjalizator `APCardActivationGatewayView` o opcjonalny parametr `recurringAction: APCardActivationRecurringAction = .initWithoutPayment`, umożliwiający wybór typu rekurencji.
