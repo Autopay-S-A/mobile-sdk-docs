@@ -188,7 +188,7 @@ gatewayView.setCustomerLastName(null); // optional
 {% endtab %}
 {% endtabs %}
 
-![Lista form płatności](../../.gitbook/assets/sdk/android/00_gateway_list.jpg)
+<figure><img src="../../.gitbook/assets/sdk/android/00_gateway_list.jpg" alt="Lista form płatności" width="300"><figcaption></figcaption></figure>
 
 Konfigurowalne parametry:
 - `amount` - wymagany; kwota transakcji bez opłaty konsumenckiej
@@ -208,17 +208,17 @@ Konfigurowalne parametry:
 
 ### Podsumowanie płatności
 
-![Podsumowanie płatności zwinięte](../../.gitbook/assets/sdk/android/00_payment_summary_collapsed.jpg)
+<figure><img src="../../.gitbook/assets/sdk/android/00_payment_summary_collapsed.jpg" alt="Podsumowanie płatności zwinięte" width="432"><figcaption></figcaption></figure>
 
-![Podsumowanie płatności rozwinięte](../../.gitbook/assets/sdk/android/00_payment_summary_expanded.jpg)
+<figure><img src="../../.gitbook/assets/sdk/android/00_payment_summary_expanded.jpg" alt="Podsumowanie płatności rozwinięte" width="432"><figcaption></figcaption></figure>
 
 Jeśli `paymentSummary` zawiera wartość, widok "Podsumowanie płatności" zostanie wyświetlony i będzie zawierał przekazaną treść; w przeciwnym wypadku zostanie ukryty. Po przejściu do konkretnego kanału płatności, jeśli pobrane regulaminy dla kanału płatności posiadają parametr `serviceModel` o wartości `PAYER`, pobierana i dodawana jest opłata konsumencka, aktualizująca sumę.
 
 ### Regulaminy
 
-![Regulaminy](../../.gitbook/assets/sdk/android/00_regulations_content.jpg)
+<figure><img src="../../.gitbook/assets/sdk/android/00_regulations_content.jpg" alt="Regulaminy" width="432"><figcaption></figcaption></figure>
 
-![Regulaminy - linki](../../.gitbook/assets/sdk/android/00_regulations_links.jpg)
+<figure><img src="../../.gitbook/assets/sdk/android/00_regulations_links.jpg" alt="Regulaminy - linki" width="432"><figcaption></figcaption></figure>
 
 - SDK automatycznie pobiera i prezentuje użytkownikowi zestaw dokumentów regulaminowych odpowiednich dla wybranego kanału płatności.
 - Wymagane regulaminy mogą posiadać checkboxy - brak zgody blokuje transakcję
@@ -228,7 +228,7 @@ Jeśli `paymentSummary` zawiera wartość, widok "Podsumowanie płatności" zost
 
 ### Grupy kanałów płatności
 
-![Grupy kanałów płatności](../../.gitbook/assets/sdk/android/00_gateway_group.jpg)
+<figure><img src="../../.gitbook/assets/sdk/android/00_gateway_group.jpg" alt="Grupy kanałów płatności" width="500"><figcaption></figcaption></figure>
 
 Wyświetlane są na podstawie danych z REST API, ale można je ograniczyć parametrem `excludedGateways`. Wyświetlane są tylko kanały, które udostępniają płatność w walucie podanej jako pierwszej do listy `currencies`. Jeśli kanał jest tymczasowo niedostępny, będzie on wyświetlony jako nieaktywny. Jeśli wszystkie kanały w grupie są tymczasowo niedostępne, cała grupa będzie nieaktywna. Grupy nieposiadające kanałów lub posiadające tylko kanały **stale** wyłączone, nie będą wyświetlane w widoku. Kanał może posiadać minimalną i maksymalną obsługiwaną kwotę dla danej waluty. Kanały, które nie obsługują podanej kwoty płatności, nie są wyświetlane. Tekst w rozwiniętej grupie, nad kanałami, jest definiowany w API.
 
@@ -240,7 +240,7 @@ Każdy kanał płatności zawiera przycisk „Zmień formę płatności”, prow
 
 #### Płatności Blika
 
-![Formularz płatności BLIK](../../.gitbook/assets/sdk/android/00_gateway_blik.jpg)
+<figure><img src="../../.gitbook/assets/sdk/android/00_gateway_blik.jpg" alt="Formularz płatności BLIK" width="300"><figcaption></figcaption></figure>
 
 - Wymagane jest wpisanie 6-cyfrowego kodu
 - Przycisk aktywuje się po wpisaniu ostatniej cyfry
@@ -248,7 +248,7 @@ Każdy kanał płatności zawiera przycisk „Zmień formę płatności”, prow
 
 #### Karta płatnicza / Płatność automatyczna
 
-![Formularz płatności kartą płatniczą](../../.gitbook/assets/sdk/android/00_gateway_card.jpg)
+<figure><img src="../../.gitbook/assets/sdk/android/00_gateway_card.jpg" alt="Formularz płatności kartą płatniczą" width="300"><figcaption></figcaption></figure>
 
 - Nazwa zależy od konfiguracji: czy na liście kanałów płatności dostaniemy kanał z `gatewayType` = `Card`, czy też sam kanał z `AutoPaymentCard`. Nazwa kanału z `AutoPaymentCard` jest używana, jeśli z backendu Autopay dostaniemy **tylko** formę płatności z typem `AutoPaymentCard`.
 - Możliwa aktywacja płatności automatycznej przy pomocy przełącznika. Switch **pojawia się** w sytuacji, gdy backend Autopay zwraca nam obie formy płatności - `Card` i `AutoPaymentCard`. Ukrycie można wymusić, wyłączając wyświetlanie kanału `AutoPaymentCard` w `excludedGateways`.
@@ -266,7 +266,7 @@ W trakcie płatności użytkownik może wpisywać dane karty płatniczej. Aby ek
 
 #### Google Pay
 
-![Formularz płatności Google Pay](../../.gitbook/assets/sdk/android/00_gateway_google_pay.jpg)
+<figure><img src="../../.gitbook/assets/sdk/android/00_gateway_google_pay.jpg" alt="Formularz płatności Google Pay" width="300"><figcaption></figcaption></figure>
 
 - Google Pay dostępny tylko w wariancie SDK z OCR - `implementation("eu.autopay.pay:sdk-ocr:X.Y.Z")`
 - SDK samodzielnie wykrywa dostępność usługi - w przypadku jej braku na telefonie użytkownika kanał jest ukrywany
@@ -289,9 +289,9 @@ Wdrożenie na produkcję wymaga odpowiedniego podpisania aplikacji oraz jej w�
 
 #### Generyczny widok kanału płatności
 
-![Generyczny widok kanału płatności](../../.gitbook/assets/sdk/android/00_gateway_generic.jpg)
+<figure><img src="../../.gitbook/assets/sdk/android/00_gateway_generic.jpg" alt="Generyczny widok kanału płatności" width="300"><figcaption></figcaption></figure>
 
-![Generyczny widok kanału płatności - pop-up](../../.gitbook/assets/sdk/android/00_gateway_generic2.jpg)
+<figure><img src="../../.gitbook/assets/sdk/android/00_gateway_generic2.jpg" alt="Generyczny widok kanału płatności - pop-up" width="500"><figcaption></figcaption></figure>
 
 - Używany do obsługi pozostałych kanałów płatności
 - Może zawierać przycisk "Zobacz szczegóły", którego kliknięcie otwiera pop-up ze szczegółowym opisem dostarczonym przez API
@@ -744,7 +744,7 @@ Pełne przykłady uruchamiania WebView, wraz z trzymaniem stanu przy zmianie kon
 
 ### Aktywacja karty płatniczej
 
-![Formularz aktywacji karty płatniczej](../../.gitbook/assets/sdk/android/00_gateway_card_activation.jpg)
+<figure><img src="../../.gitbook/assets/sdk/android/00_gateway_card_activation.jpg" alt="Formularz aktywacji karty płatniczej" width="300"><figcaption></figcaption></figure>
 
 Widok w wariancie `INIT_WITH_REFUND`. W domyślnym wariancie `INIT_WITHOUT_PAYMENT` tekst o opłacie zwrotnej nie jest wyświetlany.
 
@@ -933,7 +933,7 @@ Wdrożenie na produkcję wymaga odpowiedniego podpisania aplikacji oraz jej w�
 
 ### Generyczny widok grupy płatności
 
-![Generyczny widok grupy płatności](../../.gitbook/assets/sdk/android/00_group_generic.jpg)
+<figure><img src="../../.gitbook/assets/sdk/android/00_group_generic.jpg" alt="Generyczny widok grupy płatności" width="500"><figcaption></figcaption></figure>
 
 - Samodzielny widok używany do obsługi grup generycznych kanałów płatności
 - Ma podstawowe GUI, bez formularzy
@@ -1087,7 +1087,8 @@ W klasie `AutopayUIStyle` możemy dostarczyć personalizację poszczególnych el
     - `labelLarge`- wielki styl tekstu, domyślnie wielkości 16.sp
     - `labelXLarge` - największy styl tekstu, domyślnie wielkości 18.sp
 - `primaryButtonStyle`, `secondaryButtonStyle`, `tertiaryButtonStyle`- zestaw parametrów stylizujących przyciski, odpowiednio: `primaryButtonStyle` - główny (wypełniony) w SDK - używany na większości ekranów, `secondaryButtonStyle` -  przycisk dodatkowy (obramowany) w SDK, użwany w dialogu z odnośnikami do Regulaminów, dialogu przewalutowania, dialogu skanowania NFC, `tertiaryButtonStyle` - trzeci przycisk z domyślnie mniejszą czcionką, używany w sekcji regulaminów. Przycisk Google Pay korzysta tylko z `radius` i `minHeight` stylu `primaryButtonStyle` a jego kolorów nie można zmienić.
-  ![APButtonStyles](../../.gitbook/assets/sdk/android/00_style_buttons.png)
+
+  <figure><img src="../../.gitbook/assets/sdk/android/00_style_buttons.png" alt="APButtonStyles" width="223"><figcaption></figcaption></figure>
 
     - `containerColor` - kolor tła przycisku
     - `inactiveContainerColor` - kolor tła przycisku w stanie zablokowanym
@@ -1100,7 +1101,9 @@ W klasie `AutopayUIStyle` możemy dostarczyć personalizację poszczególnych el
     - `textStyle` - tekst stylu przycisku
     - `borderWidth` - grubość obramowania
 - `inputStyle` - zestaw parametrów stylizujących widoki wprowadzania danych tekstowych 
-    ![APTextInputStyle](../../.gitbook/assets/sdk/android/00_style_text_input.jpg)
+
+  <figure><img src="../../.gitbook/assets/sdk/android/00_style_text_input.jpg" alt="APTextInputStyle" width="432"><figcaption></figcaption></figure>
+
     - `inputTextStyle` - styl tekstu wprowadzanego
     - `inputTextColor` - kolor tekstu wprowadzanego
     - `placeholderTextColor` - kolor tekstu placeholdera
@@ -1117,7 +1120,9 @@ W klasie `AutopayUIStyle` możemy dostarczyć personalizację poszczególnych el
     - `strokeWidth` - grubość obramowania
     - `spaceBetweenInputs` - odległość między polami w formularzu
 - `gatewayTitleStyle` - zestaw parametrów stylizujących tytuł kanału płatności po wybraniu danej formy i rozwinięciu jej szczegółów
-    ![APGatewayTitleStyle](../../.gitbook/assets/sdk/android/00_style_gateway_title.jpg)
+
+  <figure><img src="../../.gitbook/assets/sdk/android/00_style_gateway_title.jpg" alt="APGatewayTitleStyle" width="432"><figcaption></figcaption></figure>
+
     - `backgroundColor` - kolor tła
     - `iconColor` - kolor ikon na przycisku - tylko w przypadku Karty płatniczej oraz Przelewów bankowych, pozostałe przyciski mają ikony wielokolorowe odpowiadające ich markom
     - `textColor` - kolor tekstu na przycisku
@@ -1148,7 +1153,9 @@ W klasie `AutopayUIStyle` możemy dostarczyć personalizację poszczególnych el
     - `color` - kolor loadera
     - `size` - rozmiar loadera
 - `paymentSummaryStyle` - zestaw parametrów stylizujących etykietę z podsumowaniem płatności
-    ![APPaymentSummaryStyle](../../.gitbook/assets/sdk/android/00_style_payment_summary.png)
+
+  <figure><img src="../../.gitbook/assets/sdk/android/00_style_payment_summary.png" alt="APPaymentSummaryStyle" width="239"><figcaption></figcaption></figure>
+
     - `backgroundColor` - kolor tła etykiety
     - `borderColor` - kolor obramowania etykiety
     - `borderWidth` - grubość obramowania etykiety
@@ -1156,13 +1163,17 @@ W klasie `AutopayUIStyle` możemy dostarczyć personalizację poszczególnych el
     - `dividerHeight` - grubość separatora w etykiecie
     - `radius` - promień załamania obramowania etykiety
 - `dccPaymentFormStyle` - zestaw parametrów stylizujących okno z formularzem przewalutowania przy płatności kartą
-    ![APDCCPaymentFormStyle](../../.gitbook/assets/sdk/android/00_style_dcc.png)
+
+  <figure><img src="../../.gitbook/assets/sdk/android/00_style_dcc.png" alt="APDCCPaymentFormStyle" width="300"><figcaption></figcaption></figure>
+
     - `selectedBorderColor` - kolor obramowania etykiety zaznaczonej waluty
     - `unselectedBorderColor` - kolor obramowania etykiety niezaznaczonej waluty
     - `cellRadius` - promień załamania obramowania etykiety z walutą
     - `cellBackgroundColor` - kolor wypełnienia etykiety z walutą wewnątrz obramowania
 - `paymentListTileStyle` - zestaw parametrów stylizujących grupy i kanały płatności na liście grup płatności
-    ![APPaymentListTileStyle](../../.gitbook/assets/sdk/android/00_gateway_group.jpg)
+
+  <figure><img src="../../.gitbook/assets/sdk/android/00_gateway_group.jpg" alt="APPaymentListTileStyle" width="500"><figcaption></figcaption></figure>
+
     - `containerColor` - kolor tła grupy
     - `containerInactiveColor` - kolor tła nieaktywnej grupy
     - `borderColor` - kolor obramowania aktywnej grupy
@@ -1191,7 +1202,9 @@ W klasie `AutopayUIStyle` możemy dostarczyć personalizację poszczególnych el
         - `borderInactiveColor` - kolor obramowania nieaktywnej komórki
         - `borderWidth` - grubość obramowania komórki
 - `genericGroupGridStyle` - zestaw parametrów stylizujących kanały płatności na widokach `APGenericGroupCompose` i `APGenericGroupView`.
-    ![APGenericGroupGridStyle](../../.gitbook/assets/sdk/android/00_style_generic_grid.jpg)
+
+  <figure><img src="../../.gitbook/assets/sdk/android/00_style_generic_grid.jpg" alt="APGenericGroupGridStyle" width="500"><figcaption></figcaption></figure>
+
     - `columns` - liczba kolumn
     - `cellHeight` - wysokość komórki
     - `radius` - promień załamania komórki

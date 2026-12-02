@@ -294,8 +294,10 @@ Widoki te obsługują pobieranie i wyświetlanie dostępnych grup oraz kanałów
 {% endtab %}
 {% endtabs %}
 
-![Lista form płatności](../../.gitbook/assets/sdk/ios/00_gateway_list.jpg)
-![Lista form płatności rozwinięte](../../.gitbook/assets/sdk/ios/00_gateway_list_expanded.jpg)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_gateway_list.jpg" alt="Lista form płatności" width="300"><figcaption></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/sdk/ios/00_gateway_list_expanded.jpg" alt="Lista form płatności rozwinięte" width="300"><figcaption></figcaption></figure>
+
 Parametry widoku:
 
 Wymagane:
@@ -313,9 +315,9 @@ Opcjonalne:
 
 ### Podsumowanie płatności
 
-![Podsumowanie płatności zwinięte](../../.gitbook/assets/sdk/ios/00_payment_summary_collapsed.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_payment_summary_collapsed.png" alt="Podsumowanie płatności zwinięte" width="321"><figcaption></figcaption></figure>
 
-![Podsumowanie płatności rozwinięte](../../.gitbook/assets/sdk/ios/00_payment_summary_expanded.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_payment_summary_expanded.png" alt="Podsumowanie płatności rozwinięte" width="322"><figcaption></figcaption></figure>
 
 Jeśli `summary` zawiera wartość, widok wyświetli nagłówek z kwotą. Po rozwinięciu grupy kanałów, jeśli pobrane regulaminy dla kanału płatności posiadają parametr `serviceModel` o wartości `PAYER`, pobierana i dodawana jest kwota opłaty konsumenckiej, aktualizująca sumę.
 
@@ -324,9 +326,9 @@ Dla **Przelewu bankowego** opłata konsumencka i regulaminy ładowane są dopier
 
 ### Regulaminy
 
-![Regulaminy](../../.gitbook/assets/sdk/ios/00_regulations_content.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_regulations_content.png" alt="Regulaminy" width="322"><figcaption></figcaption></figure>
 
-![Regulaminy - linki](../../.gitbook/assets/sdk/ios/00_regulations_links.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_regulations_links.png" alt="Regulaminy - linki" width="322"><figcaption></figcaption></figure>
 
 - SDK automatycznie pobiera i prezentuje użytkownikowi zestaw dokumentów regulaminowych odpowiednich dla wybranego kanału płatności.
 - Wymagane regulaminy posiadają checkboxy - brak zgody blokuje transakcję
@@ -347,14 +349,14 @@ Każdy kanał w grupie po wybraniu zawiera przycisk „Zmień formę płatności
 
 #### Płatności Blika
 
-![Formularz płatności BLIK](../../.gitbook/assets/sdk/ios/00_gateway_blik.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_gateway_blik.png" alt="Formularz płatności BLIK" width="300"><figcaption></figcaption></figure>
 
 - Wymagane jest wprowadzenie 6-cyfrowego kodu BLIK. Wyjątkiem jest sytuacja, gdy włączona jest opcja useWebBlik — wtedy kod jest wprowadzany w WebView.
 - Przycisk aktywuje się po wpisaniu ostatniej cyfry oraz po zaakcpetowaniu wymaganych regulaminów jeśli takie istnieją
 
 #### Karta płatnicza / Płatność automatyczna
 
-![Formularz płatności kartą płatniczą](../../.gitbook/assets/sdk/ios/00_gateway_card.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_gateway_card.png" alt="Formularz płatności kartą płatniczą" width="300"><figcaption></figcaption></figure>
 
 - Nazwa zależy od konfiguracji: „Karta płatnicza” lub „Karta płatnicza - płatność automatyczna”
 - Możliwa aktywacja płatności automatycznej przy pomocy przełącznika
@@ -368,7 +370,7 @@ Po poprawnym wypełnieniu formularza przycisk rozpoczynania płatności zmieni s
 
 #### Apple Pay
 
-![Formularz płatności Apple Pay](../../.gitbook/assets/sdk/ios/00_gateway_apple_pay.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_gateway_apple_pay.png" alt="Formularz płatności Apple Pay" width="300"><figcaption></figcaption></figure>
 
 - Wymagane `merchantId` w `APConfig` oraz włączone capability opisane w [1.5 Uprawnienia, capabilities i manifest prywatności](#id-1.5-uprawnienia-capabilities-i-manifest-prywatnosci)
 - SDK samodzielnie wykrywa dostępność usługi
@@ -378,7 +380,7 @@ Po poprawnym wypełnieniu formularza przycisk rozpoczynania płatności zmieni s
 
 Do wyświetlenia pozostałych form płatności wykorzystywany jest widok `APGenericGatewayView`. 
 
-![Formularz pozostałych płatności](../../.gitbook/assets/sdk/ios/00_gateway_generic.jpg)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_gateway_generic.jpg" alt="Formularz pozostałych płatności" width="300"><figcaption></figcaption></figure>
 
 ### WebView / WebViewContainerView
 
@@ -991,7 +993,7 @@ class TransactionViewModel: ObservableObject {
 
 ### Aktywacja karty płatniczej
 
-![Formularz aktywacji karty płatniczej](../../.gitbook/assets/sdk/ios/00_gateway_card_activation.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_gateway_card_activation.png" alt="Formularz aktywacji karty płatniczej" width="300"><figcaption></figcaption></figure>
 
 {% tabs %}
 {% tab title="APCardActivationGatewayView / APCardActivationGatewayContainerView" %}
@@ -1226,7 +1228,7 @@ Natywne kanały płatności (Apple Pay, BLIK, Pałatność kartą) nie są obsł
 📌 **Ważne:**
 W przypadku osadzenia dowolnego wiodku pochodzącego z SDK przy użyciu SwiftUI należy przekazać obiekt styli `APStyleManager` jako `enviromentObject`.
 
-![Widok generyczny grupy](../../.gitbook/assets/sdk/ios/00_generic_group.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_generic_group.png" alt="Widok generyczny grupy" width="300"><figcaption></figcaption></figure>
 
 Przykładowa implementacja dla grupy kanałów płatności typu wallet:
 
@@ -1539,7 +1541,7 @@ Przykład zmiany czcionek na inną wagę oraz rozmiar, wraz ze zmianą koloru cz
     styleManager.typography.defaultTextColor = APColor(light: .brown, dark: .yellow)
 ```
 
-![Style typografia](../../.gitbook/assets/sdk/ios/00_style_font.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_font.png" alt="Style typografia" width="300"><figcaption></figcaption></figure>
 
 ##### Przycisk główny
 
@@ -1563,7 +1565,7 @@ Przykład zmiany parametrów głównego przycisku.
     )
 ```
 
-![Style przycisk główny](../../.gitbook/assets/sdk/ios/00_style_button_1.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_button_1.png" alt="Style przycisk główny" width="310"><figcaption></figcaption></figure>
 
 ##### Przycisk dodatkowy
 
@@ -1586,7 +1588,7 @@ Przykład zmiany parametrów dodatkowego przycisku.
     )
 ```
 
-![Style przycisk dodatkowy](../../.gitbook/assets/sdk/ios/00_style_button_2.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_button_2.png" alt="Style przycisk dodatkowy" width="286"><figcaption></figcaption></figure>
 
 ##### Przycisk pomocniczy
 
@@ -1609,7 +1611,7 @@ Przykład zmiany parametrów pomocniczego przycisku.
     )
 ```
 
-![Style przycisk pomocniczy](../../.gitbook/assets/sdk/ios/00_style_button_3.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_button_3.png" alt="Style przycisk pomocniczy" width="186"><figcaption></figcaption></figure>
 
 ##### Generyczna grupa
 
@@ -1626,7 +1628,7 @@ Przykład zmiany parametrów generycznego widoku grupy.
     styleManager.genericGroupGridStyle.inactiveBorderColor = APColor(light: .brown)
 ```
 
-![Style siatka banków](../../.gitbook/assets/sdk/ios/00_style_generic_grid.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_generic_grid.png" alt="Style siatka banków" width="300"><figcaption></figcaption></figure>
 
 ##### Checkbox
 
@@ -1654,7 +1656,7 @@ Przykład zmiany parametrów okna z formularzem przewalutowania przy płatności
     styleManager.dccPaymentFormStyle.cellRadius = 5
 ```
 
-![Style dcc](../../.gitbook/assets/sdk/ios/00_style_dcc.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_dcc.png" alt="Style dcc" width="315"><figcaption></figcaption></figure>
 
 ##### Okna dialogu
 
@@ -1666,7 +1668,7 @@ Przykład zmiany parametrów okna dialogu
     styleManager.dialogStyle.dialogRadius = 5
 ```
 
-![Style dialog](../../.gitbook/assets/sdk/ios/00_style_dialog.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_dialog.png" alt="Style dialog" width="319"><figcaption></figcaption></figure>
 
 ##### Loader
 
@@ -1716,7 +1718,7 @@ Przykład zmiany parametrów przycisków na liście kanałów płatności i grup
     styleManager.paymentListTileStyle.itemGridStyle.borderWidth = 2
 ```
 
-![Style przycisk kanału i grupy](../../.gitbook/assets/sdk/ios/00_style_button_payment.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_button_payment.png" alt="Style przycisk kanału i grupy" width="300"><figcaption></figcaption></figure>
 
 ##### Tytułu kanału płatności
 
@@ -1733,7 +1735,7 @@ Przykład zmiany parametrów tytułu kanału płatności po wybraniu danej formy
     )
 ```
 
-![Style tytuł kanału](../../.gitbook/assets/sdk/ios/00_style_payment_title.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_payment_title.png" alt="Style tytuł kanału" width="306"><figcaption></figcaption></figure>
 
 ##### Podsumowanie płatności
 
@@ -1749,7 +1751,7 @@ Przykład zmiany parametrów komponentu z podsumowaniem płatności
     styleManager.paymentSummaryStyle.dividerHeight = 2
 ```
 
-![Style podsumowanie](../../.gitbook/assets/sdk/ios/00_style_summary.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_summary.png" alt="Style podsumowanie" width="314"><figcaption></figcaption></figure>
 
 ##### RadioButton
 
@@ -1778,7 +1780,7 @@ Przykład zmiany parametrów komponentu typu switch / toggle
     styleManager.switchStyle.uncheckedBorderColor = APColor(light: .orange.opacity(0.4))
 ```
 
-![Style switch](../../.gitbook/assets/sdk/ios/00_style_switch.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_switch.png" alt="Style switch" width="248"><figcaption></figcaption></figure>
 
 ##### Pole tekstowe
 
@@ -1807,7 +1809,7 @@ Przykład zmiany parametrów pola tekstowego do wprowadzania danych
     styleManager.textInputStyle.spaceBetweenInputs = 25
 ```
 
-![Style pola tekstowego](../../.gitbook/assets/sdk/ios/00_style_input.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_input.png" alt="Style pola tekstowego" width="316"><figcaption></figcaption></figure>
 
 ##### Stopka logo partnerów
 
@@ -1818,7 +1820,7 @@ Przykład zmiany koloru ikon stopki z logo partnerów
     styleManager.footerIconsColor = APColor(light: .orange)
 ```
 
-![Style stopki](../../.gitbook/assets/sdk/ios/00_style_footer.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_footer.png" alt="Style stopki" width="296"><figcaption></figcaption></figure>
 
 ##### Kolor błędu
 
@@ -1829,4 +1831,4 @@ Przykład zmiany koloru ikon błędu
     styleManager.errorColor = APColor(light: .black)
 ```
 
-![Style stopki](../../.gitbook/assets/sdk/ios/00_style_error.png)
+<figure><img src="../../.gitbook/assets/sdk/ios/00_style_error.png" alt="Style stopki" width="294"><figcaption></figcaption></figure>
